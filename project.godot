@@ -8,6 +8,10 @@
 
 config_version=5
 
+[Fmod]
+
+General/banks_path="res://FmodBank"
+
 [animation]
 
 compatibility/default_parent_skeleton_in_mesh_instance_3d=true
@@ -62,6 +66,7 @@ Haptics="*uid://k4nsh1ebntvr"
 JobsManager="*uid://cid3lkejoqtxp"
 GuideManager="*uid://ciprhvw83upyt"
 BiomesManager="*uid://bgpt0sn3st8p3"
+FmodManager="*uid://cds10pm7hwn3p"
 
 [debug]
 
@@ -86,6 +91,10 @@ movie_writer/movie_file="C:/Users/Utilisateur/Documents/LAZY SHARP/GAMES/0. TURB
 movie_writer/fps=30
 version_control/plugin_name="GitPlugin"
 version_control/autoload_on_startup=true
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/fmod/plugin.cfg")
 
 [file_customization]
 

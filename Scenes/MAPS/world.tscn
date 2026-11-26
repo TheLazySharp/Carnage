@@ -375,7 +375,6 @@ autoplay = &"blinking_red"
 visible = false
 
 [node name="ManeuverLabel" type="Label" parent="CanvasLayer" unique_id=229804214]
-visible = false
 z_index = 10
 offset_left = 959.0
 offset_top = 197.25616
