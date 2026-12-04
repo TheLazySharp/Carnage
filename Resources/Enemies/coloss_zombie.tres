@@ -6,18 +6,12 @@
 
 [sub_resource type="Resource" id="Resource_n6fwv"]
 script = ExtResource("3_7vqt3")
-state_name = null
-frame_size = null
 fps = 20.0
-loop = null
-is_death_state = null
 metadata/_custom_type_script = "uid://p0eu2f0bwtoq"
 
 [sub_resource type="Resource" id="Resource_7vqt3"]
 script = ExtResource("3_7vqt3")
 state_name = "dead"
-frame_size = null
-fps = null
 loop = false
 is_death_state = true
 metadata/_custom_type_script = "uid://p0eu2f0bwtoq"

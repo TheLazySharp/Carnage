@@ -4,14 +4,24 @@
 [ext_resource type="Texture2D" uid="uid://cu4pigvyyhgcv" path="res://Assets/Tilesets/Roofs/Roof Cracks/concrete_cracks.png" id="2_3js2r"]
 [ext_resource type="Texture2D" uid="uid://0cuev6stvoad" path="res://Assets/Items/Drops/Dollars/bills.png" id="2_mkn34"]
 [ext_resource type="Texture2D" uid="uid://bmdk0gpwqxtvj" path="res://Assets/Tilesets/Sidewalks/sidewalks.png" id="2_n3gmv"]
+[ext_resource type="FontFile" uid="uid://bkw0lisalcs5o" path="res://Assets/Léonce/HUD/Fonts/GravityBold8.ttf" id="3_2dvfe"]
+[ext_resource type="Texture2D" uid="uid://d1s2b4426xmwv" path="res://Assets/Léonce/HUD/Charms/boxing_glove.png" id="3_bmxfp"]
+[ext_resource type="Texture2D" uid="uid://bv8uswmm2hve2" path="res://Assets/Léonce/HUD/Charms/lighter.png" id="3_h4te4"]
+[ext_resource type="FontFile" uid="uid://cphq4tli08ehr" path="res://Assets/Léonce/HUD/Fonts/carnage.ttf" id="3_hksjp"]
 [ext_resource type="Texture2D" uid="uid://cc7q641qhv3am" path="res://Assets/Tilesets/Roof Edges/roof_edges.png" id="3_r3my8"]
 [ext_resource type="Texture2D" uid="uid://ckprro4fxuhly" path="res://Assets/Tilesets/Roofs/roof_texture01.png" id="5_1lqbc"]
+[ext_resource type="Texture2D" uid="uid://bosuua6qdoen8" path="res://Assets/Léonce/HUD/Charms/rose.png" id="5_ak2cw"]
+[ext_resource type="Texture2D" uid="uid://hqk8s4nhxr0u" path="res://Assets/Léonce/HUD/Weapons/minigun.png" id="6_4fi5a"]
 [ext_resource type="Texture2D" uid="uid://b3it2mau1ttft" path="res://Assets/Tilesets/Roofs/roof_texture03.png" id="6_37n1q"]
 [ext_resource type="Texture2D" uid="uid://bj85ikkrus0ir" path="res://Assets/Props/Roofs/Air Conditioners/Slice 7.tres" id="6_avigi"]
+[ext_resource type="FontFile" uid="uid://bvnw7lk1a7e14" path="res://Assets/Léonce/HUD/Fonts/Wordsized.ttf" id="7_5ovmt"]
+[ext_resource type="Texture2D" uid="uid://t6d5othsyi7s" path="res://Assets/Léonce/HUD/Weapons/poison_vial.png" id="7_b5vjr"]
 [ext_resource type="Texture2D" uid="uid://bxnhcjxpquhdl" path="res://Assets/Props/Roofs/Air Conditioners/Slice 8.tres" id="7_d7n4m"]
+[ext_resource type="Texture2D" uid="uid://bakpxgdymt3fl" path="res://Assets/Léonce/HUD/Weapons/revolver.png" id="8_2dvfe"]
 [ext_resource type="Texture2D" uid="uid://k7ogewhnov0k" path="res://Assets/Props/Roofs/Air Conditioners/Slice 9.tres" id="8_8xgci"]
 [ext_resource type="Texture2D" uid="uid://bomjdb68ne2n3" path="res://Assets/Props/Roofs/Air Conditioners/Slice 3.tres" id="8_wwgf1"]
 [ext_resource type="Texture2D" uid="uid://cvtqp2oi6kk1p" path="res://Assets/Props/Ground/Slice 2.tres" id="9_2so35"]
+[ext_resource type="Texture2D" uid="uid://l5wqgy7c7d2" path="res://Assets/Léonce/HUD/Weapons/shotgun.png" id="10_5ovmt"]
 [ext_resource type="Texture2D" uid="uid://vptgqe6gpng4" path="res://Assets/Props/Ground/Slice 4.tres" id="10_7i38y"]
 [ext_resource type="Texture2D" uid="uid://b7tqvwpa5bmks" path="res://Assets/Props/Ground/Slice 6.tres" id="11_q80h7"]
 [ext_resource type="Texture2D" uid="uid://4oeayhyhylax" path="res://Assets/Props/Roofs/Air Conditioners/Slice 12.tres" id="12_n7gip"]
@@ -4973,8 +4983,508 @@ output_dir_override = "res://Assets/Tilesets/Roofs/Roof Cracks/"
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1228029581]
 position = Vector2(1808.17, 1150.545)
 scale = Vector2(1e-05, 1e-05)
-offset = Vector2(184.725, -2.095)
-zoom = Vector2(1.555, 1.555)
+offset = Vector2(182.855, 11.205)
+zoom = Vector2(0.92, 0.92)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=615047747]
+
+[node name="Root" type="Control" parent="HUD" unique_id=1967597375]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SafeMargin" type="MarginContainer" parent="HUD/Root" unique_id=1721237215]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Layout" type="Control" parent="HUD/Root/SafeMargin" unique_id=568088044]
+layout_mode = 2
+
+[node name="Top Left" type="VBoxContainer" parent="HUD/Root/SafeMargin/Layout" unique_id=382248629]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="Top Center" type="VBoxContainer" parent="HUD/Root/SafeMargin/Layout" unique_id=178911064]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -47.0
+offset_top = 12.895
+offset_right = 47.0
+offset_bottom = 52.895
+grow_horizontal = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HUD/Root/SafeMargin/Layout/Top Center" unique_id=538979071]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.9515795, 0.95157963, 0.9515795, 1)
+theme_override_colors/font_shadow_color = Color(0.24090871, 0.32557306, 0.4475397, 0.11764706)
+theme_override_constants/shadow_outline_size = 1
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/normal_font = ExtResource("3_hksjp")
+bbcode_enabled = true
+text = "00: 00"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Center" type="VBoxContainer" parent="HUD/Root/SafeMargin/Layout" unique_id=1635859036]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -33.0
+offset_right = 44.0
+offset_bottom = 33.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="HUD/Root/SafeMargin/Layout/Center" unique_id=1575090443]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(6.19, 6.19)
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Center/Control" unique_id=1364330257]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -106.83
+offset_top = 7.235
+offset_right = 106.83
+offset_bottom = 16.234999
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.94509804)
+
+[node name="READY" type="RichTextLabel" parent="HUD/Root/SafeMargin/Layout/Center" unique_id=727962299]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.9515795, 0.95157963, 0.9515795, 1)
+theme_override_fonts/normal_font = ExtResource("3_hksjp")
+theme_override_font_sizes/normal_font_size = 38
+bbcode_enabled = true
+text = "READY?"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Top Right" type="VBoxContainer" parent="HUD/Root/SafeMargin/Layout" unique_id=1057050297]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+
+[node name="Word Combo" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right" unique_id=1729165489]
+layout_mode = 2
+
+[node name="COMBO BACK" type="RichTextLabel" parent="HUD/Root/SafeMargin/Layout/Top Right/Word Combo" unique_id=132462568]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -187.11
+offset_top = 42.2
+offset_right = -1.1100006
+offset_bottom = 66.200005
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/default_color = Color(0.96035105, 0.96035105, 0.96035093, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("3_2dvfe")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "COMBO"
+fit_content = true
+autowrap_mode = 0
+tab_size = 5
+
+[node name="Control" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Word Combo/COMBO BACK" unique_id=1589727914]
+clip_contents = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="COMBO" type="RichTextLabel" parent="HUD/Root/SafeMargin/Layout/Top Right/Word Combo/COMBO BACK/Control" unique_id=937795556]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -20.0
+offset_right = 146.0
+offset_bottom = 4.000004
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/default_color = Color(1, 0.81960785, 0.39215687, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("3_2dvfe")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "COMBO"
+fit_content = true
+autowrap_mode = 0
+tab_size = 5
+
+[node name="Bottom Left" type="VBoxContainer" parent="HUD/Root/SafeMargin/Layout" unique_id=519088579]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(60.375, -6.835)
+
+[node name="CharmSlots" type="GridContainer" parent="HUD/Root/SafeMargin/Layout/Bottom Left" unique_id=437056030]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/h_separation = 65
+theme_override_constants/v_separation = 1
+columns = 4
+
+[node name="Slot3" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots" unique_id=1564162607]
+layout_mode = 2
+
+[node name="CharmShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots/Slot3" unique_id=121291518]
+modulate = Color(0, 0, 0, 0.6666667)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_ak2cw")
+stretch_mode = 3
+
+[node name="CharmTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots/Slot3" unique_id=1109587978]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_ak2cw")
+stretch_mode = 3
+
+[node name="Slot2" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots" unique_id=1078907927]
+layout_mode = 2
+
+[node name="CharmShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots/Slot2" unique_id=714623286]
+modulate = Color(0, 0, 0, 0.6666667)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_h4te4")
+stretch_mode = 3
+
+[node name="CharmTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots/Slot2" unique_id=1722246350]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_h4te4")
+stretch_mode = 3
+
+[node name="Slot1" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots" unique_id=1195484425]
+layout_mode = 2
+
+[node name="CharmShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots/Slot1" unique_id=1462168590]
+modulate = Color(0, 0, 0, 0.6666667)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bmxfp")
+stretch_mode = 3
+
+[node name="CharmTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots/Slot1" unique_id=1435059443]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bmxfp")
+stretch_mode = 3
+
+[node name="Control" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Left" unique_id=604140521]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="HUD/Root/SafeMargin/Layout/Bottom Left/Control" unique_id=8333949]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -52.68
+offset_top = 3.3400002
+offset_right = 73.97999
+offset_bottom = 25.609955
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.652364, 0.9305054, 0.99999994, 1)
+theme_override_fonts/font = ExtResource("7_5ovmt")
+text = "charms"
+vertical_alignment = 1
+
+[node name="Bottom Center" type="VBoxContainer" parent="HUD/Root/SafeMargin/Layout" unique_id=373065927]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Bottom Right" type="VBoxContainer" parent="HUD/Root/SafeMargin/Layout" unique_id=1612627410]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -40.0
+offset_right = -89.99951
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="WeaponSlots" type="GridContainer" parent="HUD/Root/SafeMargin/Layout/Bottom Right" unique_id=1833954886]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_constants/h_separation = 80
+theme_override_constants/v_separation = 1
+columns = 4
+
+[node name="Slot2" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots" unique_id=683545899]
+layout_mode = 2
+
+[node name="WeaponShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots/Slot2" unique_id=226084758]
+modulate = Color(0, 0, 0, 0.6666667)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("6_4fi5a")
+stretch_mode = 3
+
+[node name="WeaponTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots/Slot2" unique_id=831071187]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("6_4fi5a")
+stretch_mode = 3
+
+[node name="Slot1" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots" unique_id=364669522]
+layout_mode = 2
+
+[node name="WeaponShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots/Slot1" unique_id=1782511795]
+modulate = Color(0, 0, 0, 0.6666667)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("7_b5vjr")
+stretch_mode = 3
+
+[node name="WeaponTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots/Slot1" unique_id=356163377]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("7_b5vjr")
+stretch_mode = 3
+
+[node name="Slot3" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots" unique_id=1051088861]
+layout_mode = 2
+
+[node name="WeaponShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots/Slot3" unique_id=315941049]
+modulate = Color(0, 0, 0, 0.6666667)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("8_2dvfe")
+stretch_mode = 3
+
+[node name="WeaponTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots/Slot3" unique_id=1368490094]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("8_2dvfe")
+stretch_mode = 3
+
+[node name="Slot4" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots" unique_id=703966951]
+layout_mode = 2
+
+[node name="WeaponShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots/Slot4" unique_id=1949313019]
+modulate = Color(0, 0, 0, 0.6666667)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("10_5ovmt")
+stretch_mode = 3
+
+[node name="WeaponTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots/Slot4" unique_id=243343260]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("10_5ovmt")
+stretch_mode = 3
+
+[node name="Control2" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Right" unique_id=1569691827]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="HUD/Root/SafeMargin/Layout/Bottom Right/Control2" unique_id=385404220]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -16.884995
+offset_top = -14.45
+offset_right = 87.84015
+offset_bottom = 22.55
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.652364, 0.9305054, 0.99999994, 1)
+theme_override_fonts/font = ExtResource("7_5ovmt")
+text = "weapons"
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="VFX" type="GPUParticles2D" parent="." unique_id=236192021]
 top_level = true
@@ -6501,7 +7011,7 @@ wear_lines = Array[ExtResource("74_5dgyk")]([SubResource("Resource_v1ttx")])
 stamp_color = Color(0.11995789, 0.12939501, 0.11681192, 0.654902)
 detail_color = Color(0.038397167, 0.038397167, 0.03839716, 1)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D2" unique_id=1745754734]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D2" unique_id=424408894]
 modulate = Color(0.21960784, 0.21960784, 0.21960784, 0.61960787)
 
 [node name="RoadBrushPath2D" type="Path2D" parent="Land_layers/Roads" unique_id=1520984235]
@@ -6534,10 +7044,10 @@ modulate = Color(0.10013283, 0.111220814, 0.100132935, 0.654902)
 [node name="DetailLayer" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=859240602]
 modulate = Color(0.654902, 0.654902, 0.654902, 0.039215688)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=176302070]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=1208646148]
 modulate = Color(0.1882353, 0.1882353, 0.1882353, 0.12941177)
 
-[node name="WearLine_1" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=186851320]
+[node name="WearLine_1" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=1740707512]
 modulate = Color(0.05490196, 0.05490196, 0.05490196, 0.20392157)
 
 [node name="RoadBrushPath2D3" parent="Land_layers/Roads" unique_id=1071800667 instance=ExtResource("83_3js2r")]
@@ -6554,7 +7064,7 @@ wear_lines = Array[ExtResource("74_5dgyk")]([SubResource("Resource_v1ttx")])
 stamp_color = Color(0.11995789, 0.12939501, 0.11681192, 0.654902)
 detail_color = Color(0.038397167, 0.038397167, 0.03839716, 1)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D3" unique_id=1763117230]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D3" unique_id=53814836]
 modulate = Color(0.21960784, 0.21960784, 0.21960784, 0.61960787)
 
 [node name="Player" type="Node2D" parent="." unique_id=1892447495]
