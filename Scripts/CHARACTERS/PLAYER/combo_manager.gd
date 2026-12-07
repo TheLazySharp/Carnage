@@ -23,20 +23,16 @@ var game_paused: bool = false
 # HUD (absent in map test scenes)
 var multiplier_label: Label = null
 var count_label: Label = null
-var combo_gauge: ProgressBar = null
+var combo_word: ComboWord = null
+var combo_bar: ComboBar = null
 
 
 func _ready() -> void:
 	multiplier_label = get_node_or_null("../../CanvasLayer/HUD/Combos/ComboMulti") as Label
 	count_label = get_node_or_null("../../CanvasLayer/HUD/Combos/CountCombo") as Label
-	combo_gauge = get_node_or_null("../../CanvasLayer/HUD/Combos/ComboGauge") as ProgressBar
-	if combo_gauge != null:
-		# Smooth 0..1 gauge: remaining share of the combo window
-		combo_gauge.min_value = 0.0
-		combo_gauge.value = 0.0
-		combo_gauge.max_value = 1.0
-		combo_gauge.step = 0.0
-		combo_gauge.show_percentage = false
+	# Found by group: the HUD layout can move them freely
+	combo_word = get_tree().get_first_node_in_group(&"combo_word") as ComboWord
+	combo_bar = get_tree().get_first_node_in_group(&"combo_bar") as ComboBar
 	SignalManager.maneuver_performed.connect(_on_maneuver_performed)
 	SignalManager.perfect_drift_hit.connect(_on_perfect_drift_hit)
 	SignalManager.wall_collision.connect(_on_wall_collision)
@@ -53,8 +49,8 @@ func _physics_process(delta: float) -> void:
 		window_left -= delta
 		if window_left <= 0.0:
 			_break_chain()
-		elif combo_gauge != null:
-			combo_gauge.value = window_left / window_duration
+		elif combo_word != null:
+			combo_word.set_fill(window_left / window_duration)
 		return
 	# Window over: the multiplier slowly decays back to x1
 	var car_data: CarData = car.player
@@ -134,10 +130,12 @@ func _update_hud() -> void:
 	if count_label != null:
 		count_label.visible = streak > 0
 		count_label.text = "%d COMBO" % streak
-	if combo_gauge != null:
-		var window_open: bool = window_left > 0.0
-		combo_gauge.visible = window_open
-		combo_gauge.value = window_left / window_duration if window_open else 0.0
+	if combo_word != null:
+		# Remaining share of the combo window; plain base color when the window is closed
+		combo_word.set_fill(window_left / window_duration if window_left > 0.0 else 0.0)
+	if combo_bar != null and car.player != null:
+		# The max is read every update: level-ups and charms can change it between raids
+		combo_bar.set_multiplier(combo_multiplier, car.player.combo_max.get_value())
 
 func _on_perfect_drift_hit(_hit_position: Vector2) -> void:
 	last_drift_hit_time = Time.get_ticks_msec() / 1000.0

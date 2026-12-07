@@ -7,7 +7,7 @@
 [ext_resource type="FontFile" uid="uid://bkw0lisalcs5o" path="res://Assets/Léonce/HUD/Fonts/GravityBold8.ttf" id="3_2dvfe"]
 [ext_resource type="Texture2D" uid="uid://d1s2b4426xmwv" path="res://Assets/Léonce/HUD/Charms/boxing_glove.png" id="3_bmxfp"]
 [ext_resource type="Texture2D" uid="uid://bv8uswmm2hve2" path="res://Assets/Léonce/HUD/Charms/lighter.png" id="3_h4te4"]
-[ext_resource type="FontFile" uid="uid://cphq4tli08ehr" path="res://Assets/Léonce/HUD/Fonts/carnage.ttf" id="3_hksjp"]
+[ext_resource type="FontFile" uid="uid://cphq4tli08ehr" path="res://Fonts/carnage.ttf" id="3_hksjp"]
 [ext_resource type="Texture2D" uid="uid://cc7q641qhv3am" path="res://Assets/Tilesets/Roof Edges/roof_edges.png" id="3_r3my8"]
 [ext_resource type="Texture2D" uid="uid://df3q61okoh0s1" path="res://Assets/Léonce/HUD/lifebar_container.png" id="3_smxo4"]
 [ext_resource type="Texture2D" uid="uid://dmpap71f31ofu" path="res://Assets/Léonce/HUD/lifebar_primary.png" id="4_0pgch"]
@@ -5769,8 +5769,8 @@ offset_bottom = 92.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(3, 3)
-max_value = 10.0
-value = 10.0
+max_value = 13.0
+value = 8.0
 fill_mode = 3
 texture_under = ExtResource("8_7pk42")
 texture_progress = ExtResource("9_smxo4")
@@ -5787,13 +5787,15 @@ offset_bottom = 112.0
 layout_mode = 1
 offset_top = -71.885
 offset_right = 10.0
-offset_bottom = 8.114998
+offset_bottom = 35.5
 theme_override_constants/separation = 8
 
 [node name="Step" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=1714144881]
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step" unique_id=1395878933]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -5813,6 +5815,7 @@ libraries/ = SubResource("AnimationLibrary_34we5")
 
 [node name="Step2" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=1414848894]
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step2" unique_id=242736129]
 layout_mode = 1
@@ -5831,9 +5834,11 @@ color = Color(1, 0.16000003, 0.2020002, 0)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step2" unique_id=349921846]
 root_node = NodePath("../../../..")
 libraries/ = SubResource("AnimationLibrary_34we5")
+autoplay = &"combobar_step01-04"
 
 [node name="Step3" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=760148552]
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step3" unique_id=606830537]
 layout_mode = 1
@@ -5855,6 +5860,7 @@ libraries/ = SubResource("AnimationLibrary_34we5")
 
 [node name="Step4" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=1376073542]
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step4" unique_id=208697071]
 layout_mode = 1
@@ -5876,6 +5882,7 @@ libraries/ = SubResource("AnimationLibrary_34we5")
 
 [node name="Step5" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=687983677]
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step5" unique_id=488254031]
 layout_mode = 1
@@ -5897,6 +5904,7 @@ libraries/ = SubResource("AnimationLibrary_34we5")
 
 [node name="Step6" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=421493252]
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step6" unique_id=865011905]
 layout_mode = 1
@@ -5918,6 +5926,7 @@ libraries/ = SubResource("AnimationLibrary_34we5")
 
 [node name="Step7" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=1919093322]
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step7" unique_id=1286875691]
 layout_mode = 1
@@ -5939,6 +5948,7 @@ libraries/ = SubResource("AnimationLibrary_34we5")
 
 [node name="Step8" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=275253193]
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step8" unique_id=1691724419]
 layout_mode = 1
@@ -5960,6 +5970,7 @@ libraries/ = SubResource("AnimationLibrary_34we5")
 
 [node name="Step9" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=2020395744]
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step9" unique_id=1660518873]
 layout_mode = 1
@@ -5981,6 +5992,7 @@ libraries/ = SubResource("AnimationLibrary_34we5")
 
 [node name="Step10" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=1608893935]
 layout_mode = 2
+size_flags_vertical = 3
 
 [node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step10" unique_id=2017990972]
 layout_mode = 1
@@ -5997,6 +6009,50 @@ offset_transform_pivot = Vector2(0.5, 0.5)
 color = Color(1, 0.16000003, 0.2020002, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step10" unique_id=1583044754]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step11" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=1851526603]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step11" unique_id=999991851]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.41, 0)
+offset_transform_scale = Vector2(0.20499998, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 0.16000003, 0.2020002, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step11" unique_id=2023085869]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step12" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=1180751992]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step12" unique_id=914616609]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.41, 0)
+offset_transform_scale = Vector2(0.20499998, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 0.16000003, 0.2020002, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step12" unique_id=1179669355]
 root_node = NodePath("../../../..")
 libraries/ = SubResource("AnimationLibrary_34we5")
 
@@ -7985,7 +8041,7 @@ wear_lines = Array[ExtResource("74_5dgyk")]([SubResource("Resource_v1ttx")])
 stamp_color = Color(0.11995789, 0.12939501, 0.11681192, 0.654902)
 detail_color = Color(0.038397167, 0.038397167, 0.03839716, 1)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D2" unique_id=364250161]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D2" unique_id=835343911]
 modulate = Color(0.21960784, 0.21960784, 0.21960784, 0.61960787)
 
 [node name="RoadBrushPath2D" type="Path2D" parent="Land_layers/Roads" unique_id=1520984235]
@@ -8018,10 +8074,10 @@ modulate = Color(0.10013283, 0.111220814, 0.100132935, 0.654902)
 [node name="DetailLayer" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=859240602]
 modulate = Color(0.654902, 0.654902, 0.654902, 0.039215688)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=1631358253]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=287058349]
 modulate = Color(0.1882353, 0.1882353, 0.1882353, 0.12941177)
 
-[node name="WearLine_1" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=1446580005]
+[node name="WearLine_1" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=474901166]
 modulate = Color(0.05490196, 0.05490196, 0.05490196, 0.20392157)
 
 [node name="RoadBrushPath2D3" parent="Land_layers/Roads" unique_id=1071800667 instance=ExtResource("83_3js2r")]
@@ -8038,7 +8094,7 @@ wear_lines = Array[ExtResource("74_5dgyk")]([SubResource("Resource_v1ttx")])
 stamp_color = Color(0.11995789, 0.12939501, 0.11681192, 0.654902)
 detail_color = Color(0.038397167, 0.038397167, 0.03839716, 1)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D3" unique_id=549106499]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D3" unique_id=1703525804]
 modulate = Color(0.21960784, 0.21960784, 0.21960784, 0.61960787)
 
 [node name="Player" type="Node2D" parent="." unique_id=1892447495]

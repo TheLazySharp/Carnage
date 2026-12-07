@@ -119,6 +119,8 @@ weapons=""
 explosives=""
 survivor=""
 Coloss=""
+combo_bar=""
+combo_word=""
 
 [input]
 

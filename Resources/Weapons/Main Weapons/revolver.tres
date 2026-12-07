@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b4w306m6nlsvc" path="res://Resources/Scripts/weapon_data.gd" id="1_c65e2"]
 [ext_resource type="PackedScene" uid="uid://0vxea6g57j5i" path="res://Scenes/VFX/muzzle_flash.tscn" id="1_mbw5a"]
 [ext_resource type="Resource" uid="uid://b8nw2s85q3f0a" path="res://Resources/Weapons/Ammos/bullet.tres" id="2_e4v8e"]
-[ext_resource type="Texture2D" uid="uid://bx0g56iujhr01" path="res://Assets/weapons/revolver.png" id="4_fvhad"]
+[ext_resource type="Texture2D" uid="uid://bakpxgdymt3fl" path="res://Assets/Léonce/HUD/Weapons/revolver.png" id="4_mbw5a"]
 [ext_resource type="AudioStream" uid="uid://dh1famt01su4b" path="res://Assets/Audio/SFX/Weapons/Pistol.mp3" id="5_e4v8e"]
 [ext_resource type="AudioStream" uid="uid://y80iur83x1s2" path="res://Assets/Audio/SFX/Weapons/revolver.mp3" id="6_f0j8p"]
 
@@ -19,7 +19,7 @@ stream_1/stream = ExtResource("6_f0j8p")
 script = ExtResource("1_c65e2")
 weapon_ref = 1
 weapon_name = "Revolver"
-weapon_icon = ExtResource("4_fvhad")
+weapon_icon = ExtResource("4_mbw5a")
 max_level = 35
 description = "Shot a bullet on the closest enemy"
 type_2 = 3
