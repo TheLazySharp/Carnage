@@ -9,18 +9,30 @@
 [ext_resource type="Texture2D" uid="uid://bv8uswmm2hve2" path="res://Assets/Léonce/HUD/Charms/lighter.png" id="3_h4te4"]
 [ext_resource type="FontFile" uid="uid://cphq4tli08ehr" path="res://Assets/Léonce/HUD/Fonts/carnage.ttf" id="3_hksjp"]
 [ext_resource type="Texture2D" uid="uid://cc7q641qhv3am" path="res://Assets/Tilesets/Roof Edges/roof_edges.png" id="3_r3my8"]
+[ext_resource type="Texture2D" uid="uid://df3q61okoh0s1" path="res://Assets/Léonce/HUD/lifebar_container.png" id="3_smxo4"]
+[ext_resource type="Texture2D" uid="uid://dmpap71f31ofu" path="res://Assets/Léonce/HUD/lifebar_primary.png" id="4_0pgch"]
+[ext_resource type="FontFile" uid="uid://b72h57su1vu4y" path="res://Assets/Léonce/HUD/Fonts/VGA New.ttf" id="4_omked"]
 [ext_resource type="Texture2D" uid="uid://ckprro4fxuhly" path="res://Assets/Tilesets/Roofs/roof_texture01.png" id="5_1lqbc"]
+[ext_resource type="Texture2D" uid="uid://lhdhcac660hh" path="res://Assets/Léonce/HUD/Portraits/portrait01.png" id="5_2nkdx"]
 [ext_resource type="Texture2D" uid="uid://bosuua6qdoen8" path="res://Assets/Léonce/HUD/Charms/rose.png" id="5_ak2cw"]
+[ext_resource type="Texture2D" uid="uid://ddcncuwd0aimi" path="res://Assets/Léonce/HUD/lifebar_main_texture.png" id="5_rp7bd"]
+[ext_resource type="Texture2D" uid="uid://dp0irds7my07j" path="res://Assets/Léonce/HUD/corner.png" id="6_2nkdx"]
 [ext_resource type="Texture2D" uid="uid://hqk8s4nhxr0u" path="res://Assets/Léonce/HUD/Weapons/minigun.png" id="6_4fi5a"]
+[ext_resource type="Texture2D" uid="uid://c6o0n7wk76k2g" path="res://Assets/Léonce/HUD/lifebar_conduit.png" id="6_34we5"]
 [ext_resource type="Texture2D" uid="uid://b3it2mau1ttft" path="res://Assets/Tilesets/Roofs/roof_texture03.png" id="6_37n1q"]
 [ext_resource type="Texture2D" uid="uid://bj85ikkrus0ir" path="res://Assets/Props/Roofs/Air Conditioners/Slice 7.tres" id="6_avigi"]
+[ext_resource type="Texture2D" uid="uid://dtvpjotilfh2b" path="res://Assets/Léonce/VFX/Blood/Particles/blood_blobs01.png" id="6_rp7bd"]
 [ext_resource type="FontFile" uid="uid://bvnw7lk1a7e14" path="res://Assets/Léonce/HUD/Fonts/Wordsized.ttf" id="7_5ovmt"]
 [ext_resource type="Texture2D" uid="uid://t6d5othsyi7s" path="res://Assets/Léonce/HUD/Weapons/poison_vial.png" id="7_b5vjr"]
 [ext_resource type="Texture2D" uid="uid://bxnhcjxpquhdl" path="res://Assets/Props/Roofs/Air Conditioners/Slice 8.tres" id="7_d7n4m"]
+[ext_resource type="Texture2D" uid="uid://levims00s7nc" path="res://Assets/Léonce/HUD/lifebar_secondary.png" id="7_sj0kx"]
 [ext_resource type="Texture2D" uid="uid://bakpxgdymt3fl" path="res://Assets/Léonce/HUD/Weapons/revolver.png" id="8_2dvfe"]
+[ext_resource type="Texture2D" uid="uid://djcc1g1xxno2d" path="res://Assets/Léonce/HUD/combobar_container.png" id="8_7pk42"]
 [ext_resource type="Texture2D" uid="uid://k7ogewhnov0k" path="res://Assets/Props/Roofs/Air Conditioners/Slice 9.tres" id="8_8xgci"]
 [ext_resource type="Texture2D" uid="uid://bomjdb68ne2n3" path="res://Assets/Props/Roofs/Air Conditioners/Slice 3.tres" id="8_wwgf1"]
 [ext_resource type="Texture2D" uid="uid://cvtqp2oi6kk1p" path="res://Assets/Props/Ground/Slice 2.tres" id="9_2so35"]
+[ext_resource type="Texture2D" uid="uid://ixg7chxpbrip" path="res://Assets/Léonce/HUD/combobar_max.png" id="9_rrfj3"]
+[ext_resource type="Texture2D" uid="uid://dqoiiti6gtyxd" path="res://Assets/Léonce/HUD/combobar_fill.png" id="9_smxo4"]
 [ext_resource type="Texture2D" uid="uid://l5wqgy7c7d2" path="res://Assets/Léonce/HUD/Weapons/shotgun.png" id="10_5ovmt"]
 [ext_resource type="Texture2D" uid="uid://vptgqe6gpng4" path="res://Assets/Props/Ground/Slice 4.tres" id="10_7i38y"]
 [ext_resource type="Texture2D" uid="uid://b7tqvwpa5bmks" path="res://Assets/Props/Ground/Slice 6.tres" id="11_q80h7"]
@@ -32,6 +44,7 @@
 [ext_resource type="Script" uid="uid://dyuu65s454lqr" path="res://Scripts/MAP TOOLS/pixel_line_2d.gd" id="15_kpjr3"]
 [ext_resource type="Script" uid="uid://d3f3q336xjnkp" path="res://Scripts/MAP TOOLS/building_shadow.gd" id="16_5g436"]
 [ext_resource type="Script" uid="uid://d1xm2r3txom34" path="res://Scripts/MAP TOOLS/cable_shadow.gd" id="17_1lqbc"]
+[ext_resource type="Texture2D" uid="uid://bta7hjdykorp7" path="res://Assets/Léonce/HUD/slot02.png" id="18_34we5"]
 [ext_resource type="Texture2D" uid="uid://cg471e8w7q13g" path="res://Assets/Textures/Roads/Markings/Arrows/Slice 30.tres" id="18_n7gip"]
 [ext_resource type="Texture2D" uid="uid://b0wmtftgl60jx" path="res://Assets/Textures/Roads/Markings/Arrows/Slice 24.tres" id="19_wq420"]
 [ext_resource type="Texture2D" uid="uid://d4epkehjpaey2" path="res://Assets/Textures/Roads/Markings/Arrows/Slice 25.tres" id="20_kpjr3"]
@@ -160,6 +173,360 @@
 [ext_resource type="PackedScene" uid="uid://cfrf6j5k2sttc" path="res://Scenes/VFX/grenade_pin.tscn" id="145_dwvcj"]
 [ext_resource type="Texture2D" uid="uid://doli7tlek85ix" path="res://Assets/Léonce/VFX/Smoke/particles_misc01.png" id="148_at31f"]
 [ext_resource type="Texture2D" uid="uid://ct7nbddk1bwct" path="res://Assets/Léonce/VFX/poison_vial.png" id="149_5du53"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gc67n"]
+atlas = ExtResource("5_rp7bd")
+region = Rect2(0, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_alar7"]
+atlas = ExtResource("5_rp7bd")
+region = Rect2(11, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5aexi"]
+atlas = ExtResource("5_rp7bd")
+region = Rect2(22, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxvpr"]
+atlas = ExtResource("5_rp7bd")
+region = Rect2(33, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vrvx"]
+atlas = ExtResource("5_rp7bd")
+region = Rect2(44, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stbgy"]
+atlas = ExtResource("5_rp7bd")
+region = Rect2(55, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gudk5"]
+atlas = ExtResource("5_rp7bd")
+region = Rect2(66, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_weagg"]
+atlas = ExtResource("5_rp7bd")
+region = Rect2(77, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jy57n"]
+atlas = ExtResource("5_rp7bd")
+region = Rect2(88, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6cv2"]
+atlas = ExtResource("5_rp7bd")
+region = Rect2(99, 0, 11, 11)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rrb4x"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gc67n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alar7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5aexi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxvpr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vrvx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stbgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gudk5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_weagg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jy57n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6cv2")
+}],
+"loop": 1,
+"name": &"lifebar_wave",
+"speed": 20.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_gd1db"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_cbgfx"]
+offsets = PackedFloat32Array(0.5050505, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="Animation" id="Animation_smxo4"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ready/Control:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ready/ColorRect:size:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(9, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_rrfj3"]
+resource_name = "ready"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ready/Control:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2, 0, 2),
+"points": PackedFloat32Array(-131, 0, 0, 0.03333334, 21.833334, -5, -0.03481213, -2.3498187, 0.13333333, 9, 5, -0.23333335, -3, 0.25, 0, 130, -0.03333336, -32, 0, 0),
+"times": PackedFloat32Array(0, 0.20000002, 0.8, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ready/ColorRect:size:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.03333334, 1.5000001, 9, -0.25, 0, 0.25, 0, 9, -0.25, 0, 0.25, 0, 0, 0, 0, 0.03333334, 1.5000001),
+"times": PackedFloat32Array(0, 0.20000002, 0.8000001, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_smxo4"]
+_data = {
+&"RESET": SubResource("Animation_smxo4"),
+&"ready": SubResource("Animation_rrfj3")
+}
+
+[sub_resource type="Animation" id="Animation_wiqah"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Steps/Step/ColorRect:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.19, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Steps/Step/ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_y1ber"]
+resource_name = "combobar_step01-04"
+length = 0.12
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Steps/Step/ColorRect:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11528613),
+"transitions": PackedFloat32Array(3.605001, 1),
+"update": 0,
+"values": [Vector2(1.19, 1), Vector2(0.205, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Steps/Step/ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.049564987, 0.06666667, 0.11528612, 0.11977051),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.5019608, 0.64705884, 1), Color(1, 0.30980393, 0.4627451, 1), Color(1, 0.15686275, 0.19215687, 1), Color(1, 0.16000003, 0.2020002, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bndhb"]
+resource_name = "combobar_step05_07"
+length = 0.12
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Steps/Step/ColorRect:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11528613),
+"transitions": PackedFloat32Array(3.605001, 1),
+"update": 0,
+"values": [Vector2(1.19, 1), Vector2(0.205, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Steps/Step/ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.049564987, 0.06666667, 0.11528612, 0.11977051),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.75317776, 0.59229034, 1), Color(0.99999934, 0.5694943, 0.23847541, 1), Color(1, 0.5137255, 0, 1), Color(1, 0.16000003, 0.2020002, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0pgch"]
+resource_name = "combobar_step08-09"
+length = 0.12
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Steps/Step/ColorRect:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11528613),
+"transitions": PackedFloat32Array(3.605001, 1),
+"update": 0,
+"values": [Vector2(1.19, 1), Vector2(0.205, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Steps/Step/ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.049564987, 0.06666667, 0.11528612, 0.11977051),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.8526275, 0.6478646, 1), Color(0.9999998, 0.7793067, 0.4559853, 1), Color(1, 0.6901961, 0.09019608, 1), Color(1, 0.16000003, 0.2020002, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rp7bd"]
+resource_name = "combobar_step10"
+length = 0.12
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Steps/Step/ColorRect:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11528613),
+"transitions": PackedFloat32Array(3.605001, 1),
+"update": 0,
+"values": [Vector2(1.19, 1), Vector2(0.205, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Steps/Step/ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.11528612, 0.11977051),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 0.16000003, 0.2020002, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_34we5"]
+_data = {
+&"RESET": SubResource("Animation_wiqah"),
+&"combobar_step01-04": SubResource("Animation_y1ber"),
+&"combobar_step05_07": SubResource("Animation_bndhb"),
+&"combobar_step08-09": SubResource("Animation_0pgch"),
+&"combobar_step10": SubResource("Animation_rp7bd")
+}
+
+[sub_resource type="Animation" id="Animation_sj0kx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Max:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Max:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-13.666666, 0.3333335)]
+}
+
+[sub_resource type="Animation" id="Animation_vhs21"]
+resource_name = "combobar_max"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Max:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.010188054, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.65457463, 0, 0.12566644, 1), Color(1, 0.39893353, 0.40252802, 1), Color(0.8097608, 0, 0.16598895, 1), Color(1, 0.39893353, 0.40252802, 1), Color(0.8097608, 0, 0.16598895, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Max:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-16, 0.333), Vector2(-15, 0.333), Vector2(-16, 0.333)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xsjy7"]
+_data = {
+&"RESET": SubResource("Animation_sj0kx"),
+&"combobar_max": SubResource("Animation_vhs21")
+}
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_hnt52"]
 blend_mode = 1
@@ -5013,28 +5380,153 @@ offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 
-[node name="Top Center" type="VBoxContainer" parent="HUD/Root/SafeMargin/Layout" unique_id=178911064]
+[node name="Control" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Left" unique_id=1342428308]
+layout_mode = 2
+
+[node name="Lifebar Container" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Top Left/Control" unique_id=1408643492]
+modulate = Color(0.07349999, 0.34422505, 0.49, 0.28235295)
+layout_mode = 1
+offset_left = 25.000002
+offset_top = 18.0
+offset_right = 125.0
+offset_bottom = 58.0
+scale = Vector2(3, 3)
+texture = ExtResource("3_smxo4")
+stretch_mode = 2
+
+[node name="PrimaryBar" type="TextureProgressBar" parent="HUD/Root/SafeMargin/Layout/Top Left/Control" unique_id=1647612253]
+layout_mode = 1
+offset_left = 25.0
+offset_top = 26.51
+offset_right = 125.0
+offset_bottom = 37.673332
+scale = Vector2(3, 3)
+value = 86.0
+texture_progress = ExtResource("4_0pgch")
+texture_progress_offset = Vector2(3, 0)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="HUD/Root/SafeMargin/Layout/Top Left/Control/PrimaryBar" unique_id=1760631339]
+modulate = Color(0.7882353, 0.023529412, 0.24313726, 1)
+position = Vector2(84.333336, 4.496667)
+sprite_frames = SubResource("SpriteFrames_rrb4x")
+animation = &"lifebar_wave"
+autoplay = "lifebar_wave"
+frame_progress = 0.9130171
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="HUD/Root/SafeMargin/Layout/Top Left/Control/PrimaryBar/AnimatedSprite2D" unique_id=1970427335]
+modulate = Color(0.7882353, 0.023529412, 0.24313726, 1)
+material = SubResource("CanvasItemMaterial_gd1db")
+position = Vector2(0.33332825, 0)
+scale = Vector2(0.33333334, 0.33333334)
+emitting = false
+texture = ExtResource("6_rp7bd")
+lifetime = 0.2
+one_shot = true
+explosiveness = 0.9
+randomness = 0.14
+lifetime_randomness = 0.2
+gravity = Vector2(0, 1000)
+initial_velocity_min = 200.0
+initial_velocity_max = 500.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color_ramp = SubResource("Gradient_cbgfx")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Conduit01" type="TextureProgressBar" parent="HUD/Root/SafeMargin/Layout/Top Left/Control" unique_id=1394889117]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 51.0
+offset_right = 46.0
+offset_bottom = 61.0
+scale = Vector2(2, 2)
+value = 25.0
+fill_mode = 2
+nine_patch_stretch = true
+texture_progress = ExtResource("6_34we5")
+tint_progress = Color(0.7882353, 0.023529412, 0.24313726, 1)
+
+[node name="Conduit02" type="TextureProgressBar" parent="HUD/Root/SafeMargin/Layout/Top Left/Control" unique_id=1557591552]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 51.0
+offset_right = 76.0
+offset_bottom = 61.0
+scale = Vector2(2, 2)
+value = 25.0
+fill_mode = 2
+nine_patch_stretch = true
+texture_progress = ExtResource("6_34we5")
+tint_progress = Color(0.7882353, 0.023529412, 0.24313726, 1)
+
+[node name="Conduit03" type="TextureProgressBar" parent="HUD/Root/SafeMargin/Layout/Top Left/Control" unique_id=1360902996]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 51.0
+offset_right = 106.0
+offset_bottom = 61.0
+scale = Vector2(2, 2)
+value = 25.0
+fill_mode = 2
+nine_patch_stretch = true
+texture_progress = ExtResource("6_34we5")
+tint_progress = Color(0.7882353, 0.023529412, 0.24313726, 1)
+
+[node name="SecondaryBar" type="TextureProgressBar" parent="HUD/Root/SafeMargin/Layout/Top Left/Control" unique_id=137813413]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 66.0
+offset_right = 103.0
+offset_bottom = 68.0
+scale = Vector2(3, 3)
+value = 100.0
+texture_progress = ExtResource("7_sj0kx")
+tint_progress = Color(0.7882353, 0.023529412, 0.24313726, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HUD/Root/SafeMargin/Layout/Top Left/Control" unique_id=701840497]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 25.0
+offset_right = 152.755
+offset_bottom = 45.23
+theme_override_fonts/normal_font = ExtResource("3_2dvfe")
+theme_override_font_sizes/normal_font_size = 9
+text = "270/300"
+scroll_active = false
+autowrap_mode = 0
+vertical_alignment = 1
+
+[node name="Top Center" type="Control" parent="HUD/Root/SafeMargin/Layout" unique_id=639284468]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -47.0
-offset_top = 12.895
-offset_right = 47.0
-offset_bottom = 52.895
+offset_left = -56.505005
+offset_top = 23.1
+offset_right = -56.505005
+offset_bottom = 23.1
 grow_horizontal = 2
 
 [node name="RichTextLabel" type="RichTextLabel" parent="HUD/Root/SafeMargin/Layout/Top Center" unique_id=538979071]
-layout_mode = 2
+clip_contents = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_top = -8.19
+offset_right = 132.0
+offset_bottom = 38.81
+grow_horizontal = 2
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.9515795, 0.95157963, 0.9515795, 1)
-theme_override_colors/font_shadow_color = Color(0.24090871, 0.32557306, 0.4475397, 0.11764706)
-theme_override_constants/shadow_outline_size = 1
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
+theme_override_colors/font_shadow_color = Color(0.05490196, 0.039215688, 0.07058824, 0.827451)
+theme_override_constants/shadow_offset_x = 5
+theme_override_constants/shadow_offset_y = 5
 theme_override_fonts/normal_font = ExtResource("3_hksjp")
+theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
-text = "00: 00"
+text = "00:00"
 fit_content = true
 autowrap_mode = 0
 
@@ -5052,35 +5544,117 @@ offset_bottom = 33.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Control" type="Control" parent="HUD/Root/SafeMargin/Layout/Center" unique_id=1575090443]
+[node name="Ready" type="Control" parent="HUD/Root/SafeMargin/Layout/Center" unique_id=1575090443]
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_scale = Vector2(6.19, 6.19)
 
-[node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Center/Control" unique_id=1364330257]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/Root/SafeMargin/Layout/Center/Ready" unique_id=253952273]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_smxo4")
+autoplay = &"ready"
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Center/Ready" unique_id=1364330257]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -106.83
-offset_top = 7.235
-offset_right = 106.83
-offset_bottom = 16.234999
+offset_left = -106.83002
+offset_top = 7.2349854
+offset_right = 106.82999
+offset_bottom = 16.234985
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.94509804)
 
-[node name="READY" type="RichTextLabel" parent="HUD/Root/SafeMargin/Layout/Center" unique_id=727962299]
-layout_mode = 2
+[node name="Control" type="Control" parent="HUD/Root/SafeMargin/Layout/Center/Ready" unique_id=1515788880]
+anchors_preset = 0
+offset_right = 135.03882
+offset_bottom = 63.0
+
+[node name="READY" type="RichTextLabel" parent="HUD/Root/SafeMargin/Layout/Center/Ready/Control" unique_id=727962299]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -67.52
+offset_top = -37.5
+offset_right = 232.48001
+offset_bottom = 33.11
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
 theme_override_colors/default_color = Color(0.9515795, 0.95157963, 0.9515795, 1)
 theme_override_fonts/normal_font = ExtResource("3_hksjp")
-theme_override_font_sizes/normal_font_size = 38
+theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "READY?"
 fit_content = true
+scroll_active = false
 autowrap_mode = 0
+shortcut_keys_enabled = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PopUp" type="Control" parent="HUD/Root/SafeMargin/Layout/Center" unique_id=1568148309]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Center/PopUp" unique_id=584413536]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -117.942
+offset_top = -136.825
+offset_right = 117.94298
+offset_bottom = -64.825
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.054599997, 0.0392, 0.07, 1)
+
+[node name="RichTextLabel" type="RichTextLabel" parent="HUD/Root/SafeMargin/Layout/Center/PopUp/ColorRect" unique_id=1063778827]
+layout_mode = 0
+offset_left = 61.51205
+offset_top = 7.350007
+offset_right = 230.51205
+offset_bottom = 77.350006
+theme_override_fonts/normal_font = ExtResource("4_omked")
+bbcode_enabled = true
+text = "Nice car! Smells like death."
+
+[node name="TextureRect2" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Center/PopUp/ColorRect" unique_id=1816474540]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.9429626
+offset_top = -9.175018
+offset_right = 2.0570374
+offset_bottom = 0.82499695
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(2, 2)
+texture = ExtResource("6_2nkdx")
+stretch_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Center/PopUp/ColorRect" unique_id=1396256390]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -45.665
+offset_top = -92.0
+offset_right = 46.335045
+grow_vertical = 0
+texture = ExtResource("5_2nkdx")
 
 [node name="Top Right" type="VBoxContainer" parent="HUD/Root/SafeMargin/Layout" unique_id=1057050297]
 layout_mode = 1
@@ -5102,10 +5676,10 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -187.11
-offset_top = 42.2
-offset_right = -1.1100006
-offset_bottom = 66.200005
+offset_left = -219.00002
+offset_top = 52.0
+offset_right = -33.000015
+offset_bottom = 76.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_colors/default_color = Color(0.96035105, 0.96035105, 0.96035093, 1)
@@ -5115,8 +5689,10 @@ theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "COMBO"
 fit_content = true
+scroll_active = false
 autowrap_mode = 0
 tab_size = 5
+horizontal_alignment = 2
 
 [node name="Control" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Word Combo/COMBO BACK" unique_id=1589727914]
 clip_contents = true
@@ -5144,8 +5720,483 @@ theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "COMBO"
 fit_content = true
+scroll_active = false
 autowrap_mode = 0
 tab_size = 5
+horizontal_alignment = 2
+
+[node name="Combo Bar" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right" unique_id=1774421400]
+layout_mode = 2
+
+[node name="ComboBar" type="TextureProgressBar" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar" unique_id=1445950422]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 12.0
+offset_right = -24.0
+offset_bottom = 92.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+max_value = 10.0
+value = 5.0
+fill_mode = 3
+texture_under = ExtResource("8_7pk42")
+texture_progress = ExtResource("9_smxo4")
+tint_under = Color(0.10370001, 0.45810995, 0.61, 0.78039217)
+
+[node name="Control" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar" unique_id=1195163577]
+anchors_preset = 0
+offset_left = -1.333313
+offset_top = 72.0
+offset_right = 38.666687
+offset_bottom = 112.0
+
+[node name="Steps" type="VBoxContainer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control" unique_id=870862527]
+layout_mode = 1
+offset_top = -71.885
+offset_right = 10.0
+offset_bottom = 8.114998
+theme_override_constants/separation = 8
+
+[node name="Step" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=1714144881]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step" unique_id=1395878933]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.41, 0)
+offset_transform_scale = Vector2(1.19, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step" unique_id=1970184288]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step2" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=1414848894]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step2" unique_id=242736129]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.41, 0)
+offset_transform_scale = Vector2(0.20499998, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 0.16000003, 0.2020002, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step2" unique_id=349921846]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step3" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=760148552]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step3" unique_id=606830537]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.41, 0)
+offset_transform_scale = Vector2(0.20499998, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 0.16000003, 0.2020002, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step3" unique_id=651608324]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step4" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=1376073542]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step4" unique_id=208697071]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.41, 0)
+offset_transform_scale = Vector2(0.20499998, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 0.16000003, 0.2020002, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step4" unique_id=1202881133]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step5" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=687983677]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step5" unique_id=488254031]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.41, 0)
+offset_transform_scale = Vector2(0.20499998, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 0.16000003, 0.2020002, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step5" unique_id=1869357754]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step6" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=421493252]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step6" unique_id=865011905]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.41, 0)
+offset_transform_scale = Vector2(0.20499998, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 0.16000003, 0.2020002, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step6" unique_id=711753147]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step7" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=1919093322]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step7" unique_id=1286875691]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.41, 0)
+offset_transform_scale = Vector2(0.20499998, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 0.16000003, 0.2020002, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step7" unique_id=580818297]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step8" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=275253193]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step8" unique_id=1691724419]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.41, 0)
+offset_transform_scale = Vector2(0.20499998, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 0.16000003, 0.2020002, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step8" unique_id=1214541270]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step9" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=2020395744]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step9" unique_id=1660518873]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.41, 0)
+offset_transform_scale = Vector2(0.20499998, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 0.16000003, 0.2020002, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step9" unique_id=472558620]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step10" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps" unique_id=1608893935]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step10" unique_id=2017990972]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.41, 0)
+offset_transform_scale = Vector2(0.20499998, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 0.16000003, 0.2020002, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar/Control/Steps/Step10" unique_id=1583044754]
+root_node = NodePath("../../../..")
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Max" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar" unique_id=609282899]
+layout_mode = 0
+offset_left = -13.666666
+offset_top = 0.3333335
+offset_right = 26.333334
+offset_bottom = 40.333332
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_rrfj3")
+stretch_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo Bar/ComboBar" unique_id=826380735]
+libraries/ = SubResource("AnimationLibrary_xsjy7")
+autoplay = &"combobar_max"
+
+[node name="Combo List" type="Control" parent="HUD/Root/SafeMargin/Layout/Top Right" unique_id=2004067786]
+layout_mode = 2
+
+[node name="Combo List" type="VBoxContainer" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo List" unique_id=1490290230]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -190.0
+offset_top = 100.0
+offset_right = -40.0
+offset_bottom = 288.91568
+grow_horizontal = 0
+theme_override_constants/separation = 2
+
+[node name="Combo Entry" type="RichTextLabel" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo List/Combo List" unique_id=1327270547]
+layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("7_5ovmt")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "manji"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="Combo Entry2" type="RichTextLabel" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo List/Combo List" unique_id=70981435]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.7490196, 0, 0.23137255, 1)
+theme_override_fonts/normal_font = ExtResource("7_5ovmt")
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+text = "long drift
+"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="Combo Entry3" type="RichTextLabel" parent="HUD/Root/SafeMargin/Layout/Top Right/Combo List/Combo List" unique_id=202935716]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.74934185, 1.8746927e-05, 0.2300435, 1)
+theme_override_fonts/normal_font = ExtResource("7_5ovmt")
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+text = "donut"
+fit_content = true
+horizontal_alignment = 2
+
+[node name="BottomLeft" type="HBoxContainer" parent="HUD/Root/SafeMargin/Layout" unique_id=919034697]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 74.47
+offset_top = -40.505005
+offset_right = 254.47025
+offset_bottom = -40.505005
+grow_vertical = 0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+theme_override_constants/separation = 60
+
+[node name="Slot3" type="Control" parent="HUD/Root/SafeMargin/Layout/BottomLeft" unique_id=1564162607]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/BottomLeft/Slot3" unique_id=1413923331]
+modulate = Color(3.85046e-07, 0.33800516, 0.49037755, 0.18039216)
+layout_mode = 0
+offset_left = -20.0
+offset_top = -37.0
+offset_right = 20.0
+offset_bottom = 3.0
+scale = Vector2(2, 2)
+texture = ExtResource("18_34we5")
+expand_mode = 1
+stretch_mode = 2
+
+[node name="CharmShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/BottomLeft/Slot3" unique_id=121291518]
+modulate = Color(0, 0, 0, 0.6666667)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -28.835
+offset_top = -30.494995
+offset_right = 35.165
+offset_bottom = 33.505005
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_ak2cw")
+stretch_mode = 3
+
+[node name="CharmTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/BottomLeft/Slot3" unique_id=1109587978]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_ak2cw")
+stretch_mode = 3
+
+[node name="Slot2" type="Control" parent="HUD/Root/SafeMargin/Layout/BottomLeft" unique_id=1078907927]
+layout_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/BottomLeft/Slot2" unique_id=1114739959]
+modulate = Color(3.85046e-07, 0.33800516, 0.49037755, 0.18039216)
+layout_mode = 0
+offset_left = -20.0
+offset_top = -37.0
+offset_right = 20.0
+offset_bottom = 3.0
+scale = Vector2(2, 2)
+texture = ExtResource("18_34we5")
+expand_mode = 1
+stretch_mode = 2
+
+[node name="CharmShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/BottomLeft/Slot2" unique_id=714623286]
+modulate = Color(0, 0, 0, 0.6666667)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -28.834991
+offset_top = -29.494995
+offset_right = 35.16501
+offset_bottom = 34.505005
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_h4te4")
+stretch_mode = 3
+
+[node name="CharmTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/BottomLeft/Slot2" unique_id=1722246350]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_h4te4")
+stretch_mode = 3
+
+[node name="Slot1" type="Control" parent="HUD/Root/SafeMargin/Layout/BottomLeft" unique_id=1195484425]
+layout_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/BottomLeft/Slot1" unique_id=1087585848]
+modulate = Color(3.85046e-07, 0.33800516, 0.49037755, 0.18039216)
+layout_mode = 0
+offset_left = -20.0
+offset_top = -37.0
+offset_right = 20.0
+offset_bottom = 3.0
+scale = Vector2(2, 2)
+texture = ExtResource("18_34we5")
+expand_mode = 1
+stretch_mode = 2
+flip_h = true
+
+[node name="CharmShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/BottomLeft/Slot1" unique_id=1462168590]
+modulate = Color(0, 0, 0, 0.6666667)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -28.834991
+offset_top = -29.494995
+offset_right = 35.16501
+offset_bottom = 34.505005
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bmxfp")
+stretch_mode = 3
+
+[node name="CharmTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/BottomLeft/Slot1" unique_id=1435059443]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_bmxfp")
+stretch_mode = 3
+
+[node name="Control" type="Control" parent="HUD/Root/SafeMargin/Layout/BottomLeft" unique_id=604140521]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="HUD/Root/SafeMargin/Layout/BottomLeft/Control" unique_id=8333949]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -247.35
+offset_top = 21.18
+offset_right = -120.69002
+offset_bottom = 43.449947
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9, 0.97833335, 1, 0.6313726)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7764706)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/font = ExtResource("7_5ovmt")
+text = "charms"
+vertical_alignment = 1
 
 [node name="Bottom Left" type="VBoxContainer" parent="HUD/Root/SafeMargin/Layout" unique_id=519088579]
 layout_mode = 1
@@ -5157,117 +6208,6 @@ offset_right = 40.0
 grow_vertical = 0
 offset_transform_enabled = true
 offset_transform_position = Vector2(60.375, -6.835)
-
-[node name="CharmSlots" type="GridContainer" parent="HUD/Root/SafeMargin/Layout/Bottom Left" unique_id=437056030]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 8
-theme_override_constants/h_separation = 65
-theme_override_constants/v_separation = 1
-columns = 4
-
-[node name="Slot3" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots" unique_id=1564162607]
-layout_mode = 2
-
-[node name="CharmShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots/Slot3" unique_id=121291518]
-modulate = Color(0, 0, 0, 0.6666667)
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("5_ak2cw")
-stretch_mode = 3
-
-[node name="CharmTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots/Slot3" unique_id=1109587978]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("5_ak2cw")
-stretch_mode = 3
-
-[node name="Slot2" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots" unique_id=1078907927]
-layout_mode = 2
-
-[node name="CharmShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots/Slot2" unique_id=714623286]
-modulate = Color(0, 0, 0, 0.6666667)
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("3_h4te4")
-stretch_mode = 3
-
-[node name="CharmTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots/Slot2" unique_id=1722246350]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("3_h4te4")
-stretch_mode = 3
-
-[node name="Slot1" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots" unique_id=1195484425]
-layout_mode = 2
-
-[node name="CharmShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots/Slot1" unique_id=1462168590]
-modulate = Color(0, 0, 0, 0.6666667)
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("3_bmxfp")
-stretch_mode = 3
-
-[node name="CharmTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Left/CharmSlots/Slot1" unique_id=1435059443]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("3_bmxfp")
-stretch_mode = 3
-
-[node name="Control" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Left" unique_id=604140521]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="Label" type="Label" parent="HUD/Root/SafeMargin/Layout/Bottom Left/Control" unique_id=8333949]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = -52.68
-offset_top = 3.3400002
-offset_right = 73.97999
-offset_bottom = 25.609955
-grow_vertical = 2
-theme_override_colors/font_color = Color(0.652364, 0.9305054, 0.99999994, 1)
-theme_override_fonts/font = ExtResource("7_5ovmt")
-text = "charms"
-vertical_alignment = 1
 
 [node name="Bottom Center" type="VBoxContainer" parent="HUD/Root/SafeMargin/Layout" unique_id=373065927]
 layout_mode = 1
@@ -5282,209 +6222,213 @@ offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="Bottom Right" type="VBoxContainer" parent="HUD/Root/SafeMargin/Layout" unique_id=1612627410]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -330.0
-offset_top = -40.0
-offset_right = -89.99951
-grow_horizontal = 0
-grow_vertical = 0
-
-[node name="WeaponSlots" type="GridContainer" parent="HUD/Root/SafeMargin/Layout/Bottom Right" unique_id=1833954886]
-layout_mode = 2
+[node name="WeaponSlots" type="VBoxContainer" parent="HUD/Root/SafeMargin/Layout" unique_id=555842244]
+layout_mode = 0
+offset_left = 1216.0
+offset_top = 460.0
+offset_right = 1216.0
+offset_bottom = 680.0
 size_flags_horizontal = 8
 size_flags_vertical = 0
-theme_override_constants/h_separation = 80
-theme_override_constants/v_separation = 1
-columns = 4
+theme_override_constants/separation = 55
 
-[node name="Slot2" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots" unique_id=683545899]
-layout_mode = 2
-
-[node name="WeaponShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots/Slot2" unique_id=226084758]
-modulate = Color(0, 0, 0, 0.6666667)
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -16.0
-offset_top = -32.0
-offset_right = 16.0
-grow_horizontal = 2
-grow_vertical = 0
-scale = Vector2(2, 2)
-mouse_filter = 2
-texture = ExtResource("6_4fi5a")
-stretch_mode = 3
-
-[node name="WeaponTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots/Slot2" unique_id=831071187]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -16.0
-offset_top = -32.0
-offset_right = 16.0
-grow_horizontal = 2
-grow_vertical = 0
-scale = Vector2(2, 2)
-mouse_filter = 2
-texture = ExtResource("6_4fi5a")
-stretch_mode = 3
-
-[node name="Slot1" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots" unique_id=364669522]
-layout_mode = 2
-
-[node name="WeaponShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots/Slot1" unique_id=1782511795]
-modulate = Color(0, 0, 0, 0.6666667)
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -16.0
-offset_top = -32.0
-offset_right = 16.0
-grow_horizontal = 2
-grow_vertical = 0
-scale = Vector2(2, 2)
-mouse_filter = 2
-texture = ExtResource("7_b5vjr")
-stretch_mode = 3
-
-[node name="WeaponTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots/Slot1" unique_id=356163377]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -16.0
-offset_top = -32.0
-offset_right = 16.0
-grow_horizontal = 2
-grow_vertical = 0
-scale = Vector2(2, 2)
-mouse_filter = 2
-texture = ExtResource("7_b5vjr")
-stretch_mode = 3
-
-[node name="Slot3" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots" unique_id=1051088861]
-layout_mode = 2
-
-[node name="WeaponShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots/Slot3" unique_id=315941049]
-modulate = Color(0, 0, 0, 0.6666667)
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -16.0
-offset_top = -32.0
-offset_right = 16.0
-grow_horizontal = 2
-grow_vertical = 0
-scale = Vector2(2, 2)
-mouse_filter = 2
-texture = ExtResource("8_2dvfe")
-stretch_mode = 3
-
-[node name="WeaponTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots/Slot3" unique_id=1368490094]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -16.0
-offset_top = -32.0
-offset_right = 16.0
-grow_horizontal = 2
-grow_vertical = 0
-scale = Vector2(2, 2)
-mouse_filter = 2
-texture = ExtResource("8_2dvfe")
-stretch_mode = 3
-
-[node name="Slot4" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots" unique_id=703966951]
-layout_mode = 2
-
-[node name="WeaponShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots/Slot4" unique_id=1949313019]
-modulate = Color(0, 0, 0, 0.6666667)
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -16.0
-offset_top = -32.0
-offset_right = 16.0
-grow_horizontal = 2
-grow_vertical = 0
-scale = Vector2(2, 2)
-mouse_filter = 2
-texture = ExtResource("10_5ovmt")
-stretch_mode = 3
-
-[node name="WeaponTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/Bottom Right/WeaponSlots/Slot4" unique_id=243343260]
-texture_filter = 1
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -16.0
-offset_top = -32.0
-offset_right = 16.0
-grow_horizontal = 2
-grow_vertical = 0
-scale = Vector2(2, 2)
-mouse_filter = 2
-texture = ExtResource("10_5ovmt")
-stretch_mode = 3
-
-[node name="Control2" type="Control" parent="HUD/Root/SafeMargin/Layout/Bottom Right" unique_id=1569691827]
+[node name="Control2" type="Control" parent="HUD/Root/SafeMargin/Layout/WeaponSlots" unique_id=1569691827]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="HUD/Root/SafeMargin/Layout/Bottom Right/Control2" unique_id=385404220]
+[node name="Label" type="Label" parent="HUD/Root/SafeMargin/Layout/WeaponSlots/Control2" unique_id=385404220]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -16.884995
-offset_top = -14.45
-offset_right = 87.84015
-offset_bottom = 22.55
+offset_left = 32.0
+offset_top = 99.000015
+offset_right = 136.72514
+offset_bottom = 136.0
 grow_horizontal = 0
 grow_vertical = 2
+rotation = -1.5707964
 theme_override_colors/font_color = Color(0.652364, 0.9305054, 0.99999994, 1)
 theme_override_fonts/font = ExtResource("7_5ovmt")
 text = "weapons"
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="Slot1" type="Control" parent="HUD/Root/SafeMargin/Layout/WeaponSlots" unique_id=364669522]
+layout_mode = 2
+
+[node name="WeaponShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/WeaponSlots/Slot1" unique_id=1782511795]
+modulate = Color(0, 0, 0, 0.6666667)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("7_b5vjr")
+stretch_mode = 3
+
+[node name="WeaponTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/WeaponSlots/Slot1" unique_id=356163377]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("7_b5vjr")
+stretch_mode = 3
+
+[node name="Slot2" type="Control" parent="HUD/Root/SafeMargin/Layout/WeaponSlots" unique_id=683545899]
+layout_mode = 2
+
+[node name="WeaponShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/WeaponSlots/Slot2" unique_id=226084758]
+modulate = Color(0, 0, 0, 0.6666667)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("6_4fi5a")
+stretch_mode = 3
+
+[node name="WeaponTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/WeaponSlots/Slot2" unique_id=831071187]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("6_4fi5a")
+stretch_mode = 3
+
+[node name="Slot3" type="Control" parent="HUD/Root/SafeMargin/Layout/WeaponSlots" unique_id=1051088861]
+layout_mode = 2
+
+[node name="WeaponShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/WeaponSlots/Slot3" unique_id=315941049]
+modulate = Color(0, 0, 0, 0.6666667)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("8_2dvfe")
+stretch_mode = 3
+
+[node name="WeaponTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/WeaponSlots/Slot3" unique_id=1368490094]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("8_2dvfe")
+stretch_mode = 3
+
+[node name="Slot4" type="Control" parent="HUD/Root/SafeMargin/Layout/WeaponSlots" unique_id=703966951]
+layout_mode = 2
+
+[node name="WeaponShadow" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/WeaponSlots/Slot4" unique_id=1949313019]
+modulate = Color(0, 0, 0, 0.6666667)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("10_5ovmt")
+stretch_mode = 3
+
+[node name="WeaponTexture" type="TextureRect" parent="HUD/Root/SafeMargin/Layout/WeaponSlots/Slot4" unique_id=243343260]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 16.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+texture = ExtResource("10_5ovmt")
+stretch_mode = 3
+
+[node name="CenterLeft" type="VBoxContainer" parent="HUD/Root/SafeMargin/Layout" unique_id=1612627410]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1493.0
+offset_top = -304.0
+offset_right = -1252.9995
+offset_bottom = -135.0
+grow_horizontal = 0
+grow_vertical = 0
 
 [node name="VFX" type="GPUParticles2D" parent="." unique_id=236192021]
 top_level = true
@@ -7011,7 +7955,7 @@ wear_lines = Array[ExtResource("74_5dgyk")]([SubResource("Resource_v1ttx")])
 stamp_color = Color(0.11995789, 0.12939501, 0.11681192, 0.654902)
 detail_color = Color(0.038397167, 0.038397167, 0.03839716, 1)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D2" unique_id=424408894]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D2" unique_id=364250161]
 modulate = Color(0.21960784, 0.21960784, 0.21960784, 0.61960787)
 
 [node name="RoadBrushPath2D" type="Path2D" parent="Land_layers/Roads" unique_id=1520984235]
@@ -7044,10 +7988,10 @@ modulate = Color(0.10013283, 0.111220814, 0.100132935, 0.654902)
 [node name="DetailLayer" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=859240602]
 modulate = Color(0.654902, 0.654902, 0.654902, 0.039215688)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=1208646148]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=1631358253]
 modulate = Color(0.1882353, 0.1882353, 0.1882353, 0.12941177)
 
-[node name="WearLine_1" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=1740707512]
+[node name="WearLine_1" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=1446580005]
 modulate = Color(0.05490196, 0.05490196, 0.05490196, 0.20392157)
 
 [node name="RoadBrushPath2D3" parent="Land_layers/Roads" unique_id=1071800667 instance=ExtResource("83_3js2r")]
@@ -7064,7 +8008,7 @@ wear_lines = Array[ExtResource("74_5dgyk")]([SubResource("Resource_v1ttx")])
 stamp_color = Color(0.11995789, 0.12939501, 0.11681192, 0.654902)
 detail_color = Color(0.038397167, 0.038397167, 0.03839716, 1)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D3" unique_id=53814836]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D3" unique_id=549106499]
 modulate = Color(0.21960784, 0.21960784, 0.21960784, 0.61960787)
 
 [node name="Player" type="Node2D" parent="." unique_id=1892447495]
