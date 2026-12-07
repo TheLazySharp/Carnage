@@ -345,8 +345,36 @@ tracks/1/keys = {
 "values": [Color(1, 1, 1, 1)]
 }
 
-[sub_resource type="Animation" id="Animation_y1ber"]
+[sub_resource type="Animation" id="Animation_34we5"]
 resource_name = "combobar_step01-04"
+length = 0.12
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/Steps/Step/ColorRect:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11528613),
+"transitions": PackedFloat32Array(3.605001, 1),
+"update": 0,
+"values": [Vector2(1.19, 1), Vector2(0.205, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Steps/Step/ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.049564987, 0.06666667, 0.11528612, 0.11977051),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.5019608, 0.64705884, 1), Color(1, 0.2858838, 0.548712, 1), Color(0.7294118, 0.03137255, 0.23529412, 1), Color(1, 0.16000003, 0.2020002, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_y1ber"]
+resource_name = "combobar_step05-07"
 length = 0.12
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -374,7 +402,7 @@ tracks/1/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_bndhb"]
-resource_name = "combobar_step05_07"
+resource_name = "combobar_step08-10"
 length = 0.12
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -402,7 +430,7 @@ tracks/1/keys = {
 }
 
 [sub_resource type="Animation" id="Animation_0pgch"]
-resource_name = "combobar_step08-09"
+resource_name = "combobar_step11-12"
 length = 0.12
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -426,11 +454,11 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.049564987, 0.06666667, 0.11528612, 0.11977051),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 0.8526275, 0.6478646, 1), Color(0.9999998, 0.7793067, 0.4559853, 1), Color(1, 0.6901961, 0.09019608, 1), Color(1, 0.16000003, 0.2020002, 0)]
+"values": [Color(1, 1, 1, 1), Color(1, 0.8526275, 0.6478646, 1), Color(0.9999998, 0.7793067, 0.4559853, 1), Color(1, 0.75686276, 0.09019608, 1), Color(1, 0.16000003, 0.2020002, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_rp7bd"]
-resource_name = "combobar_step10"
+resource_name = "combobar_step13"
 length = 0.12
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -460,10 +488,11 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_34we5"]
 _data = {
 &"RESET": SubResource("Animation_wiqah"),
-&"combobar_step01-04": SubResource("Animation_y1ber"),
-&"combobar_step05_07": SubResource("Animation_bndhb"),
-&"combobar_step08-09": SubResource("Animation_0pgch"),
-&"combobar_step10": SubResource("Animation_rp7bd")
+&"combobar_step01-04": SubResource("Animation_34we5"),
+&"combobar_step05-07": SubResource("Animation_y1ber"),
+&"combobar_step08-10": SubResource("Animation_bndhb"),
+&"combobar_step11-12": SubResource("Animation_0pgch"),
+&"combobar_step13": SubResource("Animation_rp7bd")
 }
 
 [sub_resource type="Animation" id="Animation_sj0kx"]
@@ -5411,7 +5440,7 @@ position = Vector2(84.333336, 4.496667)
 sprite_frames = SubResource("SpriteFrames_rrb4x")
 animation = &"lifebar_wave"
 autoplay = "lifebar_wave"
-frame_progress = 0.9130171
+frame_progress = 0.21538177
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="HUD/Root/SafeMargin/Layout/Top Left/Control/PrimaryBar/AnimatedSprite2D" unique_id=1970427335]
 modulate = Color(0.7882353, 0.023529412, 0.24313726, 1)
@@ -5741,7 +5770,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(3, 3)
 max_value = 10.0
-value = 5.0
+value = 10.0
 fill_mode = 3
 texture_under = ExtResource("8_7pk42")
 texture_progress = ExtResource("9_smxo4")
@@ -5769,7 +5798,8 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = 8.0
+offset_top = 0.05166626
+offset_bottom = 11.051666
 grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
