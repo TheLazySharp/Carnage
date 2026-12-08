@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://b0veydhfq15p5"]
 
 [ext_resource type="Script" uid="uid://cq1pthas2l5yi" path="res://Scripts/UI/blood_hud.gd" id="1_5wt7w"]
+[ext_resource type="Script" uid="uid://ykv0w2dfothx" path="res://Scripts/UI/maneuver_list.gd" id="4_7w0t5"]
 [ext_resource type="FontFile" uid="uid://kgitlfu8ltvm" path="res://Fonts/GravityBold8_COMBO.ttf" id="4_vg2v0"]
 [ext_resource type="Shader" uid="uid://emuycmeolx6o" path="res://Shaders/combo_word.gdshader" id="4_wdp25"]
 [ext_resource type="Script" uid="uid://dt2h72s8x5oog" path="res://Scripts/UI/TEXTS/combo_word.gd" id="5_vg2v0"]
 [ext_resource type="PackedScene" uid="uid://ccaily2n3xbbk" path="res://Scenes/UI/multiplier_bar.tscn" id="7_5ul1y"]
 [ext_resource type="FontFile" uid="uid://cphq4tli08ehr" path="res://Fonts/carnage.ttf" id="7_ufal1"]
+[ext_resource type="FontFile" uid="uid://bkw0lisalcs5o" path="res://Assets/Léonce/HUD/Fonts/GravityBold8.ttf" id="8_camu2"]
 [ext_resource type="Script" uid="uid://rkltbl65g0fd" path="res://Scripts/FONTS/GUI_TIMER.gd" id="8_vg2v0"]
 [ext_resource type="Script" uid="uid://bxpjp0lssuhx4" path="res://Scripts/UI/gear_icon.gd" id="9_sr6w0"]
 [ext_resource type="FontFile" uid="uid://clqmp3rgaclrm" path="res://Fonts/Oxanium-Bold.ttf" id="12_p8bil"]
@@ -341,17 +343,24 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ComboWord" type="Label" parent="Combos" unique_id=159879408 groups=["combo_word"]]
-material = SubResource("ShaderMaterial_5ul1y")
+[node name="ComboList" type="VBoxContainer" parent="Combos" unique_id=889170344 node_paths=PackedStringArray("entry_labels")]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -159.0
-offset_top = 40.0
-offset_right = -28.0
-offset_bottom = 78.0
-grow_horizontal = 0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 245.0
+offset_top = 14.0
+offset_right = 557.5
+offset_bottom = 145.0
+grow_horizontal = 2
+theme_override_constants/separation = 8
+script = ExtResource("4_7w0t5")
+entry_labels = [NodePath("Label"), NodePath("Label2"), NodePath("Label3"), NodePath("Label4"), NodePath("Label5")]
+newest_color = Color(0.95445794, 3.6098063e-06, 1.347661e-06, 1)
+
+[node name="ComboWord" type="Label" parent="Combos/ComboList" unique_id=159879408 groups=["combo_word"]]
+material = SubResource("ShaderMaterial_5ul1y")
+layout_mode = 2
 size_flags_horizontal = 8
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -360,6 +369,43 @@ theme_override_font_sizes/font_size = 24
 text = "COMBO"
 vertical_alignment = 1
 script = ExtResource("5_vg2v0")
+
+[node name="Label" type="Label" parent="Combos/ComboList" unique_id=1564647794]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_camu2")
+theme_override_font_sizes/font_size = 12
+text = "reverse 180 amplified !"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Combos/ComboList" unique_id=1177986329]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_camu2")
+theme_override_font_sizes/font_size = 10
+text = "Spin 360 !"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Combos/ComboList" unique_id=1434808276]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_camu2")
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="Combos/ComboList" unique_id=426545493]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_camu2")
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="Combos/ComboList" unique_id=684638456]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_camu2")
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="UltimateGauge" type="ProgressBar" parent="Combos" unique_id=2144426514]
 layout_mode = 0

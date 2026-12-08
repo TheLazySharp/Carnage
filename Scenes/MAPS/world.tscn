@@ -14,8 +14,6 @@
 [ext_resource type="Script" uid="uid://bsovnon034r6n" path="res://Scripts/FONTS/GUI_READY.gd" id="11_nycyy"]
 [ext_resource type="Texture2D" uid="uid://cigoc373iff72" path="res://Assets/UI/white_arrow.png" id="12_yi0q0"]
 [ext_resource type="PackedScene" uid="uid://cmi5s38sxx8n1" path="res://Scenes/MENU/pause.tscn" id="13_ux4l1"]
-[ext_resource type="FontFile" uid="uid://clqmp3rgaclrm" path="res://Fonts/Oxanium-Bold.ttf" id="14_ibt6b"]
-[ext_resource type="Script" uid="uid://u6ax1pacfg6e" path="res://Scripts/UI/maneuver_label.gd" id="14_jgm5j"]
 [ext_resource type="Script" uid="uid://bglt4nv3oey0d" path="res://Scripts/UI/exit_arrow.gd" id="15_kimld"]
 [ext_resource type="Texture2D" uid="uid://q1vqg1yau86s" path="res://Assets/UI/arrow_moving_sheet.png" id="16_4n5nh"]
 [ext_resource type="Script" uid="uid://c2jelaeucrhqb" path="res://Scripts/UI/codec_line.gd" id="17_2jlsx"]
@@ -376,20 +374,6 @@ autoplay = &"blinking_red"
 
 [node name="Pause" parent="CanvasLayer" unique_id=739595383 instance=ExtResource("13_ux4l1")]
 visible = false
-
-[node name="ManeuverLabel" type="Label" parent="CanvasLayer" unique_id=229804214]
-z_index = 10
-offset_left = 959.0
-offset_top = 197.25616
-offset_right = 1279.0
-offset_bottom = 247.25616
-theme_override_colors/font_color = Color(1, 0.7764706, 0, 1)
-theme_override_fonts/font = ExtResource("14_ibt6b")
-theme_override_font_sizes/font_size = 20
-text = "Maneuver name"
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("14_jgm5j")
 
 [node name="ExitArrow" type="Node2D" parent="CanvasLayer" unique_id=2062152623]
 script = ExtResource("15_kimld")

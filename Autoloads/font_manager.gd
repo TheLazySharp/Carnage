@@ -63,8 +63,8 @@ var FONTS : Dictionary = {
 	types.UX_S_YELLOW:[VGA_NEW_TEXT,20,dark_yellow],
 	types.UX_XS:[VGA_NEW_TEXT,16,Color.WHITE],
 	
-	types.VFX:[OXANIUM,32,dark_yellow],
-	types.VFX_SMALL:[OXANIUM,16,dark_yellow],
+	types.VFX:[CARNAGE,32,dark_yellow],
+	types.VFX_SMALL:[CARNAGE,16,dark_yellow],
 	
 	types.SOLD_OUT:[VGA_NEW_TEXT,38,Color.RED],
 }
