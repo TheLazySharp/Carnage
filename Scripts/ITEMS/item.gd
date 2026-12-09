@@ -35,6 +35,8 @@ func _on_area_entered(area: Area2D) -> void:
 		if item.is_reward():
 			InventoryManager.has_reward = true
 			InventoryManager.rewards.append(item)
+		if !item.pickup_event.is_empty():
+			AudioMaster.play_event(AudioMaster.get_event_description(item.pickup_event))
 		queue_free()
 
 

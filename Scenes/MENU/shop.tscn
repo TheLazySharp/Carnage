@@ -11,7 +11,6 @@
 [ext_resource type="Script" uid="uid://cjses3u4dag08" path="res://Scripts/UI/garage_repair_button.gd" id="7_cv1fx"]
 [ext_resource type="Texture2D" uid="uid://doylken6y8od2" path="res://Assets/Characters/Cars/skyline.png" id="8_ag5wl"]
 [ext_resource type="Script" uid="uid://b8qqt5xnga56x" path="res://Scripts/FONTS/GUI_menu.gd" id="8_g63ow"]
-[ext_resource type="AudioStream" uid="uid://dcs41hr6yu2n" path="res://Assets/Audio/SFX/Coins/Cash_register.mp3" id="9_g63ow"]
 [ext_resource type="PackedScene" uid="uid://ni6o5u7pf0rk" path="res://Scenes/ITEMS/maneuver_blood.tscn" id="12_yn0rm"]
 [ext_resource type="Texture2D" uid="uid://dmrml5clvddsu" path="res://Assets/LuckyCharms/magic_tree_gre.png" id="17_srxg8"]
 
@@ -138,6 +137,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_cv1fx")
 text = "
 "
 alignment = 0
+metadata/ui_sound = ""
 
 [node name="Reroll" type="Label" parent="Buttons/Reroll" unique_id=1074617478]
 custom_minimum_size = Vector2(110, 50)
@@ -198,6 +198,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_yn0rm")
 theme_override_styles/focus = SubResource("StyleBoxFlat_wa8nx")
 alignment = 0
 script = ExtResource("7_cv1fx")
+metadata/ui_sound = ""
 
 [node name="Car" type="TextureRect" parent="Buttons/RepairButton" unique_id=929181023]
 custom_minimum_size = Vector2(0, 50)
@@ -350,12 +351,6 @@ layout_mode = 2
 
 [node name="Charm3" parent="CharmContainer" unique_id=1252974416 instance=ExtResource("3_77p00")]
 layout_mode = 2
-
-[node name="Sfx" type="Node" parent="." unique_id=1821439348]
-
-[node name="CashRegister" type="AudioStreamPlayer" parent="Sfx" unique_id=762702990]
-stream = ExtResource("9_g63ow")
-bus = &"SFX"
 
 [node name="InventoryPopup" type="Panel" parent="." unique_id=617254034]
 custom_minimum_size = Vector2(300, 80)

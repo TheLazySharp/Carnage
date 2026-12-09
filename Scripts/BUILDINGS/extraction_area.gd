@@ -39,6 +39,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if extracted or !body.is_in_group("player"):
 		return
 	extracted = true
+	AudioMaster.set_raid_music_progression(AudioMaster.MUSIC_PROGRESSION_MENU)
 	await get_tree().create_timer(2).timeout
 	# The tutorial handles its own exit (back to the menu)
 	if GameMaster.tutorial_active:

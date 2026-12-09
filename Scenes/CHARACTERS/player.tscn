@@ -11,25 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://rnoitvnqcl3t" path="res://Assets/VFX/EXPLO-sheet.png" id="6_m5ekh"]
 [ext_resource type="Script" uid="uid://df8dx67ykj2r3" path="res://Scripts/CHARACTERS/PLAYER/car_collect_zone.gd" id="7_in73v"]
 [ext_resource type="Texture2D" uid="uid://q1vqg1yau86s" path="res://Assets/UI/arrow_moving_sheet.png" id="7_ly7qr"]
-[ext_resource type="AudioStream" uid="uid://bxtjtt4dfuh0d" path="res://Assets/Audio/SFX/Car/car impact.mp3" id="8_y3qw6"]
-[ext_resource type="AudioStream" uid="uid://dekv4gi35dgxy" path="res://Assets/Audio/SFX/Car/car impact2.mp3" id="9_qdvgx"]
-[ext_resource type="AudioStream" uid="uid://drsh8wc3r0lrn" path="res://Assets/Audio/SFX/Car/car_skids_loop.mp3" id="9_qjiw1"]
-[ext_resource type="AudioStream" uid="uid://cjrjqee5gnw0i" path="res://Assets/Audio/SFX/Car/car impact3.mp3" id="10_y3qw6"]
-[ext_resource type="AudioStream" uid="uid://srrrrde7rko6" path="res://Assets/Audio/SFX/Punches/punch_1.mp3" id="11_j1h5o"]
-[ext_resource type="AudioStream" uid="uid://bs5tthsudx3in" path="res://Assets/Audio/SFX/Punches/punch_2.mp3" id="12_ce4r8"]
-[ext_resource type="AudioStream" uid="uid://dphqrbyjduulq" path="res://Assets/Audio/SFX/Car/car-engine-starting.mp3" id="12_s25yl"]
-[ext_resource type="AudioStream" uid="uid://qhbmumufawim" path="res://Assets/Audio/SFX/Punches/punch_3.mp3" id="13_2nu42"]
-[ext_resource type="AudioStream" uid="uid://btw3ucq0agu40" path="res://Assets/Audio/SFX/Car/car crash.mp3" id="13_in73v"]
-[ext_resource type="AudioStream" uid="uid://c1h058l6wcha2" path="res://Assets/Audio/SFX/Punches/punch_clean_1.mp3" id="14_415me"]
 [ext_resource type="Script" uid="uid://b1scnpur1dpt5" path="res://Scripts/CHARACTERS/PLAYER/engine_audio_manager.gd" id="14_iish4"]
-[ext_resource type="AudioStream" uid="uid://d32a414bccx67" path="res://Assets/Audio/SFX/Punches/blood_shot_1.mp3" id="14_nw3je"]
-[ext_resource type="AudioStream" uid="uid://7v4dympd6gdx" path="res://Assets/Audio/SFX/Punches/blood_shot_3.mp3" id="16_1mhlb"]
-[ext_resource type="AudioStream" uid="uid://cas3id7ku45xw" path="res://Assets/Audio/SFX/Punches/punch_clean_4.mp3" id="17_qbsq1"]
 [ext_resource type="Shader" uid="uid://d1quj0fpa74xf" path="res://Shaders/flash.gdshader" id="17_s25yl"]
-[ext_resource type="AudioStream" uid="uid://cakx1tilaui2j" path="res://Assets/Audio/SFX/Punches/punch_thrown_1.mp3" id="18_524rt"]
-[ext_resource type="AudioStream" uid="uid://dxu3hgtossq5l" path="res://Assets/Audio/SFX/Punches/punch_thrown_2.mp3" id="19_4ag0g"]
-[ext_resource type="AudioStream" uid="uid://mmnsosc434q0" path="res://Assets/Audio/SFX/Punches/punch_thrown_3.mp3" id="20_2fauw"]
-[ext_resource type="AudioStream" uid="uid://xla28s85el4h" path="res://Assets/Audio/SFX/Punches/punch_thrown_4.mp3" id="21_0hict"]
 [ext_resource type="Script" uid="uid://cgiigywajssx1" path="res://Scripts/CHARACTERS/PLAYER/car_beacon.gd" id="21_3arfo"]
 [ext_resource type="AudioStream" uid="uid://dxkrhhd1y7ehy" path="res://Assets/Audio/SFX/Car/Beeps/beep_far.mp3" id="22_s25yl"]
 [ext_resource type="AudioStream" uid="uid://bj3qouo8llu14" path="res://Assets/Audio/SFX/Car/Beeps/beep_close.mp3" id="23_vd0i7"]
@@ -43,13 +26,9 @@
 [ext_resource type="PackedScene" uid="uid://b87ivxjudrx3x" path="res://Scenes/WEAPONS/spikes.tscn" id="28_1mhlb"]
 [ext_resource type="Script" uid="uid://dmijtv1xxo7h" path="res://Scripts/CHARACTERS/PLAYER/ultimate_manager.gd" id="29_1ihg5"]
 [ext_resource type="Script" uid="uid://u50nem48pd8" path="res://Scripts/CHARACTERS/PLAYER/sprite_fx_manager.gd" id="29_5bcg3"]
-[ext_resource type="AudioStream" uid="uid://delr0qpu0wyfb" path="res://Assets/Audio/SFX/Spikes/spikes_1.mp3" id="30_4ag0g"]
 [ext_resource type="Shader" uid="uid://d3cku4r77mwvd" path="res://Shaders/neon_underglow.gdshader" id="30_i8f1n"]
 [ext_resource type="Script" uid="uid://2htpyvkt4dyl" path="res://Scripts/VFX/rear_lights.gd" id="30_x1ujy"]
-[ext_resource type="AudioStream" uid="uid://c5mrfw5qec67h" path="res://Assets/Audio/SFX/Spikes/spikes_2.mp3" id="31_2fauw"]
-[ext_resource type="AudioStream" uid="uid://c2fci2ygihjxs" path="res://Assets/Audio/SFX/Spikes/spikes_3.mp3" id="32_0hict"]
 [ext_resource type="Script" uid="uid://gxipkapx4o1t" path="res://Scripts/CHARACTERS/PLAYER/distance_tracker.gd" id="32_i8f1n"]
-[ext_resource type="AudioStream" uid="uid://cnudw1ga7xent" path="res://Assets/Audio/SFX/Spikes/spikes_4.mp3" id="33_ov87q"]
 [ext_resource type="Script" uid="uid://dve7euf78wc0h" path="res://Scripts/CHARACTERS/PLAYER/combo_manager.gd" id="34_mm77v"]
 [ext_resource type="Shader" uid="uid://gymhmxqe7qlw" path="res://Assets/Léonce/Scripts/afterimage_shader.gdshader" id="46_415me"]
 [ext_resource type="PackedScene" uid="uid://ytg7keyo86mu" path="res://Scenes/VFX/tire_mark_emitter.tscn" id="49_2fauw"]
@@ -61,38 +40,6 @@ height = 74.0
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3jhd0"]
 radius = 35.0
 height = 122.0
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qdvgx"]
-streams_count = 3
-stream_0/stream = ExtResource("8_y3qw6")
-stream_1/stream = ExtResource("9_qdvgx")
-stream_2/stream = ExtResource("10_y3qw6")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_dfktb"]
-random_pitch = 1.0656005
-random_volume_offset_db = 2.0
-streams_count = 3
-stream_0/stream = ExtResource("11_j1h5o")
-stream_1/stream = ExtResource("12_ce4r8")
-stream_2/stream = ExtResource("13_2nu42")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_42lo8"]
-random_pitch = 1.0594631
-random_volume_offset_db = 2.0
-streams_count = 4
-stream_0/stream = ExtResource("14_nw3je")
-stream_1/stream = ExtResource("16_1mhlb")
-stream_2/stream = ExtResource("14_415me")
-stream_3/stream = ExtResource("17_qbsq1")
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_7e7he"]
-random_pitch = 1.0594631
-random_volume_offset_db = 2.0
-streams_count = 4
-stream_0/stream = ExtResource("18_524rt")
-stream_1/stream = ExtResource("19_4ag0g")
-stream_2/stream = ExtResource("20_2fauw")
-stream_3/stream = ExtResource("21_0hict")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o4qls"]
 atlas = ExtResource("6_m5ekh")
@@ -210,14 +157,6 @@ animations = [{
 "name": &"moving",
 "speed": 8.0
 }]
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ssidi"]
-random_pitch = 1.122462
-streams_count = 4
-stream_0/stream = ExtResource("30_4ag0g")
-stream_1/stream = ExtResource("31_2fauw")
-stream_2/stream = ExtResource("32_0hict")
-stream_3/stream = ExtResource("33_ov87q")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vd0i7"]
 resource_local_to_scene = true
@@ -575,43 +514,8 @@ script = ExtResource("4_mlgtv")
 
 [node name="Audio" type="Node2D" parent="." unique_id=939854383]
 
-[node name="DmgSFX" type="AudioStreamPlayer" parent="Audio" unique_id=699210905]
-stream = SubResource("AudioStreamRandomizer_qdvgx")
-bus = &"SFX"
-
-[node name="DmgSFX2" type="AudioStreamPlayer" parent="Audio" unique_id=1773695605]
-stream = SubResource("AudioStreamRandomizer_qdvgx")
-bus = &"SFX"
-
-[node name="DmgSFX3" type="AudioStreamPlayer" parent="Audio" unique_id=450174970]
-stream = SubResource("AudioStreamRandomizer_qdvgx")
-bus = &"SFX"
-
-[node name="StartEngine" type="AudioStreamPlayer" parent="Audio" unique_id=1712606456]
-stream = ExtResource("12_s25yl")
-bus = &"SFX"
-
-[node name="DeathSfx" type="AudioStreamPlayer" parent="Audio" unique_id=955956618]
-stream = ExtResource("13_in73v")
-bus = &"SFX"
-
 [node name="Engine" type="Node2D" parent="Audio" unique_id=328896966]
 script = ExtResource("14_iish4")
-
-[node name="DriftHitSfx" type="AudioStreamPlayer" parent="Audio" unique_id=1783184024]
-stream = SubResource("AudioStreamRandomizer_dfktb")
-max_polyphony = 3
-bus = &"SFX"
-
-[node name="CarHitSfx" type="AudioStreamPlayer" parent="Audio" unique_id=2081398534]
-stream = SubResource("AudioStreamRandomizer_42lo8")
-max_polyphony = 3
-bus = &"SFX"
-
-[node name="AirThrowSfx" type="AudioStreamPlayer" parent="Audio" unique_id=994301275]
-stream = SubResource("AudioStreamRandomizer_7e7he")
-max_polyphony = 3
-bus = &"SFX"
 
 [node name="VFX" type="Node2D" parent="." unique_id=1012362398]
 
@@ -691,22 +595,8 @@ smoke_max_scale_ratio = 2.5
 spikes_scene = ExtResource("28_1mhlb")
 drop_spikes_active = false
 
-[node name="DriftSfx" type="AudioStreamPlayer2D" parent="DriftManager" unique_id=225319736]
-stream = ExtResource("9_qjiw1")
-bus = &"Skids"
-parameters/looping = true
-
 [node name="SpikesDropTimer" type="Timer" parent="DriftManager" unique_id=1900582182]
 wait_time = 0.2
-
-[node name="SpikesAudioPlayer" type="AudioStreamPlayer" parent="DriftManager" unique_id=107758906]
-stream = SubResource("AudioStreamRandomizer_ssidi")
-volume_db = -3.0
-max_polyphony = 3
-bus = &"SFX"
-
-[node name="SpikesAudioTimer" type="Timer" parent="DriftManager" unique_id=197846431]
-wait_time = 0.8
 
 [node name="DashManager" type="Node2D" parent="." unique_id=1598535898]
 script = ExtResource("26_dmmou")
@@ -894,8 +784,6 @@ script = ExtResource("32_i8f1n")
 
 [connection signal="timeout" from="TakingDamages" to="." method="_on_taking_damages_timeout"]
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
-[connection signal="finished" from="Audio/StartEngine" to="." method="_on_start_engine_finished"]
 [connection signal="timeout" from="GhostTimer" to="." method="_on_ghost_timer_timeout"]
 [connection signal="timeout" from="Beacon/BeepTimer" to="Beacon" method="_on_beep_timer_timeout"]
 [connection signal="timeout" from="DriftManager/SpikesDropTimer" to="DriftManager" method="_on_spikes_drop_timer_timeout"]
-[connection signal="timeout" from="DriftManager/SpikesAudioTimer" to="DriftManager" method="_on_spike_audio_timer_timeout"]

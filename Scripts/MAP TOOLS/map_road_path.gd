@@ -287,7 +287,7 @@ func _make_arc(p0 : Vector2, p1 : Vector2, d1 : Vector2, d2 : Vector2, artery : 
 	}
 
 
-func _axes_intersection(p0 : Vector2, d1 : Vector2, p1 : Vector2, d2 : Vector2) -> Vector2:
+func _axes_intersection(p0 : Vector2, d1 : Vector2, p1 : Vector2, _d2 : Vector2) -> Vector2:
 	# d1 and d2 are perpendicular and axis-aligned: the corner is simply the
 	# mix of both components
 	if absf(d1.x) > 0.5:

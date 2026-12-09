@@ -137,6 +137,10 @@ var status_tick_left : float = 0.0
 var status_power : float = 0.0
 var status_speed_mod : Modifier = null  # SHOCK slow / FREEZE stop, removed when the status ends
 
+#SFX FMOD
+const WALL_SPLAT_EVENT : String = "event:/SX/Npc/Zombie/sx_uni_npc_zombie_explosion"
+const CHAINED_SPLAT_EVENT : String = "event:/SX/Npc/Zombie/sx_uni_npc_zombie_crushed"
+const BURST_SFX_MIN_INTERVAL_MS : int = 40  # a chain reaction in a horde: a rhythm, not a buzz
 
 func _ready() -> void:
 	SignalManager.game_paused.connect(_on_game_paused)
@@ -718,21 +722,16 @@ func burst_drift_projectile(cause : BurstCause = BurstCause.OUT_OF_STEAM) -> voi
 	current_life = 0
 	on_death(flight_dir, 0.0, EnemyManager.DEATH_TYPES.SPLAT)
 	
-	## Shared level players (two per level, not two per enemy), moved to the burst point
 func _play_burst_sfx(cause : BurstCause) -> void:
-	var path : String
+	var event_path : String
 	match cause:
 		BurstCause.WALL:
-			path = "/root/World/AudioManager/WallSplatSfx"
+			event_path = WALL_SPLAT_EVENT
 		BurstCause.ENEMY:
-			path = "/root/World/AudioManager/ChainedSplatSfx"
+			event_path = CHAINED_SPLAT_EVENT
 		_:
 			return
-	var sfx : AudioStreamPlayer2D = get_node_or_null(path) as AudioStreamPlayer2D
-	if sfx == null:
-		return
-	sfx.global_position = global_position
-	sfx.play()
+	AudioMaster.play_event_rate_limited(AudioMaster.get_event_description(event_path), BURST_SFX_MIN_INTERVAL_MS)
 	
 	# ---------------- STATUS ----------------
 

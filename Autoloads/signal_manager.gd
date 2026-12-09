@@ -253,3 +253,5 @@ signal second_life_triggered
 # ---- RAID -----
 @warning_ignore("unused_signal")
 signal run_started  # LoadoutManager.start_run()
+@warning_ignore("unused_signal")
+signal engine_started  # the engine start-up sound is over: the car can drive

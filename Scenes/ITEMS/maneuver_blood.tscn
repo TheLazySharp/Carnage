@@ -62,6 +62,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_hs08e")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_0qb4p")
 theme_override_styles/focus = SubResource("StyleBoxFlat_ygkm8")
 script = ExtResource("3_1f6wb")
+metadata/ui_sound = ""
 
 [node name="MarginContainer" type="MarginContainer" parent="Confirm" unique_id=2099998874]
 layout_mode = 1

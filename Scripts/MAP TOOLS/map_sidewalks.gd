@@ -113,7 +113,9 @@ func _scatter_props(data : MapData, cells : Array[Vector2i], rng : RandomNumberG
 	var cell_px : float = float(data.cell_size)
 	var placed : Array[Vector2i] = []
 	var min_dist_sq : int = prop_min_distance * prop_min_distance
+	@warning_ignore("unused_variable")
 	var count : int = 0
+	@warning_ignore("unused_variable")
 	var rejected : int = 0
 
 	for cell : Vector2i in cells:

@@ -10,4 +10,5 @@ name = "Repair"
 icon = ExtResource("2_rkpj7")
 description = "Repair 50 of car's life"
 effect_script = ExtResource("1_6mk7o")
+pickup_event = "event:/SX/Int/Items/sx_uni_int_item_4_pick_up"
 metadata/_custom_type_script = "uid://ctc62ptewno8k"

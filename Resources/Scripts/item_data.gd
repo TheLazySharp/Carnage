@@ -6,8 +6,8 @@ class_name ItemData
 @export var icon: Texture2D
 @export var description: String
 @export var effect_script : GDScript
+@export_placeholder("event:/SX/...") var pickup_event : String = ""  # FMOD one-shot played on pickup, empty = silent
 
-@export_category("If Reward")
 
 enum REWARD_TYPES {
 	N_A,

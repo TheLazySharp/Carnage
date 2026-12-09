@@ -97,9 +97,6 @@ var charge_colors : Array[Color] = []
 var spikes_damages : Statistic
 @onready var spikes_drop_timer: Timer = $SpikesDropTimer
 @onready var spike_marker: Marker2D = $"../MineMarker"
-@onready var spikes_audio_player: AudioStreamPlayer = $SpikesAudioPlayer
-@onready var spikes_audio_timer: Timer = $SpikesAudioTimer
-
 
 
 var drift_charge : float = 0.0
@@ -140,8 +137,17 @@ var trail_spacing : float = 2.0
 var trail_lifetime : float = 0.3
 
 # ---------------- AUDIO ----------------
-@onready var drift_sfx : AudioStreamPlayer2D = $DriftSfx
-var drift_sfx_base_volume : float = 0.0
+const DRIFT_EVENT : String = "event:/SX/Plr/Drift/sx_uni_plr_drift"
+const DRIFT_SPIKES_EVENT : String = "event:/SX/Plr/Drift/sx_uni_plr_drift_spikes"  # same behaviour, used when the spikes are active
+const FMOD_STOP_ALLOW_FADEOUT : int = 0  # FMOD_STUDIO_STOP_ALLOWFADEOUT
+const FMOD_STOP_IMMEDIATE : int = 1      # FMOD_STUDIO_STOP_IMMEDIATE
+@export_group("Drift sound")
+@export var drift_sound_volume : float = 1.0    # linear, 1.0 = volume set by the sound designer
+@export var drift_sound_epsilon : float = 0.01  # smaller volume / pitch changes are not sent to FMOD
+var drift_sound : FmodEvent = null
+var drift_sound_playing : bool = false
+var sent_drift_volume : float = -1.0
+var sent_drift_pitch : float = -1.0
 
 @onready var maneuver_manager : ManeuverManager = $"../ManeuverManager"
 
@@ -153,9 +159,9 @@ func _ready() -> void:
 		return
 	SignalManager.game_paused.connect(_on_game_paused)
 	skid_parent = get_node("/root/World/SkidMarks")
-	drift_sfx_base_volume = drift_sfx.volume_db
 	spikes_damages = Statistic.new(spikes_base_damages)
 	drop_spikes_active = CharmsManager.drop_spikes_active
+	_create_drift_sound()  # after drop_spikes_active: it picks the event
 
 func init_drift(car_node : CharacterBody2D, data : CarData, p_rear_left : Marker2D, p_rear_right : Marker2D) -> void:
 	car = car_node
@@ -290,11 +296,10 @@ func update_drift(delta : float, input_drifting : bool, p_forward_velocity : Vec
 	# The squeal fades out as the grip comes back
 	if recovering:
 		var recovery_left : float = 1.0 - current_grip / (normal_grip * recovery_end_ratio)
-		drift_sfx.volume_db = drift_sfx_base_volume + linear_to_db(maxf(recovery_left, 0.05))
+		_set_drift_sound(drift_sound_volume * maxf(recovery_left, 0.05), sent_drift_pitch)
 	elif drifting:
 		# Sharper and louder as the car gets sideways
-		drift_sfx.volume_db = drift_sfx_base_volume + linear_to_db(lerpf(squeal_min_volume_ratio, 1.0, slip_ratio))
-		drift_sfx.pitch_scale = lerpf(squeal_pitch_min, squeal_pitch_max, slip_ratio)
+		_set_drift_sound(drift_sound_volume * lerpf(squeal_min_volume_ratio, 1.0, slip_ratio), lerpf(squeal_pitch_min, squeal_pitch_max, slip_ratio))
 
 	if !skidding and skidding_last_frame:
 		end_skid()
@@ -336,13 +341,10 @@ func update_drift(delta : float, input_drifting : bool, p_forward_velocity : Vec
 
 	if drifting and spikes_drop_timer.is_stopped():
 		spikes_drop_timer.start()
-		spikes_audio_timer.start()
 		
 	
 	if !drifting:
 		spikes_drop_timer.stop()
-		spikes_audio_timer.stop()
-		
 
 	return forward_velocity + lateral_velocity
 
@@ -359,9 +361,10 @@ func apply_charge_tier() -> void:
 
 func start_skid(is_slide : bool) -> void:
 	skid_is_slide = is_slide
-	drift_sfx.volume_db = drift_sfx_base_volume + (slide_volume_offset_db if is_slide else 0.0)
-	drift_sfx.pitch_scale = 1.0  # slides and new skids start from the neutral pitch
-	drift_sfx.play()
+	# Slides are quieter; slides and new skids start from the neutral pitch
+	var start_volume : float = drift_sound_volume * (db_to_linear(slide_volume_offset_db) if is_slide else 1.0)
+	_set_drift_sound(start_volume, 1.0)
+	_start_drift_sound()
 
 	# Tire marks: lighter for an auto slide (the tint applies to the new chunk)
 	var mark_tint : Color = Color(mark_base_tint, mark_base_tint.a * slide_skid_alpha) if is_slide else mark_base_tint
@@ -439,7 +442,7 @@ func end_skid() -> void:
 	drift_charge = 0.0
 	charge_tier = 0
 
-	drift_sfx.stop()
+	_stop_drift_sound(FMOD_STOP_ALLOW_FADEOUT)
 	_set_tire_marks(false)
 	fade_trail(left_trail)
 	fade_trail(right_trail)
@@ -463,7 +466,7 @@ func is_recovering() -> bool:
 	return recovering
 
 func force_stop_skid() -> void:
-	drift_sfx.stop()
+	_stop_drift_sound(FMOD_STOP_IMMEDIATE)  # a wall kills the squeal at once
 	_set_tire_marks(false)
 	if left_trail != null:
 		fade_trail(left_trail)
@@ -506,10 +509,13 @@ func get_steer_input() -> float:
 
 func _on_game_paused(pause : bool) -> void:
 	game_paused = pause
+	if drift_sound != null:
+		drift_sound.set_paused(pause)
 
 func _exit_tree() -> void:
 	# Scene change in the middle of a drift: never leave the controller rumbling
 	Haptics.set_continuous(0.0, 0.0)
+	_release_drift_sound()
 
 func _ready_debug() -> void:
 	# Map test scene: /root/World doesn't exist.
@@ -519,7 +525,7 @@ func _ready_debug() -> void:
 	skid_parent.name = "SkidMarksDebug"
 	get_tree().current_scene.add_child.call_deferred(skid_parent)
 	SignalManager.game_paused.connect(_on_game_paused)
-	drift_sfx_base_volume = drift_sfx.volume_db
+	_create_drift_sound()
 
 
 ## Smoothed slip intensity (0..1), for the smoke and other drift FX
@@ -562,6 +568,46 @@ func drop_spikes() -> void :
 	get_node("/root/World/Collectables").add_child(spike)
 
 
-func _on_spike_audio_timer_timeout() -> void:
-	if drifting and drop_spikes_active:
-		spikes_audio_player.play()
+# ---------------- DRIFT SOUND (FMOD) ----------------
+
+## One persistent instance, started and stopped with each skid (spikes version when the spikes are active)
+func _create_drift_sound() -> void:
+	var event_path : String = DRIFT_SPIKES_EVENT if drop_spikes_active else DRIFT_EVENT
+	if not FmodServer.check_event_path(event_path):
+		push_warning("[DriftManager] unknown FMOD event " + event_path)
+		return
+	drift_sound = FmodServer.create_event_instance(event_path)
+
+
+func _start_drift_sound() -> void:
+	if drift_sound == null:
+		return
+	drift_sound.start()  # restarts from the beginning, even during a fade out
+	drift_sound_playing = true
+
+
+func _stop_drift_sound(stop_mode : int) -> void:
+	if drift_sound == null or !drift_sound_playing:
+		return
+	drift_sound.stop(stop_mode)
+	drift_sound_playing = false
+
+
+## Dirty check: FMOD only hears about real changes
+func _set_drift_sound(volume : float, pitch : float) -> void:
+	if drift_sound == null:
+		return
+	if absf(volume - sent_drift_volume) >= drift_sound_epsilon:
+		sent_drift_volume = volume
+		drift_sound.set_volume(volume)
+	if absf(pitch - sent_drift_pitch) >= drift_sound_epsilon:
+		sent_drift_pitch = pitch
+		drift_sound.set_pitch(pitch)
+
+
+func _release_drift_sound() -> void:
+	if drift_sound == null:
+		return
+	drift_sound.stop(FMOD_STOP_IMMEDIATE)
+	drift_sound.release()
+	drift_sound = null

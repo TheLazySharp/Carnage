@@ -15,4 +15,5 @@ icon = ExtResource("1_nd1jr")
 car_part = 9
 level_bonuses = Array[float]([0.25, 0.2, 0.15, 0.1, 0.05])
 mastery_charm = ExtResource("2_y0i8d")
+upgrade_event = "event:/SX/Int/Upgrade/sx_uni_ui_upgrade_body_click"
 metadata/_custom_type_script = "uid://71ta02ofykhp"

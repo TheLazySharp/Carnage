@@ -116,6 +116,7 @@ func _on_confirm_pressed() -> void:
 	
 
 func not_enough_cash()-> void : 
+	AudioMaster.play_ui(AudioMaster.UI_CANNOT_BUY_EVENT)
 	not_enough_cash_rect.show()
 	await get_tree().create_timer(1).timeout
 	not_enough_cash_rect.hide()

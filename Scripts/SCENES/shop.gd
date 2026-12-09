@@ -16,7 +16,6 @@ var player : SurvivorData
 
 @export var boost_scene : PackedScene
 @export var charm_scene : PackedScene
-@onready var cash_register: AudioStreamPlayer = $Sfx/CashRegister
 @onready var back: Button = $VBoxContainer/Back
 @onready var shop: Control = $"."
 @onready var reroll_button : Button = $Buttons/Reroll
@@ -384,6 +383,7 @@ func _try_buy_maneuver(index : int) -> void:
 	var final_price : int = _get_final_price(data)
 	if final_price > InventoryManager.blood_tank_q:
 		maneuver_cards[index].not_enough_cash()
+		AudioMaster.play_ui(AudioMaster.UI_CANNOT_BUY_EVENT)
 		return
 	InventoryManager.blood_tank_q -= final_price
 	BloodBars.update_blood_tank()
@@ -419,7 +419,7 @@ func pick_boost(proposed_boosts : Array[BoostData], pick_list : Array[BoostData]
 
 func _on_item_baught() -> void:
 	if self.visible:
-		cash_register.play()
+		AudioMaster.play_ui(AudioMaster.UI_BUY_EVENT)
 		update_reroll_button()
 		# Prices turn red when the blood bank no longer covers them, a bought card shows as sold
 		_refresh_maneuvers()
@@ -456,9 +456,12 @@ func _build_offer() -> void:
 	# One bought during an earlier visit shows as sold (see the charm card setup)
 	for charm : CharmData in ShopManager.current_charms:
 		var charm_card : Control = charm_scene.instantiate()
+		var card_button : Button = charm_card.get_node_or_null("Confirm") as Button
+		# Before add_child: AudioMaster reads it when the button enters the tree (buy sounds replace the click)
+		if card_button != null:
+			card_button.set_meta(AudioMaster.UI_SOUND_META, "")
 		charm_container.add_child(charm_card)
 		charm_card.setup(charm, true)
-		var card_button : Button = charm_card.get_node_or_null("Confirm") as Button
 		if card_button != null:
 			card_button.focus_entered.connect(_on_card_focus_entered.bind(Zone.CHARMS, charm_buttons.size()))
 			card_button.mouse_entered.connect(_on_card_focus_entered.bind(Zone.CHARMS, charm_buttons.size()))
@@ -487,6 +490,7 @@ func _clear_container(container : Node) -> void:
 func _on_reroll_pressed() -> void:
 	var cost : int = ShopManager.get_reroll_cost()
 	if cost > InventoryManager.blood_tank_q:
+		AudioMaster.play_ui(AudioMaster.UI_CANNOT_BUY_EVENT)
 		return
 	reroll()
 

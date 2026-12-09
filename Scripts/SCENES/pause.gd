@@ -14,7 +14,7 @@ extends Control
 
 var game_paused : bool = false
 
-signal quit_pause(game_paused: bool)
+#signal quit_pause(game_paused: bool)
 
 func _ready() -> void:
 	self.hide()

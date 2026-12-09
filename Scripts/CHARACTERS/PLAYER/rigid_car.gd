@@ -33,19 +33,23 @@ var velocity_floor : float = 0
 var is_dashing : bool = false #overdrive charm use
 
 
-# ---------------- SFX ----------------
-@onready var start_engine : AudioStreamPlayer = $Audio/StartEngine
-@onready var dmg_sfx : AudioStreamPlayer = $Audio/DmgSFX
-@onready var dmg_sfx_2 : AudioStreamPlayer = $Audio/DmgSFX2
-@onready var dmg_sfx_3 : AudioStreamPlayer = $Audio/DmgSFX3
-@onready var death_sfx : AudioStreamPlayer = $Audio/DeathSfx
-@onready var engine_sfx_player : Node = $Audio/Engine
-var dmg_players : Array[AudioStreamPlayer] = []
-@onready var drift_hit_sfx : AudioStreamPlayer = $Audio/DriftHitSfx
-var last_drift_hit_sfx_time : float = -1000.0
+# ---------------- SFX (FMOD one-shots, paths copied from the Fmod Explorer) ----------------
+const DAMAGE_EVENT : String = "event:/REPLACE/damages"
+const DEATH_EVENT : String = "event:/SX/Plr/Car/sx_uni_plr_car_explosion"
+const DRIFT_HIT_EVENT : String = "event:/SX/Npc/Zombie Colossal/sx_uni_npc_colossal_zombie_footsteps"
+const CAR_HIT_EVENT : String = "event:/SX/Npc/Zombie/sx_uni_npc_zombie_crushed"
+const AIR_THROW_EVENT : String = "event:/REPLACE/car_air_throw"
 const DRIFT_HIT_SFX_MIN_INTERVAL : float = 0.08  # several enemies in one swipe: one sound, not a buzz
-@onready var car_hit_sfx : AudioStreamPlayer = $Audio/CarHitSfx
-@onready var air_throw_sfx : AudioStreamPlayer = $Audio/AirThrowSfx
+const DAMAGE_SFX_MIN_INTERVAL : float = 0.1      # stuck in a horde: a rhythm, not a buzz
+
+@onready var engine_sfx_player : Node = $Audio/Engine
+var damage_sound : FmodEventDescription = null
+var death_sound : FmodEventDescription = null
+var drift_hit_sound : FmodEventDescription = null
+var car_hit_sound : FmodEventDescription = null
+var air_throw_sound : FmodEventDescription = null
+var last_damage_sfx_time : float = -1000.0
+var last_drift_hit_sfx_time : float = -1000.0
 var last_car_hit_sfx_time : float = -1000.0
 var last_air_throw_sfx_time : float = -1000.0
 var last_car_hit_shake_time : float = -1000.0
@@ -152,6 +156,7 @@ func _ready() -> void:
 	SignalManager.autopilot_zoom_completed.connect(_on_zoom_complete)
 	SignalManager.player_invincible.connect(_on_invincible)
 	SignalManager.second_life_triggered.connect(_on_second_life_triggered)
+	SignalManager.engine_started.connect(_on_start_engine_finished)
 	ItemManager.repair.connect(_on_repair_picked_up)
 
 	# DRIVING
@@ -180,8 +185,7 @@ func _ready() -> void:
 	bloody_engine.init_bloody_engine(player, car_sprite, dash_manager)
 
 	# AUDIO
-	start_engine.stream = player.start_engine_Sound  # per-car engine start sound
-	dmg_players = [dmg_sfx, dmg_sfx_2, dmg_sfx_3]
+	_resolve_sounds()
 
 	# VFX
 	car_sprite.texture = player.car_sprite
@@ -192,7 +196,6 @@ func _ready() -> void:
 
 	if visible:
 		engine_ignited.emit()
-		start_engine.play()
 	
 	# JOBS
 	#Hunter
@@ -443,7 +446,7 @@ func on_death() -> void:
 	drift_manager.force_stop_skid()
 	collision_shape.set_deferred("disabled", true)
 	car_explosion.play("Explosion")
-	death_sfx.play()
+	AudioMaster.play_event(death_sound)
 	SignalManager.screen_shake_requested.emit(15.0, 1.0)
 	game_is_over = true
 	SignalManager.game_is_over.emit(game_is_over)
@@ -508,10 +511,10 @@ func _car_hit_feedback(thrown_in_air : bool, speed_ratio : float) -> void:
 	if thrown_in_air:
 		if now - last_air_throw_sfx_time >= JUICE.car_hit_sfx_min_interval:
 			last_air_throw_sfx_time = now
-			air_throw_sfx.play()
+			AudioMaster.play_event(air_throw_sound)
 	elif now - last_car_hit_sfx_time >= JUICE.car_hit_sfx_min_interval:
 		last_car_hit_sfx_time = now
-		car_hit_sfx.play()
+		AudioMaster.play_event(car_hit_sound)
 	# One shared shake limiter, the air throw shakes harder
 	if now - last_car_hit_shake_time < JUICE.car_hit_shake_min_interval:
 		return
@@ -579,7 +582,7 @@ func _play_drift_hit_sfx() -> void:
 	if now - last_drift_hit_sfx_time < DRIFT_HIT_SFX_MIN_INTERVAL:
 		return
 	last_drift_hit_sfx_time = now
-	drift_hit_sfx.play()
+	AudioMaster.play_event(drift_hit_sound)
 
 
 # ---------------- GAME STATE ----------------
@@ -588,6 +591,8 @@ func _on_game_paused(game_on_pause : bool) -> void:
 
 
 func _on_start_engine_finished() -> void:
+	if can_drive:
+		return  # once per raid, whatever triggers it
 	can_drive = true
 	start_time.emit(can_drive)
 	SignalManager.start_timer.emit()
@@ -607,10 +612,20 @@ func _on_forward_only(car_only_forward : bool) -> void:
 func damages_sfx() -> void:
 	if game_paused or game_is_over:
 		return
-	for dmg_player : AudioStreamPlayer in dmg_players:
-		if !dmg_player.playing:
-			dmg_player.play()
-			return
+	var now : float = Time.get_ticks_msec() / 1000.0
+	if now - last_damage_sfx_time < DAMAGE_SFX_MIN_INTERVAL:
+		return
+	last_damage_sfx_time = now
+	AudioMaster.play_event(damage_sound)
+
+
+## Every car event resolved once: each sound is then a direct call
+func _resolve_sounds() -> void:
+	damage_sound = AudioMaster.get_event_description(DAMAGE_EVENT)
+	death_sound = AudioMaster.get_event_description(DEATH_EVENT)
+	drift_hit_sound = AudioMaster.get_event_description(DRIFT_HIT_EVENT)
+	car_hit_sound = AudioMaster.get_event_description(CAR_HIT_EVENT)
+	air_throw_sound = AudioMaster.get_event_description(AIR_THROW_EVENT)
 
 
 func play_drivin_smokes() -> void:
@@ -712,7 +727,7 @@ func _ready_debug() -> void:
 
 	# VFX / AUDIO / LIFE
 	car_sprite.texture = player.car_sprite
-	dmg_players = [dmg_sfx, dmg_sfx_2, dmg_sfx_3]
+	_resolve_sounds()
 	player.current_life = int(player.max_life.get_value())
 
 	can_drive = true  # no engine-start sound gate in debug

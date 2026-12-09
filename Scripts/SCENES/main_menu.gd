@@ -7,6 +7,7 @@ extends Control
 
 
 func _ready() -> void:
+	AudioMaster.end_raid_music()  # back from a run or the tutorial: the raid track fades out
 	LoadoutManager.unload()
 	
 	#TUTO TO BE UPDATED

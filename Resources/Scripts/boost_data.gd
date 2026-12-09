@@ -63,6 +63,7 @@ const LOWER_IS_BETTER : Dictionary = {
 @export var level_bonuses : Array[float] = []
 @export var level_modifier_type : Mod_Type = Mod_Type.PERCENT_ADD
 @export var mastery_charm : CharmData
+@export_placeholder("event:/SX/...") var upgrade_event : String = ""
 
 func get_stats()-> Array[Dictionary]:
 	var stats: Array[Dictionary] = []

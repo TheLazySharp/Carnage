@@ -1,6 +1,5 @@
 extends Button
 
-var repair_done : bool = false
 var max_repair_cost : int
 var actual_repair_cost : int
 var cost_str : String
@@ -39,15 +38,16 @@ func _process(_delta: float) -> void:
 	else :
 		repair_label.add_theme_color_override("font_color",Color.RED)
 		cost_label.add_theme_color_override("font_color",Color.RED)
-		
+
 
 func _on_pressed() -> void:
-	if repair_done:
-		return
-	repair_done = true
 	actual_repair_cost = min(max_repair_cost,InventoryManager.blood_tank_q)
-	car.current_life += actual_repair_cost
-	InventoryManager.blood_tank_q -= actual_repair_cost
-	BloodBars.update_blood_tank()
-	BloodBars.update_car_blood()
-	SignalManager.emit_signal("update_fortune")
+	var repair_possible : bool = false if actual_repair_cost > InventoryManager.blood_tank_q or actual_repair_cost == 0 else true
+	if repair_possible:
+		car.current_life += actual_repair_cost
+		InventoryManager.blood_tank_q -= actual_repair_cost
+		BloodBars.update_blood_tank()
+		BloodBars.update_car_blood()
+		SignalManager.emit_signal("update_fortune")
+	else : 
+		AudioMaster.play_ui(AudioMaster.UI_CANNOT_BUY_EVENT)

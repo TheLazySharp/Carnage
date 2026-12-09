@@ -28,7 +28,6 @@ var car : CarData = CarManager.selected_car
 @export var mastery_font_color : Color = Color(2.5, 1.5, 0.3)
 
 @onready var upgrades_tag: Label = $Background/Upgrades/UpgradesTag
-@onready var garage_drill: AudioStreamPlayer = $Sfx/GarageDrill
 @onready var icon: TextureRect = $Background/Upgrades/Icon
 
 @onready var life_bar_new: ProgressBar = $StatsPanel/HBoxContainer/Levels/LifeBarNew
@@ -105,6 +104,8 @@ func _ready() -> void:
 	icon.texture = car.car_sprite
 	validate_button.text = tr("LEVELUP_VALIDATE")
 	validate_button.pressed.connect(_on_validate_pressed)
+	# This screen plays its own focus and back sounds
+	validate_button.set_meta(AudioMaster.UI_CUSTOM_NAVIGATION_META, true)
 	if undo_hint_label != null:
 		undo_hint_label.text = tr("LEVELUP_UNDO_HINT")
 
@@ -167,6 +168,9 @@ func _input(event : InputEvent) -> void:
 		return
 	if event.is_action_pressed("ui_accept"):
 		if on_validate:
+			# Keyboard / gamepad: the button's pressed signal is bypassed, so its click too
+			if _can_validate():
+				AudioMaster.play_ui(AudioMaster.UI_CLICK_EVENT)
 			_on_validate_pressed()
 		else:
 			_try_upgrade(focus_row, focus_level)
@@ -179,6 +183,9 @@ func _input(event : InputEvent) -> void:
 func _move_focus(dx : int, dy : int) -> void:
 	if row_parts.is_empty():
 		return
+	var previous_row : int = focus_row
+	var previous_level : int = focus_level
+	var previous_on_validate : bool = on_validate
 	if on_validate:
 		if dy >= 0:
 			return
@@ -192,6 +199,9 @@ func _move_focus(dx : int, dy : int) -> void:
 		focus_row = clampi(focus_row + dy, 0, row_parts.size() - 1)
 		focus_level = clampi(focus_level + dx, 1, LEVEL_COUNT)
 	_refresh_grid()
+	# Focus sound only when the selection really moved (silent against the edges of the grid)
+	if focus_row != previous_row or focus_level != previous_level or on_validate != previous_on_validate:
+		AudioMaster.play_ui(AudioMaster.UI_FOCUS_EVENT)
 
 
 func _select_cell(row : int, level : int) -> void:
@@ -357,7 +367,8 @@ func _try_upgrade(row : int, level : int) -> void:
 	undo_parts.append(part_boost)
 	undo_life_gains.append(life_gain)
 	XPManager.available_upgrades -= 1
-	garage_drill.play()
+	if !part_boost.upgrade_event.is_empty():
+		AudioMaster.play_event(AudioMaster.get_event_description(part_boost.upgrade_event))
 	SignalManager.stats_updated.emit()
 	_refresh_current_bars()
 	# Last upgrade spent: the selection moves to the validate button
@@ -374,6 +385,7 @@ func _undo() -> void:
 	undo_life_gains.resize(undo_life_gains.size() - 1)
 	if !car.downgrade_part(part_boost):
 		return
+	AudioMaster.play_ui(AudioMaster.UI_BACK_EVENT)
 	car.current_life = maxi(car.current_life - life_gain, 1)
 	XPManager.available_upgrades += 1
 	SignalManager.stats_updated.emit()

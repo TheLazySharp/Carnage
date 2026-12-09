@@ -7,9 +7,9 @@ const REFRESH_INTERVAL : float = 0.5
 const CENSUS_TOP : int = 15
 
 var _label : Label
-var _accumulator : float = 0.0
-var _stats_visible : bool = true
-var _worst_delta : float = 0.0
+#var _accumulator : float = 0.0
+#var _stats_visible : bool = true
+#var _worst_delta : float = 0.0
 
 func _ready() -> void:
 	layer = 100
@@ -20,44 +20,6 @@ func _ready() -> void:
 	_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	_label.add_theme_constant_override("outline_size", 4)
 	add_child(_label)
-
-
-#func _process(delta : float) -> void:
-	#_worst_delta = maxf(_worst_delta, delta)
-	#_accumulator += delta
-	#if _accumulator < REFRESH_INTERVAL or not _stats_visible:
-		#return
-	#_accumulator = 0.0
-	#var text : String = "FPS %d   worst frame %.1f ms\n" % [
-		#Performance.get_monitor(Performance.TIME_FPS), _worst_delta * 1000.0]
-	#text += "Process %.1f ms   Physics %.1f ms\n" % [
-		#Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
-		#Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0]
-	#text += "Nodes %d   Orphans %d   Resources %d\n" % [
-		#Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
-		#Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT),
-		#Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)]
-	#text += "Objects drawn %d   Draw calls %d\n" % [
-		#Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME),
-		#Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)]
-	#text += "Video %.1f MB   Texture %.1f MB   Buffer %.1f MB" % [
-		#Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0,
-		#Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0,
-		#Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED) / 1048576.0]
-	#_label.text = text
-	#_worst_delta = 0.0
-
-
-#func _unhandled_input(event : InputEvent) -> void:
-	#if not (event is InputEventKey) or not event.pressed or event.echo:
-		#return
-	#if event.keycode == KEY_F3:
-		#_stats_visible = not _stats_visible
-		#_label.visible = _stats_visible
-	#elif event.keycode == KEY_F4:
-		#_print_node_census()
-	#elif event.keycode == KEY_F9:
-		#_print_particles_census()
 
 
 ## F5: where do the GPUParticles2D come from? Groups them by owning scene file

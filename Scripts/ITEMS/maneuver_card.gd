@@ -43,6 +43,7 @@ func refresh(level_text : String, price : int, discounted_price : int, affordabl
 
 ## Short flash. A tween rather than an await: it dies with the card if a reroll frees it
 func not_enough_cash() -> void:
+	AudioMaster.play_ui(AudioMaster.UI_CANNOT_BUY_EVENT)
 	not_enough_cash_rect.show()
 	var tween : Tween = create_tween()
 	tween.tween_interval(1.0)
