@@ -6,12 +6,12 @@
 [ext_resource type="ButtonGroup" uid="uid://d4grxpy2ntjw5" path="res://Resources/ButtonGroups/portrait_button_group.tres" id="3_yfpg6"]
 [ext_resource type="Script" uid="uid://cb7051ydya2sc" path="res://Scripts/UI/survivor_id.gd" id="4_gha5h"]
 [ext_resource type="Texture2D" uid="uid://cgd80u4apy6kl" path="res://Assets/PNJs/boris.png" id="5_d0hfw"]
-[ext_resource type="FontFile" uid="uid://bdu4c4fpbnfq1" path="res://Fonts/VGA New_TEXT.ttf" id="6_ekey8"]
+[ext_resource type="Script" uid="uid://cjxfpofcqwoy2" path="res://Scripts/FONTS/GUI_text_18.gd" id="6_ekey8"]
+[ext_resource type="FontFile" uid="uid://ka3caedu5yxc" path="res://Fonts/ARCADEPI.TTF" id="6_nea1d"]
 [ext_resource type="Script" uid="uid://nfmh1lmcmwxe" path="res://Scripts/UI/survivor_bio.gd" id="6_uhxue"]
-[ext_resource type="Script" uid="uid://dictxjasb63jo" path="res://Scripts/FONTS/GUI_text_24.gd" id="7_nea1d"]
-[ext_resource type="Script" uid="uid://cxu6fbqwcqd56" path="res://Scripts/FONTS/GUI_text_24_Y.gd" id="10_0cx78"]
+[ext_resource type="Texture2D" uid="uid://bx0g56iujhr01" path="res://Assets/weapons/revolver.png" id="7_ekey8"]
+[ext_resource type="Script" uid="uid://dwvwv8qr7tqn6" path="res://Scripts/FONTS/GUI_text_title_low.gd" id="9_nea1d"]
 [ext_resource type="Script" uid="uid://b8qqt5xnga56x" path="res://Scripts/FONTS/GUI_menu.gd" id="11_0cx78"]
-[ext_resource type="Texture2D" uid="uid://bakpxgdymt3fl" path="res://Assets/Léonce/HUD/Weapons/revolver.png" id="11_uhxue"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_leh2h"]
 draw_center = false
@@ -102,12 +102,12 @@ offset_right = 48.0
 offset_bottom = 37.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("6_ekey8")
+theme_override_fonts/font = ExtResource("6_nea1d")
 theme_override_font_sizes/font_size = 24
 text = "Javier"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("7_nea1d")
+script = ExtResource("6_ekey8")
 
 [node name="ColorRect" type="ColorRect" parent="MarginContainer/BoxContainer/PNJ0" unique_id=1150947434]
 layout_mode = 1
@@ -126,7 +126,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_d0hfw")
 
-[node name="PNJ1" type="Button" parent="MarginContainer/BoxContainer" unique_id=2006829541]
+[node name="PNJ1" type="Button" parent="MarginContainer/BoxContainer" unique_id=2070194128]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 theme_override_styles/focus = SubResource("StyleBoxFlat_leh2h")
@@ -134,7 +134,7 @@ toggle_mode = true
 button_group = ExtResource("3_yfpg6")
 script = ExtResource("4_gha5h")
 
-[node name="PNJName" type="Label" parent="MarginContainer/BoxContainer/PNJ1" unique_id=1398984526]
+[node name="PNJName" type="Label" parent="MarginContainer/BoxContainer/PNJ1" unique_id=1608619956]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -147,14 +147,14 @@ offset_right = 48.0
 offset_bottom = 37.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("6_ekey8")
+theme_override_fonts/font = ExtResource("6_nea1d")
 theme_override_font_sizes/font_size = 24
 text = "Javier"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("7_nea1d")
+script = ExtResource("6_ekey8")
 
-[node name="ColorRect" type="ColorRect" parent="MarginContainer/BoxContainer/PNJ1" unique_id=1606861427]
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/BoxContainer/PNJ1" unique_id=319367432]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -162,7 +162,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Portrait" type="TextureRect" parent="MarginContainer/BoxContainer/PNJ1" unique_id=80470352]
+[node name="Portrait" type="TextureRect" parent="MarginContainer/BoxContainer/PNJ1" unique_id=739979083]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -171,7 +171,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_d0hfw")
 
-[node name="PNJ2" type="Button" parent="MarginContainer/BoxContainer" unique_id=372870326]
+[node name="PNJ2" type="Button" parent="MarginContainer/BoxContainer" unique_id=655339361]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 theme_override_styles/focus = SubResource("StyleBoxFlat_leh2h")
@@ -179,7 +179,7 @@ toggle_mode = true
 button_group = ExtResource("3_yfpg6")
 script = ExtResource("4_gha5h")
 
-[node name="PNJName" type="Label" parent="MarginContainer/BoxContainer/PNJ2" unique_id=982157896]
+[node name="PNJName" type="Label" parent="MarginContainer/BoxContainer/PNJ2" unique_id=221963993]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -192,14 +192,14 @@ offset_right = 48.0
 offset_bottom = 37.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("6_ekey8")
+theme_override_fonts/font = ExtResource("6_nea1d")
 theme_override_font_sizes/font_size = 24
 text = "Javier"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("7_nea1d")
+script = ExtResource("6_ekey8")
 
-[node name="ColorRect" type="ColorRect" parent="MarginContainer/BoxContainer/PNJ2" unique_id=1576644928]
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/BoxContainer/PNJ2" unique_id=368386298]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -207,7 +207,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Portrait" type="TextureRect" parent="MarginContainer/BoxContainer/PNJ2" unique_id=1559897823]
+[node name="Portrait" type="TextureRect" parent="MarginContainer/BoxContainer/PNJ2" unique_id=1938631262]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -216,7 +216,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_d0hfw")
 
-[node name="PNJ3" type="Button" parent="MarginContainer/BoxContainer" unique_id=924711220]
+[node name="PNJ3" type="Button" parent="MarginContainer/BoxContainer" unique_id=1675131609]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 theme_override_styles/focus = SubResource("StyleBoxFlat_leh2h")
@@ -224,7 +224,7 @@ toggle_mode = true
 button_group = ExtResource("3_yfpg6")
 script = ExtResource("4_gha5h")
 
-[node name="PNJName" type="Label" parent="MarginContainer/BoxContainer/PNJ3" unique_id=2020600118]
+[node name="PNJName" type="Label" parent="MarginContainer/BoxContainer/PNJ3" unique_id=1274861426]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -237,14 +237,14 @@ offset_right = 48.0
 offset_bottom = 37.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("6_ekey8")
+theme_override_fonts/font = ExtResource("6_nea1d")
 theme_override_font_sizes/font_size = 24
 text = "Javier"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("7_nea1d")
+script = ExtResource("6_ekey8")
 
-[node name="ColorRect" type="ColorRect" parent="MarginContainer/BoxContainer/PNJ3" unique_id=2022058321]
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/BoxContainer/PNJ3" unique_id=1022198110]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -252,7 +252,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Portrait" type="TextureRect" parent="MarginContainer/BoxContainer/PNJ3" unique_id=19799198]
+[node name="Portrait" type="TextureRect" parent="MarginContainer/BoxContainer/PNJ3" unique_id=738045225]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -261,7 +261,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_d0hfw")
 
-[node name="PNJ4" type="Button" parent="MarginContainer/BoxContainer" unique_id=1319886990]
+[node name="PNJ4" type="Button" parent="MarginContainer/BoxContainer" unique_id=1081095990]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 theme_override_styles/focus = SubResource("StyleBoxFlat_leh2h")
@@ -269,7 +269,7 @@ toggle_mode = true
 button_group = ExtResource("3_yfpg6")
 script = ExtResource("4_gha5h")
 
-[node name="PNJName" type="Label" parent="MarginContainer/BoxContainer/PNJ4" unique_id=615439438]
+[node name="PNJName" type="Label" parent="MarginContainer/BoxContainer/PNJ4" unique_id=1593960958]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -282,14 +282,14 @@ offset_right = 48.0
 offset_bottom = 37.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("6_ekey8")
+theme_override_fonts/font = ExtResource("6_nea1d")
 theme_override_font_sizes/font_size = 24
 text = "Javier"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("7_nea1d")
+script = ExtResource("6_ekey8")
 
-[node name="ColorRect" type="ColorRect" parent="MarginContainer/BoxContainer/PNJ4" unique_id=269568630]
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/BoxContainer/PNJ4" unique_id=1728315800]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -297,7 +297,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Portrait" type="TextureRect" parent="MarginContainer/BoxContainer/PNJ4" unique_id=1043899589]
+[node name="Portrait" type="TextureRect" parent="MarginContainer/BoxContainer/PNJ4" unique_id=953082405]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -306,7 +306,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_d0hfw")
 
-[node name="PNJ5" type="Button" parent="MarginContainer/BoxContainer" unique_id=397298005]
+[node name="PNJ5" type="Button" parent="MarginContainer/BoxContainer" unique_id=75028845]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 theme_override_styles/focus = SubResource("StyleBoxFlat_leh2h")
@@ -314,7 +314,7 @@ toggle_mode = true
 button_group = ExtResource("3_yfpg6")
 script = ExtResource("4_gha5h")
 
-[node name="PNJName" type="Label" parent="MarginContainer/BoxContainer/PNJ5" unique_id=95348903]
+[node name="PNJName" type="Label" parent="MarginContainer/BoxContainer/PNJ5" unique_id=1316572796]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -327,14 +327,14 @@ offset_right = 48.0
 offset_bottom = 37.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("6_ekey8")
+theme_override_fonts/font = ExtResource("6_nea1d")
 theme_override_font_sizes/font_size = 24
 text = "Javier"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("7_nea1d")
+script = ExtResource("6_ekey8")
 
-[node name="ColorRect" type="ColorRect" parent="MarginContainer/BoxContainer/PNJ5" unique_id=1478338820]
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/BoxContainer/PNJ5" unique_id=550636928]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -342,7 +342,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Portrait" type="TextureRect" parent="MarginContainer/BoxContainer/PNJ5" unique_id=1971641343]
+[node name="Portrait" type="TextureRect" parent="MarginContainer/BoxContainer/PNJ5" unique_id=467750776]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -351,7 +351,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_d0hfw")
 
-[node name="PNJ6" type="Button" parent="MarginContainer/BoxContainer" unique_id=2100564755]
+[node name="PNJ6" type="Button" parent="MarginContainer/BoxContainer" unique_id=234691376]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 theme_override_styles/focus = SubResource("StyleBoxFlat_leh2h")
@@ -359,7 +359,7 @@ toggle_mode = true
 button_group = ExtResource("3_yfpg6")
 script = ExtResource("4_gha5h")
 
-[node name="PNJName" type="Label" parent="MarginContainer/BoxContainer/PNJ6" unique_id=189723957]
+[node name="PNJName" type="Label" parent="MarginContainer/BoxContainer/PNJ6" unique_id=1418634966]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -372,14 +372,14 @@ offset_right = 48.0
 offset_bottom = 37.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("6_ekey8")
+theme_override_fonts/font = ExtResource("6_nea1d")
 theme_override_font_sizes/font_size = 24
 text = "Javier"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("7_nea1d")
+script = ExtResource("6_ekey8")
 
-[node name="ColorRect" type="ColorRect" parent="MarginContainer/BoxContainer/PNJ6" unique_id=690870924]
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/BoxContainer/PNJ6" unique_id=1044269695]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -387,7 +387,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Portrait" type="TextureRect" parent="MarginContainer/BoxContainer/PNJ6" unique_id=821170080]
+[node name="Portrait" type="TextureRect" parent="MarginContainer/BoxContainer/PNJ6" unique_id=1998125237]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -396,7 +396,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("5_d0hfw")
 
-[node name="PNJ7" type="Button" parent="MarginContainer/BoxContainer" unique_id=1629795651]
+[node name="PNJ7" type="Button" parent="MarginContainer/BoxContainer" unique_id=4442230]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 theme_override_styles/focus = SubResource("StyleBoxFlat_leh2h")
@@ -404,7 +404,7 @@ toggle_mode = true
 button_group = ExtResource("3_yfpg6")
 script = ExtResource("4_gha5h")
 
-[node name="PNJName" type="Label" parent="MarginContainer/BoxContainer/PNJ7" unique_id=1558619816]
+[node name="PNJName" type="Label" parent="MarginContainer/BoxContainer/PNJ7" unique_id=1179467262]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -417,14 +417,14 @@ offset_right = 48.0
 offset_bottom = 37.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("6_ekey8")
+theme_override_fonts/font = ExtResource("6_nea1d")
 theme_override_font_sizes/font_size = 24
 text = "Javier"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("7_nea1d")
+script = ExtResource("6_ekey8")
 
-[node name="ColorRect" type="ColorRect" parent="MarginContainer/BoxContainer/PNJ7" unique_id=1259659134]
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/BoxContainer/PNJ7" unique_id=875667660]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -432,7 +432,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Portrait" type="TextureRect" parent="MarginContainer/BoxContainer/PNJ7" unique_id=2127334343]
+[node name="Portrait" type="TextureRect" parent="MarginContainer/BoxContainer/PNJ7" unique_id=300973600]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -459,41 +459,37 @@ script = ExtResource("6_uhxue")
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
-theme_override_fonts/font = ExtResource("6_ekey8")
 theme_override_font_sizes/font_size = 40
 text = "Javier"
-script = ExtResource("10_0cx78")
+script = ExtResource("9_nea1d")
 
 [node name="PNJAge" type="Label" parent="SurvivorBio" unique_id=256318624]
 layout_mode = 0
 offset_top = 72.0
 offset_right = 108.0
 offset_bottom = 127.0
-theme_override_fonts/font = ExtResource("6_ekey8")
 theme_override_font_sizes/font_size = 24
 text = "42 years old"
-script = ExtResource("7_nea1d")
+script = ExtResource("6_ekey8")
 
 [node name="PNJJob" type="Label" parent="SurvivorBio" unique_id=1925762509]
 layout_mode = 0
 offset_top = 126.0
-offset_right = 440.0
+offset_right = 148.0
 offset_bottom = 181.0
-theme_override_fonts/font = ExtResource("6_ekey8")
 theme_override_font_sizes/font_size = 24
 text = "Mechanic"
-script = ExtResource("7_nea1d")
+script = ExtResource("6_ekey8")
 
 [node name="PNJJobDescr" type="Label" parent="SurvivorBio" unique_id=886522394]
 custom_minimum_size = Vector2(450, 350)
 layout_mode = 0
 offset_top = 202.0
 offset_right = 466.0
-offset_bottom = 552.0
-theme_override_fonts/font = ExtResource("6_ekey8")
+offset_bottom = 569.0
 theme_override_font_sizes/font_size = 24
 autowrap_mode = 2
-script = ExtResource("7_nea1d")
+script = ExtResource("6_ekey8")
 
 [node name="WeaponIcon" type="TextureRect" parent="SurvivorBio" unique_id=451350807]
 custom_minimum_size = Vector2(96, 96)
@@ -506,7 +502,7 @@ offset_top = 53.0
 offset_right = -78.0
 offset_bottom = 149.0
 grow_horizontal = 0
-texture = ExtResource("11_uhxue")
+texture = ExtResource("7_ekey8")
 
 [node name="PNJWeapon" type="Label" parent="SurvivorBio/WeaponIcon" unique_id=1636497658]
 layout_mode = 1
@@ -518,14 +514,12 @@ offset_top = -57.0
 offset_right = 74.0
 offset_bottom = -2.0
 grow_horizontal = 2
-theme_override_fonts/font = ExtResource("6_ekey8")
 theme_override_font_sizes/font_size = 24
 text = "Revolver"
 horizontal_alignment = 1
-script = ExtResource("7_nea1d")
+script = ExtResource("9_nea1d")
 
 [node name="ColorRect" type="ColorRect" parent="SurvivorBio/WeaponIcon" unique_id=1148490647]
-visible = false
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = 15
@@ -548,11 +542,10 @@ offset_right = 115.0
 offset_bottom = 212.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_fonts/font = ExtResource("6_ekey8")
 theme_override_font_sizes/font_size = 24
 text = "Shot a bullet on the closest enemy"
 autowrap_mode = 2
-script = ExtResource("7_nea1d")
+script = ExtResource("6_ekey8")
 
 [node name="VBoxContainer" type="HBoxContainer" parent="." unique_id=1538654530]
 layout_mode = 1

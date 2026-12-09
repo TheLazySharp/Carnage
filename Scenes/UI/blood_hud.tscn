@@ -1,33 +1,13 @@
 [gd_scene format=3 uid="uid://b0veydhfq15p5"]
 
 [ext_resource type="Script" uid="uid://cq1pthas2l5yi" path="res://Scripts/UI/blood_hud.gd" id="1_5wt7w"]
-[ext_resource type="Script" uid="uid://ykv0w2dfothx" path="res://Scripts/UI/maneuver_list.gd" id="4_7w0t5"]
-[ext_resource type="FontFile" uid="uid://kgitlfu8ltvm" path="res://Fonts/GravityBold8_COMBO.ttf" id="4_vg2v0"]
-[ext_resource type="Shader" uid="uid://emuycmeolx6o" path="res://Shaders/combo_word.gdshader" id="4_wdp25"]
-[ext_resource type="Script" uid="uid://dt2h72s8x5oog" path="res://Scripts/UI/TEXTS/combo_word.gd" id="5_vg2v0"]
-[ext_resource type="PackedScene" uid="uid://ccaily2n3xbbk" path="res://Scenes/UI/multiplier_bar.tscn" id="7_5ul1y"]
-[ext_resource type="FontFile" uid="uid://cphq4tli08ehr" path="res://Fonts/carnage.ttf" id="7_ufal1"]
-[ext_resource type="FontFile" uid="uid://bkw0lisalcs5o" path="res://Assets/Léonce/HUD/Fonts/GravityBold8.ttf" id="8_camu2"]
-[ext_resource type="Script" uid="uid://rkltbl65g0fd" path="res://Scripts/FONTS/GUI_TIMER.gd" id="8_vg2v0"]
 [ext_resource type="Script" uid="uid://bxpjp0lssuhx4" path="res://Scripts/UI/gear_icon.gd" id="9_sr6w0"]
 [ext_resource type="FontFile" uid="uid://clqmp3rgaclrm" path="res://Fonts/Oxanium-Bold.ttf" id="12_p8bil"]
+[ext_resource type="Script" uid="uid://b8h66qxr0x7ee" path="res://Scripts/FONTS/GUI_HUD_YELLOW.gd" id="12_wt1lx"]
+[ext_resource type="FontFile" uid="uid://ka3caedu5yxc" path="res://Fonts/ARCADEPI.TTF" id="13_asqhk"]
 [ext_resource type="Script" uid="uid://dnsiegvdcg1l" path="res://Scripts/UI/lucky_charms_icon.gd" id="16_vqpl2"]
 [ext_resource type="Script" uid="uid://dpkkxegm8kor1" path="res://Scripts/UI/fps.gd" id="17_beu0v"]
-
-[sub_resource type="Gradient" id="Gradient_5ul1y"]
-offsets = PackedFloat32Array(0, 0.4405458, 1)
-colors = PackedColorArray(0.9882353, 0.85490197, 0, 1, 1, 0.38039216, 0, 1, 1, 0, 0, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_b44ma"]
-gradient = SubResource("Gradient_5ul1y")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5ul1y"]
-shader = ExtResource("4_wdp25")
-shader_parameter/fill_ratio = 0.0
-shader_parameter/text_start_x = 0.0
-shader_parameter/text_width = 1.0
-shader_parameter/base_tint = Color(1, 1, 1, 1)
-shader_parameter/fill_gradient = SubResource("GradientTexture1D_b44ma")
+[ext_resource type="Script" uid="uid://bc35l506ncu6y" path="res://Scripts/FONTS/GUI_UX.gd" id="19_60eq6"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oghlj"]
 bg_color = Color(0.011990776, 0.033049192, 0.008309989, 1)
@@ -41,6 +21,11 @@ expand_margin_left = 2.0
 expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5wt7w"]
+bg_color = Color(0.99607843, 0.96862745, 0, 1)
+skew = Vector2(0.5, 0)
+corner_detail = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_42lo8"]
 bg_color = Color(0.9943078, 0.08685986, 5.7756904e-07, 1)
@@ -67,14 +52,14 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath(".:theme_override_colors/default_color")
+tracks/1/path = NodePath(".:theme_override_colors/font_color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 1)]
+"values": [null]
 }
 
 [sub_resource type="Animation" id="Animation_1cojt"]
@@ -95,14 +80,14 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath(".:theme_override_colors/default_color")
+tracks/1/path = NodePath(".:theme_override_colors/font_color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.5, 1),
+"times": PackedFloat32Array(0, 0.502376, 0.9992009),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 1), Color(0.90526885, 3.3450872e-06, 1.1551381e-06, 1), Color(1, 1, 1, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cn5rm"]
@@ -343,69 +328,58 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ComboList" type="VBoxContainer" parent="Combos" unique_id=889170344 node_paths=PackedStringArray("entry_labels")]
+[node name="ComboMulti" type="Label" parent="Combos" unique_id=159879408]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 245.0
-offset_top = 14.0
-offset_right = 557.5
-offset_bottom = 145.0
-grow_horizontal = 2
-theme_override_constants/separation = 8
-script = ExtResource("4_7w0t5")
-entry_labels = [NodePath("Label"), NodePath("Label2"), NodePath("Label3"), NodePath("Label4"), NodePath("Label5")]
-newest_color = Color(0.95445794, 3.6098063e-06, 1.347661e-06, 1)
-
-[node name="ComboWord" type="Label" parent="Combos/ComboList" unique_id=159879408 groups=["combo_word"]]
-material = SubResource("ShaderMaterial_5ul1y")
-layout_mode = 2
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -209.0
+offset_top = 85.0
+offset_right = -19.0
+offset_bottom = 159.0
+grow_horizontal = 0
 size_flags_horizontal = 8
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 0.7764706, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("4_vg2v0")
-theme_override_font_sizes/font_size = 24
-text = "COMBO"
-vertical_alignment = 1
-script = ExtResource("5_vg2v0")
-
-[node name="Label" type="Label" parent="Combos/ComboList" unique_id=1564647794]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("8_camu2")
-theme_override_font_sizes/font_size = 12
-text = "reverse 180 amplified !"
+theme_override_fonts/font = ExtResource("12_p8bil")
+theme_override_font_sizes/font_size = 40
+text = "x 10.0"
 horizontal_alignment = 2
 vertical_alignment = 1
+script = ExtResource("12_wt1lx")
 
-[node name="Label2" type="Label" parent="Combos/ComboList" unique_id=1177986329]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("8_camu2")
-theme_override_font_sizes/font_size = 10
-text = "Spin 360 !"
+[node name="CountCombo" type="Label" parent="Combos" unique_id=1913339974]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -307.0
+offset_top = 53.0
+offset_right = -21.0
+offset_bottom = 104.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(1, 0.776, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("12_p8bil")
+theme_override_font_sizes/font_size = 40
+text = "10 COMBO"
 horizontal_alignment = 2
 vertical_alignment = 1
+script = ExtResource("12_wt1lx")
 
-[node name="Label3" type="Label" parent="Combos/ComboList" unique_id=1434808276]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("8_camu2")
-theme_override_font_sizes/font_size = 10
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="Label4" type="Label" parent="Combos/ComboList" unique_id=426545493]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("8_camu2")
-theme_override_font_sizes/font_size = 10
-horizontal_alignment = 2
-vertical_alignment = 1
-
-[node name="Label5" type="Label" parent="Combos/ComboList" unique_id=684638456]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("8_camu2")
-theme_override_font_sizes/font_size = 10
-horizontal_alignment = 2
-vertical_alignment = 1
+[node name="ComboGauge" type="ProgressBar" parent="Combos" unique_id=1756161005]
+layout_mode = 0
+offset_left = 984.0
+offset_top = 16.0
+offset_right = 1252.0
+offset_bottom = 45.0
+theme_override_styles/background = SubResource("StyleBoxFlat_oghlj")
+theme_override_styles/fill = SubResource("StyleBoxFlat_5wt7w")
+max_value = 1.0
+step = 0.0
+value = 0.5
+show_percentage = false
 
 [node name="UltimateGauge" type="ProgressBar" parent="Combos" unique_id=2144426514]
 layout_mode = 0
@@ -419,9 +393,6 @@ max_value = 1.0
 step = 0.0
 value = 0.5
 show_percentage = false
-
-[node name="MultiplierBar" parent="Combos" unique_id=1763166196 instance=ExtResource("7_5ul1y")]
-layout_mode = 1
 
 [node name="FPS" type="Label" parent="." unique_id=576823062]
 layout_mode = 1
@@ -449,26 +420,23 @@ offset_right = 20.0
 offset_bottom = 40.0
 grow_horizontal = 2
 
-[node name="Time" type="RichTextLabel" parent="TimeUI" unique_id=937454039]
+[node name="Time" type="Label" parent="TimeUI" unique_id=232875247]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = -1.9620001
-anchor_right = 2.9620001
-anchor_bottom = 1.6500001
-offset_left = -0.019996643
-offset_right = 3.0199966
-offset_bottom = -6.0
-pivot_offset = Vector2(100, 30)
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0.24090871, 0.32557306, 0.4475397, 0.11764706)
-theme_override_constants/shadow_outline_size = 1
-theme_override_constants/shadow_offset_x = 1
-theme_override_constants/shadow_offset_y = 1
-theme_override_fonts/normal_font = ExtResource("7_ufal1")
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -98.5
+offset_right = 98.5
+offset_bottom = 70.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("13_asqhk")
+theme_override_font_sizes/font_size = 56
 text = "00.00"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("8_vg2v0")
+script = ExtResource("19_60eq6")
 
 [node name="TimeAnimationPlayer" type="AnimationPlayer" parent="TimeUI/Time" unique_id=1286407918]
 libraries/ = SubResource("AnimationLibrary_cn5rm")

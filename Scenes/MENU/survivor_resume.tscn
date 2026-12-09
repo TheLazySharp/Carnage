@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cgd80u4apy6kl" path="res://Assets/PNJs/boris.png" id="5_4qkln"]
 [ext_resource type="FontFile" uid="uid://clqmp3rgaclrm" path="res://Fonts/Oxanium-Bold.ttf" id="6_amobn"]
 [ext_resource type="Script" uid="uid://dwvwv8qr7tqn6" path="res://Scripts/FONTS/GUI_text_title_low.gd" id="6_lm1l7"]
-[ext_resource type="Texture2D" uid="uid://hqk8s4nhxr0u" path="res://Assets/Léonce/HUD/Weapons/minigun.png" id="7_amobn"]
+[ext_resource type="Texture2D" uid="uid://bx0g56iujhr01" path="res://Assets/weapons/revolver.png" id="7_niu2u"]
 
 [node name="SurvivorResume" type="Control" unique_id=928422093]
 custom_minimum_size = Vector2(460, 800)
@@ -165,7 +165,6 @@ offset_top = -71.0
 offset_right = 96.0
 offset_bottom = 25.0
 grow_vertical = 2
-color = Color(1, 1, 1, 0)
 
 [node name="WeaponIcon" type="TextureRect" parent="Weapon/ColorRect" unique_id=1846400863]
 custom_minimum_size = Vector2(96, 96)
@@ -177,7 +176,7 @@ offset_top = -48.0
 offset_right = 96.0
 offset_bottom = 48.0
 grow_vertical = 2
-texture = ExtResource("7_amobn")
+texture = ExtResource("7_niu2u")
 
 [node name="WeaponDescr" type="Label" parent="Weapon" unique_id=1769072388]
 custom_minimum_size = Vector2(340, 70)

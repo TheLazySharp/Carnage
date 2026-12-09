@@ -7,8 +7,8 @@
 [ext_resource type="FontFile" uid="uid://bqk71gepgfgby" path="res://Fonts/Race Sport.ttf" id="4_18wy5"]
 [ext_resource type="Texture2D" uid="uid://cgd80u4apy6kl" path="res://Assets/PNJs/boris.png" id="5_y3u4v"]
 [ext_resource type="Script" uid="uid://cjxfpofcqwoy2" path="res://Scripts/FONTS/GUI_text_18.gd" id="6_2ym2o"]
+[ext_resource type="Texture2D" uid="uid://bx0g56iujhr01" path="res://Assets/weapons/revolver.png" id="7_soq7b"]
 [ext_resource type="Script" uid="uid://dwvwv8qr7tqn6" path="res://Scripts/FONTS/GUI_text_title_low.gd" id="8_8xgsa"]
-[ext_resource type="Texture2D" uid="uid://bakpxgdymt3fl" path="res://Assets/Léonce/HUD/Weapons/revolver.png" id="8_dm6ri"]
 [ext_resource type="Texture2D" uid="uid://byycfsj2fwupg" path="res://Assets/PNJs/marina.png" id="10_dm6ri"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wljjq"]
@@ -227,7 +227,6 @@ offset_top = -71.0
 offset_right = 96.0
 offset_bottom = 25.0
 grow_vertical = 2
-color = Color(1, 1, 1, 0)
 
 [node name="WeaponIcon" type="TextureRect" parent="Resume/Weapon/ColorRect" unique_id=1846400863]
 custom_minimum_size = Vector2(96, 96)
@@ -239,7 +238,7 @@ offset_top = -48.0
 offset_right = 96.0
 offset_bottom = 48.0
 grow_vertical = 2
-texture = ExtResource("8_dm6ri")
+texture = ExtResource("7_soq7b")
 
 [node name="WeaponDescr" type="Label" parent="Resume/Weapon" unique_id=1769072388]
 custom_minimum_size = Vector2(340, 70)

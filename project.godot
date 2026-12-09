@@ -10,7 +10,7 @@ config_version=5
 
 [Fmod]
 
-General/banks_path="res://audio/banks"
+General/banks_path="res://FmodBank"
 
 [animation]
 
@@ -31,7 +31,6 @@ buses/default_bus_layout="uid://u0shvr2k0bxe"
 [autoload]
 
 SignalManager="*uid://b24sd62rqu8jc"
-FmodBanks="*uid://b24hstwlbltjl"
 Settings="*uid://wu72xlfynh4w"
 TextManager="*uid://yaw3aiahq7ig"
 SceneManager="*res://Autoloads/scene_manager.gd"
@@ -120,8 +119,6 @@ weapons=""
 explosives=""
 survivor=""
 Coloss=""
-combo_bar=""
-combo_word=""
 
 [input]
 

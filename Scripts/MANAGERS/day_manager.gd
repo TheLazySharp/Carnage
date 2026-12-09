@@ -1,7 +1,7 @@
 extends Node
 
 
-@onready var time_label: RichTextLabel = $"../CanvasLayer/HUD/TimeUI/Time"
+@onready var time_label: Label = $"../CanvasLayer/HUD/TimeUI/Time"
 
 @onready var world_environment: WorldEnvironment = $"../WorldEnvironment"
 @onready var directional_light_2d: DirectionalLight2D = $"../DirectionalLight2D"

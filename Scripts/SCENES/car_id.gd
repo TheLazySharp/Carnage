@@ -23,14 +23,12 @@ func _input(event: InputEvent) -> void:
 		i+=1
 		if i == CarManager.all_cars.size():
 			i = 0
-		AudioMaster.play_ui(AudioMaster.UI_TAB_EVENT)
 		update_car_data()
 
 	if event.is_action_pressed("go_previous"):
 		i-=1
 		if i < 0 :
 			i = CarManager.all_cars.size() -1
-		AudioMaster.play_ui(AudioMaster.UI_TAB_EVENT)
 		update_car_data()
 
 	if event.is_action_pressed("ui_back"): 
@@ -38,7 +36,6 @@ func _input(event: InputEvent) -> void:
 
 
 func update_car_data() -> void:
-
 	CarManager.selected_car = CarManager.all_cars[i]
 	locked_rect.visible = false if CarManager.selected_car.is_unlocked else true
 	icon.texture = CarManager.selected_car.car_sprite

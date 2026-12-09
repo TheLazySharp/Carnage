@@ -1,4 +1,0 @@
-[gd_scene format=3 uid="uid://b24hstwlbltjl"]
-
-[node name="FmodBankLoader" type="FmodBankLoader" unique_id=145953670]
-bank_paths = ["res://audio/banks/Master.strings.bank", "res://audio/banks/Master.bank", "res://audio/banks/SX.bank"]

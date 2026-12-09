@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://cigoc373iff72" path="res://Assets/UI/white_arrow.png" id="12_pykf2"]
 [ext_resource type="PackedScene" uid="uid://cmi5s38sxx8n1" path="res://Scenes/MENU/pause.tscn" id="13_ftfrf"]
 [ext_resource type="PackedScene" uid="uid://bgao02vsiwner" path="res://Scenes/MENU/new_survivor.tscn" id="14_bfspl"]
+[ext_resource type="Script" uid="uid://u6ax1pacfg6e" path="res://Scripts/UI/maneuver_label.gd" id="15_wc532"]
 [ext_resource type="Script" uid="uid://c7sdgrppogbwa" path="res://Scripts/ENEMIES/horde_outliner.gd" id="16_wcpwm"]
 [ext_resource type="Shader" uid="uid://bnhputjhskyuh" path="res://Shaders/outliner.gdshader" id="17_nl3gy"]
 [ext_resource type="Shader" uid="uid://bb440f6jgtoel" path="res://Shaders/mass_holes.gdshader" id="18_6qrbt"]
@@ -111,7 +112,7 @@ tracks/0/keys = {
 "values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
 }
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_fkiei"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pneeb"]
 _data = {
 &"RESET": SubResource("Animation_yxjhj"),
 &"blinking_red": SubResource("Animation_qe1gh")
@@ -144,6 +145,7 @@ script = ExtResource("4_qubrp")
 script = ExtResource("7_ccuge")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1746516377]
+visible = false
 
 [node name="HUD" parent="CanvasLayer" unique_id=1655855182 instance=ExtResource("8_mg0ki")]
 
@@ -203,8 +205,7 @@ script = ExtResource("11_3wqlt")
 libraries/ = SubResource("AnimationLibrary_eauiy")
 autoplay = &"blink_red"
 
-[node name="DangerArrows" type="Control" parent="CanvasLayer/Texts" unique_id=1857378667]
-visible = false
+[node name="DangerArrows" type="Control" parent="CanvasLayer/Texts" unique_id=1038873053]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -212,7 +213,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Arrow" type="TextureRect" parent="CanvasLayer/Texts/DangerArrows" unique_id=1115806424]
+[node name="Arrow" type="TextureRect" parent="CanvasLayer/Texts/DangerArrows" unique_id=1353864361]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -224,11 +225,11 @@ grow_vertical = 2
 texture = ExtResource("12_pykf2")
 flip_h = true
 
-[node name="ArrowAnim" type="AnimationPlayer" parent="CanvasLayer/Texts/DangerArrows/Arrow" unique_id=197264264]
-libraries/ = SubResource("AnimationLibrary_fkiei")
+[node name="ArrowAnim" type="AnimationPlayer" parent="CanvasLayer/Texts/DangerArrows/Arrow" unique_id=766534012]
+libraries/ = SubResource("AnimationLibrary_pneeb")
 autoplay = &"blinking_red"
 
-[node name="Arrow2" type="TextureRect" parent="CanvasLayer/Texts/DangerArrows" unique_id=1389030005]
+[node name="Arrow2" type="TextureRect" parent="CanvasLayer/Texts/DangerArrows" unique_id=1715310607]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -240,11 +241,11 @@ grow_vertical = 2
 texture = ExtResource("12_pykf2")
 flip_h = true
 
-[node name="ArrowAnim" type="AnimationPlayer" parent="CanvasLayer/Texts/DangerArrows/Arrow2" unique_id=986665287]
-libraries/ = SubResource("AnimationLibrary_fkiei")
+[node name="ArrowAnim" type="AnimationPlayer" parent="CanvasLayer/Texts/DangerArrows/Arrow2" unique_id=1414689337]
+libraries/ = SubResource("AnimationLibrary_pneeb")
 autoplay = &"blinking_red"
 
-[node name="Arrow3" type="TextureRect" parent="CanvasLayer/Texts/DangerArrows" unique_id=2045622875]
+[node name="Arrow3" type="TextureRect" parent="CanvasLayer/Texts/DangerArrows" unique_id=1651286616]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -256,11 +257,11 @@ grow_vertical = 2
 texture = ExtResource("12_pykf2")
 flip_h = true
 
-[node name="ArrowAnim" type="AnimationPlayer" parent="CanvasLayer/Texts/DangerArrows/Arrow3" unique_id=411162089]
-libraries/ = SubResource("AnimationLibrary_fkiei")
+[node name="ArrowAnim" type="AnimationPlayer" parent="CanvasLayer/Texts/DangerArrows/Arrow3" unique_id=282870347]
+libraries/ = SubResource("AnimationLibrary_pneeb")
 autoplay = &"blinking_red"
 
-[node name="Arrow4" type="TextureRect" parent="CanvasLayer/Texts/DangerArrows" unique_id=97353877]
+[node name="Arrow4" type="TextureRect" parent="CanvasLayer/Texts/DangerArrows" unique_id=1462236662]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -272,11 +273,11 @@ grow_vertical = 2
 texture = ExtResource("12_pykf2")
 flip_h = true
 
-[node name="ArrowAnim" type="AnimationPlayer" parent="CanvasLayer/Texts/DangerArrows/Arrow4" unique_id=2034922484]
-libraries/ = SubResource("AnimationLibrary_fkiei")
+[node name="ArrowAnim" type="AnimationPlayer" parent="CanvasLayer/Texts/DangerArrows/Arrow4" unique_id=163258038]
+libraries/ = SubResource("AnimationLibrary_pneeb")
 autoplay = &"blinking_red"
 
-[node name="Arrow5" type="TextureRect" parent="CanvasLayer/Texts/DangerArrows" unique_id=1419753540]
+[node name="Arrow5" type="TextureRect" parent="CanvasLayer/Texts/DangerArrows" unique_id=1577086031]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -288,11 +289,11 @@ grow_vertical = 2
 texture = ExtResource("12_pykf2")
 flip_h = true
 
-[node name="ArrowAnim" type="AnimationPlayer" parent="CanvasLayer/Texts/DangerArrows/Arrow5" unique_id=1966003218]
-libraries/ = SubResource("AnimationLibrary_fkiei")
+[node name="ArrowAnim" type="AnimationPlayer" parent="CanvasLayer/Texts/DangerArrows/Arrow5" unique_id=1352894658]
+libraries/ = SubResource("AnimationLibrary_pneeb")
 autoplay = &"blinking_red"
 
-[node name="Arrow6" type="TextureRect" parent="CanvasLayer/Texts/DangerArrows" unique_id=679238210]
+[node name="Arrow6" type="TextureRect" parent="CanvasLayer/Texts/DangerArrows" unique_id=1659627968]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -304,11 +305,11 @@ grow_vertical = 2
 texture = ExtResource("12_pykf2")
 flip_h = true
 
-[node name="ArrowAnim" type="AnimationPlayer" parent="CanvasLayer/Texts/DangerArrows/Arrow6" unique_id=1012217317]
-libraries/ = SubResource("AnimationLibrary_fkiei")
+[node name="ArrowAnim" type="AnimationPlayer" parent="CanvasLayer/Texts/DangerArrows/Arrow6" unique_id=408320216]
+libraries/ = SubResource("AnimationLibrary_pneeb")
 autoplay = &"blinking_red"
 
-[node name="Arrow7" type="TextureRect" parent="CanvasLayer/Texts/DangerArrows" unique_id=835049187]
+[node name="Arrow7" type="TextureRect" parent="CanvasLayer/Texts/DangerArrows" unique_id=1623057706]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -320,14 +321,25 @@ grow_vertical = 2
 texture = ExtResource("12_pykf2")
 flip_h = true
 
-[node name="ArrowAnim" type="AnimationPlayer" parent="CanvasLayer/Texts/DangerArrows/Arrow7" unique_id=1516530132]
-libraries/ = SubResource("AnimationLibrary_fkiei")
+[node name="ArrowAnim" type="AnimationPlayer" parent="CanvasLayer/Texts/DangerArrows/Arrow7" unique_id=2133836688]
+libraries/ = SubResource("AnimationLibrary_pneeb")
 autoplay = &"blinking_red"
 
 [node name="Pause" parent="CanvasLayer" unique_id=739595383 instance=ExtResource("13_ftfrf")]
 visible = false
 
 [node name="NewSurvivor" parent="CanvasLayer" unique_id=928422093 instance=ExtResource("14_bfspl")]
+
+[node name="ManeuverLabel" type="Label" parent="CanvasLayer" unique_id=229804214]
+z_index = 10
+offset_left = 959.0
+offset_top = 197.25616
+offset_right = 1279.0
+offset_bottom = 247.25616
+text = "Quick Drfit"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("15_wc532")
 
 [node name="HordeOutline" type="Node2D" parent="." unique_id=200299998]
 z_index = 10

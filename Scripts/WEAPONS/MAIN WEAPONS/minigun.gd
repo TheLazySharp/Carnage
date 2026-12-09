@@ -12,8 +12,7 @@ const BULLET = preload("uid://doe8o0sd0xuas")
 @onready var fire_point: Marker2D = $FirePoint
 
 @onready var player: CharacterBody2D = $/root/World/Car
-@export var shot_event_path : String = "event:/SX/Plr/Weapons/sx_uni_plr_car_machinegun_shot"
-var shot_event_description : FmodEventDescription = null
+@onready var shot_sfx: AudioStreamPlayer2D = $ShotSfx
 
 
 # ---- MAIN STATS -----
@@ -41,7 +40,7 @@ var angle_step : float = 10
 # ---- MANEUVER-DRIVEN FIRE -----
 @export var auto_fire: bool = false   # legacy auto-targeting bursts (off: fire on maneuvers only)
 @export var sfx_min_interval: float = 0.08  # one shot sound at most every N seconds (no buzz)
-#@export var sfx_polyphony: int = 4          # overlapping shot sounds before the oldest is cut
+@export var sfx_polyphony: int = 4          # overlapping shot sounds before the oldest is cut
 
 var combo_multiplier: float = 1.0
 var salvo: ManeuverSalvo = ManeuverSalvo.new()
@@ -55,11 +54,9 @@ func _ready() -> void:
 	SignalManager.combo_changed.connect(_on_combo_changed)
 	SignalManager.maneuver_salvo_repeated.connect(_on_maneuver_performed)
 
-	if FmodServer.check_event_path(shot_event_path):
-		shot_event_description = FmodServer.get_event(shot_event_path)
-	else:
-		push_warning("Minigun: unknown FMOD event " + shot_event_path)
-		
+	shot_sfx.stream = minigun_data.weapon_sfx
+	# Several shot sounds can overlap instead of cutting each other
+	shot_sfx.max_polyphony = sfx_polyphony
 	create_bullet_pool(max_bullet_count)
 	for i: int in maxi(muzzle_flash_count, 1):
 		var muzzle_flash: MuzzleFlashVFX = minigun_data.muzzle_flash.instantiate() as MuzzleFlashVFX
@@ -95,7 +92,7 @@ func _physics_process(delta: float) -> void:
 	for i: int in due:
 		_fire_salvo_bullet(salvo.next_angle(), oval_center, car_rotation, i % flash_step == 0)
 	if sfx_cooldown <= 0.0:
-		_play_shot_sound()
+		shot_sfx.play()
 		sfx_cooldown = sfx_min_interval
 
 func fire_bullet(p_target_pos : Vector2)-> void :
@@ -109,7 +106,7 @@ func fire_bullet(p_target_pos : Vector2)-> void :
 		var bullet_dir : Vector2 = Vector2.RIGHT.rotated(bullet_angle)
 		var bullet : AmmoMG = get_bullet_from_pool()
 		bullet.fire(fire_point.global_position, bullet_dir, bullet_angle)
-	_play_shot_sound()
+	shot_sfx.play()
 
 func _on_fire_rate_timeout() -> void:
 	if game_paused:
@@ -218,9 +215,3 @@ func _play_muzzle_flash(start_position: Vector2, angle: float) -> void:
 	var muzzle_flash: MuzzleFlashVFX = muzzle_flashes[muzzle_flash_index]
 	muzzle_flash_index = (muzzle_flash_index + 1) % muzzle_flashes.size()
 	muzzle_flash.activate(start_position, angle)
-
-
-func _play_shot_sound() -> void:
-	if shot_event_description == null:
-		return
-	FmodServer.play_one_shot_using_event_description(shot_event_description)

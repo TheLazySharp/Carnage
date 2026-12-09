@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b4w306m6nlsvc" path="res://Resources/Scripts/weapon_data.gd" id="1_nojgw"]
 [ext_resource type="PackedScene" uid="uid://0vxea6g57j5i" path="res://Scenes/VFX/muzzle_flash.tscn" id="1_x37r1"]
 [ext_resource type="Resource" uid="uid://tmw3kk1tg1re" path="res://Resources/Weapons/Ammos/mg_bullet.tres" id="2_nojgw"]
-[ext_resource type="Texture2D" uid="uid://hqk8s4nhxr0u" path="res://Assets/Léonce/HUD/Weapons/minigun.png" id="4_x37r1"]
+[ext_resource type="Texture2D" uid="uid://ct3fv10tajqes" path="res://Assets/weapons/minigun.png" id="3_sioub"]
 [ext_resource type="AudioStream" uid="uid://scbkcml6ur4a" path="res://Assets/Audio/SFX/Weapons/minigun.mp3" id="5_7o8d1"]
 
 [sub_resource type="Resource" id="Resource_ih3un"]
@@ -17,7 +17,7 @@ stream_0/stream = ExtResource("5_7o8d1")
 script = ExtResource("1_nojgw")
 weapon_ref = 2
 weapon_name = "Minigun"
-weapon_icon = ExtResource("4_x37r1")
+weapon_icon = ExtResource("3_sioub")
 max_level = 35
 description = "Shot bullets on sight"
 type_1 = 1
