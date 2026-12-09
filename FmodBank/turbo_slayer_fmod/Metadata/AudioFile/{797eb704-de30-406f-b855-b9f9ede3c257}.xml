@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{797eb704-de30-406f-b855-b9f9ede3c257}">
+		<property name="assetPath">
+			<value>sx/sx_uni_plr_car_rocketlauncher_shot_02.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>1.8203333333333334</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0d701801-4c48-4b6b-9f49-8aaddc86404a}</destination>
+		</relationship>
+	</object>
+</objects>

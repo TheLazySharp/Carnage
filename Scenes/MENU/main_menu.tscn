@@ -116,6 +116,7 @@ theme_override_constants/h_separation = 24
 theme_override_fonts/font = ExtResource("2_go0pc")
 theme_override_font_sizes/font_size = 48
 theme_override_styles/focus = SubResource("StyleBoxEmpty_ovrvl")
+action_mode = 0
 text = "SANDBOX"
 flat = true
 alignment = 0
