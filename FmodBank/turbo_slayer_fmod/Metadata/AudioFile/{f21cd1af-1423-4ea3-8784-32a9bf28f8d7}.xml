@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{f21cd1af-1423-4ea3-8784-32a9bf28f8d7}">
+		<property name="assetPath">
+			<value>sx/sx_uni_plr_car_hit_04.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>1.0402083333333334</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0d701801-4c48-4b6b-9f49-8aaddc86404a}</destination>
+		</relationship>
+	</object>
+</objects>

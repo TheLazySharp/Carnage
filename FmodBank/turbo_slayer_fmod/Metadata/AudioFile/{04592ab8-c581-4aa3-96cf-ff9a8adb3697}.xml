@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{04592ab8-c581-4aa3-96cf-ff9a8adb3697}">
+		<property name="assetPath">
+			<value>sx/sx_uni_npc_zombie_dog_barking_02.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.5201041666666667</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0d701801-4c48-4b6b-9f49-8aaddc86404a}</destination>
+		</relationship>
+	</object>
+</objects>

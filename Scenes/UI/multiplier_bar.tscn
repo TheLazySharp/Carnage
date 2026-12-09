@@ -1,0 +1,598 @@
+[gd_scene format=3 uid="uid://ccaily2n3xbbk"]
+
+[ext_resource type="Script" uid="uid://dkgc43byv26j" path="res://Scripts/UI/multiplier_bar.gd" id="1_2misf"]
+[ext_resource type="Texture2D" uid="uid://djcc1g1xxno2d" path="res://Assets/Léonce/HUD/combobar_container.png" id="1_t08lt"]
+[ext_resource type="Texture2D" uid="uid://dqoiiti6gtyxd" path="res://Assets/Léonce/HUD/combobar_fill.png" id="2_2misf"]
+[ext_resource type="Texture2D" uid="uid://ixg7chxpbrip" path="res://Assets/Léonce/HUD/combobar_max.png" id="3_kn8ch"]
+
+[sub_resource type="Animation" id="Animation_wiqah"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.19, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_34we5"]
+resource_name = "combobar_step01-04"
+length = 0.12
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11528613),
+"transitions": PackedFloat32Array(3.605001, 1),
+"update": 0,
+"values": [Vector2(1.19, 1), Vector2(0.205, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.049564987, 0.06666667, 0.11528612, 0.11977051),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.5019608, 0.64705884, 1), Color(1, 0.2858838, 0.548712, 1), Color(0.7294118, 0.03137255, 0.23529412, 1), Color(1, 0.16000003, 0.2020002, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_y1ber"]
+resource_name = "combobar_step05-07"
+length = 0.12
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11528613),
+"transitions": PackedFloat32Array(3.605001, 1),
+"update": 0,
+"values": [Vector2(1.19, 1), Vector2(0.205, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.049564987, 0.06666667, 0.11528612, 0.11977051),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.5019608, 0.64705884, 1), Color(1, 0.30980393, 0.4627451, 1), Color(1, 0.15686275, 0.19215687, 1), Color(1, 0.16000003, 0.2020002, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bndhb"]
+resource_name = "combobar_step08-10"
+length = 0.12
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11528613),
+"transitions": PackedFloat32Array(3.605001, 1),
+"update": 0,
+"values": [Vector2(1.19, 1), Vector2(0.205, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.049564987, 0.06666667, 0.11528612, 0.11977051),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.75317776, 0.59229034, 1), Color(0.99999934, 0.5694943, 0.23847541, 1), Color(1, 0.5137255, 0, 1), Color(1, 0.16000003, 0.2020002, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_0pgch"]
+resource_name = "combobar_step11-12"
+length = 0.12
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11528613),
+"transitions": PackedFloat32Array(3.605001, 1),
+"update": 0,
+"values": [Vector2(1.19, 1), Vector2(0.205, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.049564987, 0.06666667, 0.11528612, 0.11977051),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.8526275, 0.6478646, 1), Color(0.9999998, 0.7793067, 0.4559853, 1), Color(1, 0.75686276, 0.09019608, 1), Color(1, 0.16000003, 0.2020002, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rp7bd"]
+resource_name = "combobar_step13"
+length = 0.12
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11528613),
+"transitions": PackedFloat32Array(3.605001, 1),
+"update": 0,
+"values": [Vector2(1.19, 1), Vector2(0.205, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.11528612, 0.11977051),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 0.16000003, 0.2020002, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_34we5"]
+_data = {
+&"RESET": SubResource("Animation_wiqah"),
+&"combobar_step01-04": SubResource("Animation_34we5"),
+&"combobar_step05-07": SubResource("Animation_y1ber"),
+&"combobar_step08-10": SubResource("Animation_bndhb"),
+&"combobar_step11-12": SubResource("Animation_0pgch"),
+&"combobar_step13": SubResource("Animation_rp7bd")
+}
+
+[sub_resource type="Animation" id="Animation_sj0kx"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Max:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Max:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-13.666666, 0.3333335)]
+}
+
+[sub_resource type="Animation" id="Animation_vhs21"]
+resource_name = "max_on"
+length = 0.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Max:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.010188054, 0.2, 0.4, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.65457463, 0, 0.12566644, 1), Color(1, 0.39893353, 0.40252802, 1), Color(0.8097608, 0, 0.16598895, 1), Color(1, 0.39893353, 0.40252802, 1), Color(0.8097608, 0, 0.16598895, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Max:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-16, 0.333), Vector2(-15, 0.333), Vector2(-16, 0.333)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xsjy7"]
+_data = {
+&"RESET": SubResource("Animation_sj0kx"),
+&"max_on": SubResource("Animation_vhs21")
+}
+
+[node name="MultiplierBar" type="Control" unique_id=1763166196]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ComboBar" type="TextureProgressBar" parent="." unique_id=1846819803 node_paths=PackedStringArray("steps_container", "max_animation_player") groups=["combo_bar"]]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -31.0
+offset_top = 8.0
+offset_right = -25.0
+offset_bottom = 112.0
+grow_horizontal = 0
+scale = Vector2(3, 3)
+max_value = 13.0
+fill_mode = 3
+texture_under = ExtResource("1_t08lt")
+texture_progress = ExtResource("2_2misf")
+tint_under = Color(0.10370001, 0.45810995, 0.61, 0.78039217)
+script = ExtResource("1_2misf")
+steps_container = NodePath("Steps")
+max_animation_player = NodePath("AnimationPlayer")
+
+[node name="Steps" type="VBoxContainer" parent="ComboBar" unique_id=912901685]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+alignment = 2
+
+[node name="Step" type="Control" parent="ComboBar/Steps" unique_id=1136199755]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="ComboBar/Steps/Step" unique_id=450711919]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(-0.41, 0)
+offset_transform_scale = Vector2(1.19, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ComboBar/Steps/Step" unique_id=45344003]
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step2" type="Control" parent="ComboBar/Steps" unique_id=1772757667]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="ComboBar/Steps/Step2" unique_id=1144239551]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.19, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ComboBar/Steps/Step2" unique_id=285151261]
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step3" type="Control" parent="ComboBar/Steps" unique_id=1456581426]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="ComboBar/Steps/Step3" unique_id=1952134468]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.19, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ComboBar/Steps/Step3" unique_id=828673129]
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step4" type="Control" parent="ComboBar/Steps" unique_id=980323645]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="ComboBar/Steps/Step4" unique_id=1255746108]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.19, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ComboBar/Steps/Step4" unique_id=958558460]
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step5" type="Control" parent="ComboBar/Steps" unique_id=1699003392]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="ComboBar/Steps/Step5" unique_id=1933243349]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.19, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ComboBar/Steps/Step5" unique_id=1270806245]
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step6" type="Control" parent="ComboBar/Steps" unique_id=1338865561]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="ComboBar/Steps/Step6" unique_id=907979962]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.19, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ComboBar/Steps/Step6" unique_id=2047960394]
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step7" type="Control" parent="ComboBar/Steps" unique_id=934712280]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="ComboBar/Steps/Step7" unique_id=653878356]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.19, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ComboBar/Steps/Step7" unique_id=12362122]
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step8" type="Control" parent="ComboBar/Steps" unique_id=1304446873]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="ComboBar/Steps/Step8" unique_id=272399417]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.19, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ComboBar/Steps/Step8" unique_id=1996206283]
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step9" type="Control" parent="ComboBar/Steps" unique_id=291674882]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="ComboBar/Steps/Step9" unique_id=928934903]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.19, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ComboBar/Steps/Step9" unique_id=1378835605]
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step10" type="Control" parent="ComboBar/Steps" unique_id=870245049]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="ComboBar/Steps/Step10" unique_id=269510293]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.19, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ComboBar/Steps/Step10" unique_id=1168502046]
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step11" type="Control" parent="ComboBar/Steps" unique_id=614007529]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="ComboBar/Steps/Step11" unique_id=366835888]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.19, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ComboBar/Steps/Step11" unique_id=66833716]
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step12" type="Control" parent="ComboBar/Steps" unique_id=209726441]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="ComboBar/Steps/Step12" unique_id=1016524786]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_scale = Vector2(1.19, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ComboBar/Steps/Step12" unique_id=792147119]
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Step13" type="Control" parent="ComboBar/Steps" unique_id=2132005314]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="ComboBar/Steps/Step13" unique_id=628680486]
+custom_minimum_size = Vector2(0, 8)
+custom_maximum_size = Vector2(-1, 8)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_right = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1.19, 1)
+offset_transform_pivot = Vector2(0.5, 0.5)
+color = Color(1, 1, 1, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ComboBar/Steps/Step13" unique_id=497040333]
+libraries/ = SubResource("AnimationLibrary_34we5")
+
+[node name="Max" type="TextureRect" parent="ComboBar" unique_id=1119723836]
+layout_mode = 0
+offset_left = -13.666666
+offset_top = 0.3333335
+offset_right = 26.333334
+offset_bottom = 40.333332
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_kn8ch")
+stretch_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ComboBar" unique_id=1969272486]
+libraries/ = SubResource("AnimationLibrary_xsjy7")

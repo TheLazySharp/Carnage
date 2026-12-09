@@ -1,142 +1,234 @@
 [gd_scene format=3 uid="uid://caiyd78rwxaxs"]
 
 [ext_resource type="Script" uid="uid://wjbi4j8tcf0v" path="res://Scripts/UI/blood_bars.gd" id="1_8r806"]
-[ext_resource type="Script" uid="uid://cpf7sh5pfft6g" path="res://Scripts/FONTS/GUI_UX_XS.gd" id="2_u1mse"]
-[ext_resource type="Texture2D" uid="uid://doylken6y8od2" path="res://Assets/Characters/Cars/skyline.png" id="3_siuiq"]
-[ext_resource type="Texture2D" uid="uid://byycfsj2fwupg" path="res://Assets/PNJs/marina.png" id="4_ha85u"]
-[ext_resource type="FontFile" uid="uid://ka3caedu5yxc" path="res://Fonts/ARCADEPI.TTF" id="5_ha85u"]
+[ext_resource type="Texture2D" uid="uid://df3q61okoh0s1" path="res://Assets/Léonce/HUD/lifebar_container.png" id="2_it7eq"]
+[ext_resource type="Texture2D" uid="uid://dmpap71f31ofu" path="res://Assets/Léonce/HUD/lifebar_primary.png" id="3_aaqin"]
+[ext_resource type="Texture2D" uid="uid://ddcncuwd0aimi" path="res://Assets/Léonce/HUD/lifebar_main_texture.png" id="4_bkdxu"]
+[ext_resource type="Texture2D" uid="uid://dtvpjotilfh2b" path="res://Assets/Léonce/VFX/Blood/Particles/blood_blobs01.png" id="5_q3jhp"]
+[ext_resource type="Texture2D" uid="uid://c6o0n7wk76k2g" path="res://Assets/Léonce/HUD/lifebar_conduit.png" id="6_f1qid"]
 [ext_resource type="Script" uid="uid://cjxfpofcqwoy2" path="res://Scripts/FONTS/GUI_text_18.gd" id="6_pm7qr"]
+[ext_resource type="Texture2D" uid="uid://levims00s7nc" path="res://Assets/Léonce/HUD/lifebar_secondary.png" id="7_1pshc"]
 [ext_resource type="Texture2D" uid="uid://hnexr8g6micy" path="res://Assets/Items/Drops/Dollars/blood.png" id="7_hnv81"]
+[ext_resource type="FontFile" uid="uid://bkw0lisalcs5o" path="res://Assets/Léonce/HUD/Fonts/GravityBold8.ttf" id="8_x4p7s"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pm7qr"]
-bg_color = Color(0.3180198, 0.31801978, 0.31801975, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
+[sub_resource type="AtlasTexture" id="AtlasTexture_gc67n"]
+atlas = ExtResource("4_bkdxu")
+region = Rect2(0, 0, 11, 11)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hnv81"]
-bg_color = Color(0.47479695, 1.1130236e-06, 3.6098064e-07, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[sub_resource type="AtlasTexture" id="AtlasTexture_alar7"]
+atlas = ExtResource("4_bkdxu")
+region = Rect2(11, 0, 11, 11)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_it7eq"]
-bg_color = Color(0.3180198, 0.31801978, 0.31801975, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
+[sub_resource type="AtlasTexture" id="AtlasTexture_5aexi"]
+atlas = ExtResource("4_bkdxu")
+region = Rect2(22, 0, 11, 11)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aaqin"]
-bg_color = Color(0.64288586, 0, 0, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxvpr"]
+atlas = ExtResource("4_bkdxu")
+region = Rect2(33, 0, 11, 11)
 
-[node name="BloodBars" type="CanvasLayer" unique_id=831071856]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4vrvx"]
+atlas = ExtResource("4_bkdxu")
+region = Rect2(44, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stbgy"]
+atlas = ExtResource("4_bkdxu")
+region = Rect2(55, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gudk5"]
+atlas = ExtResource("4_bkdxu")
+region = Rect2(66, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_weagg"]
+atlas = ExtResource("4_bkdxu")
+region = Rect2(77, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jy57n"]
+atlas = ExtResource("4_bkdxu")
+region = Rect2(88, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d6cv2"]
+atlas = ExtResource("4_bkdxu")
+region = Rect2(99, 0, 11, 11)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vsi7b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gc67n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_alar7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5aexi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxvpr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4vrvx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stbgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gudk5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_weagg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jy57n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d6cv2")
+}],
+"loop": 1,
+"name": &"lifebar_wave",
+"speed": 20.0
+}]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kx0qf"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_rs5rr"]
+offsets = PackedFloat32Array(0.5050505, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="BloodBars" type="CanvasLayer" unique_id=831071856 node_paths=PackedStringArray("primary_bar", "secondary_bar", "car_life_label", "blood_q", "wave_sprite", "loss_particles", "conduits")]
 layer = 10
 script = ExtResource("1_8r806")
+primary_bar = NodePath("Control/PrimaryBar")
+secondary_bar = NodePath("Control/SecondaryBar")
+car_life_label = NodePath("Control/CarLife")
+blood_q = NodePath("BloodTank/BloodQ")
+wave_sprite = NodePath("Control/PrimaryBar/AnimatedSprite2D")
+loss_particles = NodePath("Control/PrimaryBar/AnimatedSprite2D/CPUParticles2D")
+conduits = [NodePath("Control/Conduit01"), NodePath("Control/Conduit02"), NodePath("Control/Conduit03")]
+conduit_thresholds = PackedFloat32Array(0.05, 0.16, 0.27)
 
-[node name="CarBlood" type="ProgressBar" parent="." unique_id=1267935738]
-offset_left = 92.0
-offset_top = 10.0
-offset_right = 441.0
-offset_bottom = 47.0
-theme_override_styles/background = SubResource("StyleBoxFlat_pm7qr")
-theme_override_styles/fill = SubResource("StyleBoxFlat_hnv81")
-step = 5.0
-value = 75.0
-rounded = true
-show_percentage = false
+[node name="Control" type="Control" parent="." unique_id=756602684]
+layout_mode = 3
+anchors_preset = 0
 
-[node name="CarBloodLabel" type="Label" parent="CarBlood" unique_id=939434244]
+[node name="Lifebar Container" type="TextureRect" parent="Control" unique_id=2070537766]
+modulate = Color(0.07349999, 0.34422505, 0.49, 0.28235295)
 layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = 6.0
-offset_right = 104.0
-offset_bottom = 29.0
-grow_vertical = 0
-text = "1000/1000"
-script = ExtResource("2_u1mse")
+offset_left = 25.000002
+offset_top = 18.0
+offset_right = 125.0
+offset_bottom = 58.0
+scale = Vector2(3, 3)
+texture = ExtResource("2_it7eq")
+stretch_mode = 2
 
-[node name="CarSprite" type="Sprite2D" parent="CarBlood" unique_id=1325666113]
-position = Vector2(-46.999996, 19)
-rotation = 1.5707964
-texture = ExtResource("3_siuiq")
+[node name="PrimaryBar" type="TextureProgressBar" parent="Control" unique_id=37295956]
+layout_mode = 1
+offset_left = 25.0
+offset_top = 26.51
+offset_right = 125.0
+offset_bottom = 37.673332
+scale = Vector2(3, 3)
+value = 1.0
+texture_progress = ExtResource("3_aaqin")
+texture_progress_offset = Vector2(3, 0)
 
-[node name="SurvivorBlood" type="ProgressBar" parent="." unique_id=477884785]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Control/PrimaryBar" unique_id=198378847]
+modulate = Color(0.7882353, 0.023529412, 0.24313726, 1)
+position = Vector2(30.999998, 4.496667)
+sprite_frames = SubResource("SpriteFrames_vsi7b")
+animation = &"lifebar_wave"
+autoplay = "lifebar_wave"
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="Control/PrimaryBar/AnimatedSprite2D" unique_id=1601985283]
+modulate = Color(0.7882353, 0.023529412, 0.24313726, 1)
+material = SubResource("CanvasItemMaterial_kx0qf")
+position = Vector2(0.33332825, 0)
+scale = Vector2(0.33333334, 0.33333334)
+emitting = false
+texture = ExtResource("5_q3jhp")
+lifetime = 0.2
+one_shot = true
+explosiveness = 0.9
+randomness = 0.14
+lifetime_randomness = 0.2
+gravity = Vector2(0, 1000)
+initial_velocity_min = 200.0
+initial_velocity_max = 500.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
+color_ramp = SubResource("Gradient_rs5rr")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Conduit01" type="TextureProgressBar" parent="Control" unique_id=64972887]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 51.0
+offset_right = 46.0
+offset_bottom = 61.0
+scale = Vector2(2, 2)
+value = 25.0
+fill_mode = 2
+nine_patch_stretch = true
+texture_progress = ExtResource("6_f1qid")
+tint_progress = Color(0.7882353, 0.023529412, 0.24313726, 1)
+
+[node name="Conduit02" type="TextureProgressBar" parent="Control" unique_id=253520711]
+layout_mode = 0
 offset_left = 70.0
-offset_top = 89.0
-offset_right = 288.0
-offset_bottom = 124.0
-theme_override_styles/background = SubResource("StyleBoxFlat_it7eq")
-theme_override_styles/fill = SubResource("StyleBoxFlat_aaqin")
-step = 5.0
-value = 75.0
-rounded = true
-show_percentage = false
+offset_top = 51.0
+offset_right = 76.0
+offset_bottom = 61.0
+scale = Vector2(2, 2)
+value = 25.0
+fill_mode = 2
+nine_patch_stretch = true
+texture_progress = ExtResource("6_f1qid")
+tint_progress = Color(0.7882353, 0.023529412, 0.24313726, 1)
 
-[node name="SurvivorBloodLabel" type="Label" parent="SurvivorBlood" unique_id=530405346]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -147.0
-offset_top = 6.0
-offset_right = -43.0
-offset_bottom = 29.0
-grow_horizontal = 2
-grow_vertical = 0
-text = "1000/1000"
-horizontal_alignment = 2
-script = ExtResource("2_u1mse")
+[node name="Conduit03" type="TextureProgressBar" parent="Control" unique_id=609268016]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 51.0
+offset_right = 106.0
+offset_bottom = 61.0
+scale = Vector2(2, 2)
+value = 25.0
+fill_mode = 2
+nine_patch_stretch = true
+texture_progress = ExtResource("6_f1qid")
+tint_progress = Color(0.7882353, 0.023529412, 0.24313726, 1)
 
-[node name="SurvivorSprite" type="Sprite2D" parent="SurvivorBlood" unique_id=746270785]
-position = Vector2(-41.000008, 21.000015)
-scale = Vector2(1.25, 1.28125)
-texture = ExtResource("4_ha85u")
+[node name="SecondaryBar" type="TextureProgressBar" parent="Control" unique_id=1364699577]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 66.0
+offset_right = 103.0
+offset_bottom = 68.0
+scale = Vector2(3, 3)
+value = 100.0
+texture_progress = ExtResource("7_1pshc")
+tint_progress = Color(0.7882353, 0.023529412, 0.24313726, 1)
 
-[node name="ColorRect" type="ColorRect" parent="SurvivorBlood/SurvivorSprite" unique_id=1507124615]
-show_behind_parent = true
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -16.0
-offset_top = -16.0
-offset_right = -16.0
-offset_bottom = -16.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="CarLife" type="Label" parent="Control" unique_id=1419220489]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 25.0
+offset_right = 152.755
+offset_bottom = 48.0
+theme_override_fonts/font = ExtResource("8_x4p7s")
+text = "270/300"
+vertical_alignment = 1
 
 [node name="BloodTank" type="HBoxContainer" parent="." unique_id=1686244625]
-offset_left = 324.0
+offset_left = 34.0
 offset_top = 87.0
-offset_right = 593.0
+offset_right = 305.0
 offset_bottom = 128.0
 theme_override_constants/separation = 0
 
@@ -149,7 +241,7 @@ stretch_mode = 3
 [node name="BloodQ" type="Label" parent="BloodTank" unique_id=1995126827]
 custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("5_ha85u")
+theme_override_fonts/font = ExtResource("8_x4p7s")
 theme_override_font_sizes/font_size = 24
 text = "10000000000"
 vertical_alignment = 2

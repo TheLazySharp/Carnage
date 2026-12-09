@@ -13,7 +13,7 @@ extends Label
 		text = text_key
 		update_configuration_warnings()
 
-@export var font_type: FontManager.types = FontManager.types.TEXT
+@export var font_type: FontManager.types = FontManager.types.TEXT_24
 
 func _ready() -> void:
 	# FontManager is an autoload: it only exists at runtime, not in the editor

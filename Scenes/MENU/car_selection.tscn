@@ -14,7 +14,7 @@
 [ext_resource type="Script" uid="uid://ypc1elbwfkao" path="res://Scripts/UI/survivor_car_select.gd" id="9_buuk3"]
 [ext_resource type="Texture2D" uid="uid://cgd80u4apy6kl" path="res://Assets/PNJs/boris.png" id="10_buuk3"]
 [ext_resource type="Script" uid="uid://dictxjasb63jo" path="res://Scripts/FONTS/GUI_text_24.gd" id="10_k7rdh"]
-[ext_resource type="Texture2D" uid="uid://bx0g56iujhr01" path="res://Assets/weapons/revolver.png" id="11_buuk3"]
+[ext_resource type="Texture2D" uid="uid://bakpxgdymt3fl" path="res://Assets/Léonce/HUD/Weapons/revolver.png" id="15_k7rdh"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_idhpx"]
 
@@ -516,7 +516,7 @@ offset_top = 450.0
 offset_right = -1044.0
 offset_bottom = 546.00006
 grow_horizontal = 0
-texture = ExtResource("11_buuk3")
+texture = ExtResource("15_k7rdh")
 
 [node name="PNJWeapon" type="Label" parent="WeaponIcon" unique_id=1955670863]
 layout_mode = 1
@@ -539,6 +539,7 @@ vertical_alignment = 1
 script = ExtResource("6_usysd")
 
 [node name="ColorRect" type="ColorRect" parent="WeaponIcon" unique_id=453009456]
+visible = false
 show_behind_parent = true
 layout_mode = 1
 anchors_preset = 15
