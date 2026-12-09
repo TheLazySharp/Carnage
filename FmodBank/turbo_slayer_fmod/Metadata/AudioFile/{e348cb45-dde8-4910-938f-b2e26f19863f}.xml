@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{e348cb45-dde8-4910-938f-b2e26f19863f}">
+		<property name="assetPath">
+			<value>sx/sx_uni_int_item_5_pick_up_01.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.97518749999999998</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0d701801-4c48-4b6b-9f49-8aaddc86404a}</destination>
+		</relationship>
+	</object>
+</objects>

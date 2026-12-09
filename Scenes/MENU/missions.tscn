@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://dc6hb14w0yref"]
 
 [ext_resource type="Script" uid="uid://craamt8wm4jd0" path="res://Scripts/SCENES/missions.gd" id="1_q67s5"]
-[ext_resource type="FontFile" uid="uid://bqk71gepgfgby" path="res://Fonts/Race Sport.ttf" id="2_p1k7v"]
 [ext_resource type="Script" uid="uid://dsywnht7uy5au" path="res://Scripts/FONTS/GUI_title.gd" id="3_agu6a"]
-[ext_resource type="FontFile" uid="uid://qio5vvtexp32" path="res://Fonts/Aero.ttf" id="3_q67s5"]
 [ext_resource type="Script" uid="uid://b8qqt5xnga56x" path="res://Scripts/FONTS/GUI_menu.gd" id="4_cpiun"]
 [ext_resource type="Script" uid="uid://cjxfpofcqwoy2" path="res://Scripts/FONTS/GUI_text_18.gd" id="6_cpiun"]
 [ext_resource type="Texture2D" uid="uid://bt0kltrpfgcqr" path="res://Assets/XP/xp_orb.png" id="7_agu6a"]
@@ -111,7 +109,6 @@ offset_right = 639.0
 offset_bottom = 113.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.6862745, 0.06666667, 0.43529412, 1)
-theme_override_fonts/font = ExtResource("2_p1k7v")
 theme_override_font_sizes/font_size = 64
 text = "DRIVE, SLAY, UPGRADE"
 horizontal_alignment = 1
@@ -140,7 +137,6 @@ theme_override_colors/font_color = Color(0.6862745, 0.06666667, 0.43529412, 1)
 theme_override_colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
 theme_override_colors/font_pressed_color = Color(0.6862745, 0.06666667, 0.43529412, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("2_p1k7v")
 theme_override_font_sizes/font_size = 48
 theme_override_styles/focus = SubResource("StyleBoxEmpty_ovrvl")
 text = "OK"
@@ -164,7 +160,6 @@ custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 theme_override_constants/line_spacing = 6
 theme_override_constants/paragraph_spacing = 10
-theme_override_fonts/font = ExtResource("3_q67s5")
 theme_override_font_sizes/font_size = 32
 text = "
 Listen to the beacon, drive to the city and save survivors"
@@ -176,7 +171,6 @@ custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 theme_override_constants/line_spacing = 6
 theme_override_constants/paragraph_spacing = 10
-theme_override_fonts/font = ExtResource("3_q67s5")
 theme_override_font_sizes/font_size = 32
 text = "Your engine needs blood to dash. Drive on blood splats to fill it before it get rotten. Otherwise the engine will take your blood."
 autowrap_mode = 2
@@ -188,7 +182,6 @@ custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 theme_override_constants/line_spacing = 6
 theme_override_constants/paragraph_spacing = 10
-theme_override_fonts/font = ExtResource("3_q67s5")
 theme_override_font_sizes/font_size = 32
 text = "Slay zombies to gain XP and money "
 autowrap_mode = 2
@@ -199,7 +192,6 @@ custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 theme_override_constants/line_spacing = 6
 theme_override_constants/paragraph_spacing = 10
-theme_override_fonts/font = ExtResource("3_q67s5")
 theme_override_font_sizes/font_size = 32
 text = "Complete maneuvers to gain power !"
 autowrap_mode = 2
@@ -210,7 +202,6 @@ custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 theme_override_constants/line_spacing = 6
 theme_override_constants/paragraph_spacing = 10
-theme_override_fonts/font = ExtResource("3_q67s5")
 theme_override_font_sizes/font_size = 32
 text = "Be carrefull, dashing will cost your blood"
 autowrap_mode = 2
@@ -221,7 +212,6 @@ custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 theme_override_constants/line_spacing = 6
 theme_override_constants/paragraph_spacing = 10
-theme_override_fonts/font = ExtResource("3_q67s5")
 theme_override_font_sizes/font_size = 32
 text = "At the end of the count down, leave before its too late !"
 autowrap_mode = 2
@@ -233,7 +223,6 @@ custom_minimum_size = Vector2(200, 40)
 layout_mode = 2
 theme_override_constants/line_spacing = 6
 theme_override_constants/paragraph_spacing = 10
-theme_override_fonts/font = ExtResource("3_q67s5")
 theme_override_font_sizes/font_size = 32
 text = "Upgrade your car and go back slay zombies !"
 autowrap_mode = 2

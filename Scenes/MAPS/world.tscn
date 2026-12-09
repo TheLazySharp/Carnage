@@ -10,11 +10,10 @@
 [ext_resource type="PackedScene" uid="uid://b0veydhfq15p5" path="res://Scenes/UI/blood_hud.tscn" id="8_gq5tr"]
 [ext_resource type="Script" uid="uid://dkwdnk3qayljv" path="res://Scripts/UI/HUD_texts.gd" id="9_sl775"]
 [ext_resource type="FontFile" uid="uid://bqk71gepgfgby" path="res://Fonts/Race Sport.ttf" id="10_5brd2"]
-[ext_resource type="Script" uid="uid://bc35l506ncu6y" path="res://Scripts/FONTS/GUI_UX.gd" id="11_0nur5"]
+[ext_resource type="FontFile" uid="uid://cphq4tli08ehr" path="res://Fonts/carnage.ttf" id="10_ibt6b"]
+[ext_resource type="Script" uid="uid://bsovnon034r6n" path="res://Scripts/FONTS/GUI_READY.gd" id="11_nycyy"]
 [ext_resource type="Texture2D" uid="uid://cigoc373iff72" path="res://Assets/UI/white_arrow.png" id="12_yi0q0"]
 [ext_resource type="PackedScene" uid="uid://cmi5s38sxx8n1" path="res://Scenes/MENU/pause.tscn" id="13_ux4l1"]
-[ext_resource type="FontFile" uid="uid://clqmp3rgaclrm" path="res://Fonts/Oxanium-Bold.ttf" id="14_ibt6b"]
-[ext_resource type="Script" uid="uid://u6ax1pacfg6e" path="res://Scripts/UI/maneuver_label.gd" id="14_jgm5j"]
 [ext_resource type="Script" uid="uid://bglt4nv3oey0d" path="res://Scripts/UI/exit_arrow.gd" id="15_kimld"]
 [ext_resource type="Texture2D" uid="uid://q1vqg1yau86s" path="res://Assets/UI/arrow_moving_sheet.png" id="16_4n5nh"]
 [ext_resource type="Script" uid="uid://c2jelaeucrhqb" path="res://Scripts/UI/codec_line.gd" id="17_2jlsx"]
@@ -168,6 +167,8 @@ animations = [{
 script = ExtResource("1_l5eev")
 metadata/_edit_horizontal_guides_ = [1941.0]
 
+[node name="FmodBankLoader" type="FmodBankLoader" parent="." unique_id=300644349]
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=9101506]
 environment = SubResource("Environment_0pcbe")
 
@@ -217,12 +218,12 @@ offset_right = 155.0
 offset_bottom = 32.666687
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("10_5brd2")
-theme_override_font_sizes/font_size = 56
+theme_override_fonts/font = ExtResource("10_ibt6b")
+theme_override_font_sizes/font_size = 32
 text = "READY ?"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("11_0nur5")
+script = ExtResource("11_nycyy")
 
 [node name="Horde" type="Label" parent="CanvasLayer/Texts" unique_id=1343880551]
 visible = false
@@ -244,7 +245,7 @@ theme_override_font_sizes/font_size = 42
 text = "DANGER INCOMING !!"
 horizontal_alignment = 1
 vertical_alignment = 1
-script = ExtResource("11_0nur5")
+script = ExtResource("11_nycyy")
 
 [node name="HordeTextAnimation" type="AnimationPlayer" parent="CanvasLayer/Texts/Horde" unique_id=2108227205]
 libraries/ = SubResource("AnimationLibrary_eauiy")
@@ -373,20 +374,6 @@ autoplay = &"blinking_red"
 
 [node name="Pause" parent="CanvasLayer" unique_id=739595383 instance=ExtResource("13_ux4l1")]
 visible = false
-
-[node name="ManeuverLabel" type="Label" parent="CanvasLayer" unique_id=229804214]
-z_index = 10
-offset_left = 959.0
-offset_top = 197.25616
-offset_right = 1279.0
-offset_bottom = 247.25616
-theme_override_colors/font_color = Color(1, 0.7764706, 0, 1)
-theme_override_fonts/font = ExtResource("14_ibt6b")
-theme_override_font_sizes/font_size = 20
-text = "Maneuver name"
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("14_jgm5j")
 
 [node name="ExitArrow" type="Node2D" parent="CanvasLayer" unique_id=2062152623]
 script = ExtResource("15_kimld")

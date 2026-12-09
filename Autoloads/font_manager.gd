@@ -7,12 +7,16 @@ enum types {
 	TEXT_18,TEXT_TITLE,TEXT_TITLE_LOW,TEXT_24,TEXT_16,TEXT_24_Y,
 	UX,UX_M,UX_S,UX_XS,UX_S_YELLOW,UX_M_YELLOW,UX_HUD_YELLOW,
 	VFX, VFX_SMALL,
-	SOLD_OUT
+	SOLD_OUT,
+	TIMER, READY, COMBO
 }
 
 const BUTTON_ICON = preload("uid://bqlx6iu4ihme6")
-#const OXANIUM = preload("uid://cmmoqli2ds5yo")
 const OXANIUM = preload("uid://clqmp3rgaclrm")
+const VGA_NEW_TEXT = preload("uid://bdu4c4fpbnfq1")
+const CARNAGE = preload("uid://cphq4tli08ehr")
+const COMBO = preload("uid://kgitlfu8ltvm")
+
 
 var button_H_sep : int = 8
 
@@ -27,36 +31,40 @@ var rotten_blood : Color = Color(0.263, 0.0, 0.016)
 var background_color : Color = Color("080503")
 
 var FONTS : Dictionary = {
-	types.TITLE:[OXANIUM,72,dark_yellow],
-	types.TITLE_LOW:[OXANIUM,64,dark_yellow],
+	types.TITLE:[VGA_NEW_TEXT,72,dark_yellow],
+	types.TITLE_LOW:[VGA_NEW_TEXT,64,dark_yellow],
 	
-	types.MENU:[OXANIUM,48,Color.WHITE],
-	types.MENU_FOCUS:[OXANIUM,48,dark_yellow],
-	types.MENU_PRESSED:[OXANIUM,48,dark_yellow],
-	types.MENU_HOVER:[OXANIUM,48,dark_yellow],
+	types.TIMER:[CARNAGE,16,Color.WHITE],
+	types.READY:[CARNAGE,32,Color.WHITE],
+	types.COMBO:[COMBO,32,Color.WHITE],
 	
-	types.BUTTON:[OXANIUM,24,Color.WHITE],
-	types.BUTTON_FOCUS:[OXANIUM,24,dark_yellow],
-	types.BUTTON_PRESSED:[OXANIUM,24,dark_yellow],
-	types.BUTTON_HOVER:[OXANIUM,24,dark_yellow],
+	types.MENU:[VGA_NEW_TEXT,48,Color.WHITE],
+	types.MENU_FOCUS:[VGA_NEW_TEXT,48,dark_yellow],
+	types.MENU_PRESSED:[VGA_NEW_TEXT,48,dark_yellow],
+	types.MENU_HOVER:[VGA_NEW_TEXT,48,dark_yellow],
 	
-	types.TEXT_TITLE:[OXANIUM,40,Color.WHITE],
-	types.TEXT_TITLE_LOW:[OXANIUM,32,Color.WHITE],
-	types.TEXT_18:[OXANIUM,18,Color.WHITE],
-	types.TEXT_16:[OXANIUM,16,Color.WHITE],
-	types.TEXT_24:[OXANIUM,24,Color.WHITE],
-	types.TEXT_24_Y:[OXANIUM,24,dark_yellow],
+	types.BUTTON:[VGA_NEW_TEXT,24,Color.WHITE],
+	types.BUTTON_FOCUS:[VGA_NEW_TEXT,24,dark_yellow],
+	types.BUTTON_PRESSED:[VGA_NEW_TEXT,24,dark_yellow],
+	types.BUTTON_HOVER:[VGA_NEW_TEXT,24,dark_yellow],
 	
-	types.UX:[OXANIUM,54,Color.WHITE],
-	types.UX_M:[OXANIUM,48,Color.WHITE],
-	types.UX_M_YELLOW:[OXANIUM,48,dark_yellow],
-	types.UX_HUD_YELLOW:[OXANIUM,40,dark_yellow],
-	types.UX_S:[OXANIUM,20,Color.WHITE],
-	types.UX_S_YELLOW:[OXANIUM,20,dark_yellow],
-	types.UX_XS:[OXANIUM,16,Color.WHITE],
+	types.TEXT_TITLE:[VGA_NEW_TEXT,40,Color.WHITE],
+	types.TEXT_TITLE_LOW:[VGA_NEW_TEXT,32,Color.WHITE],
+	types.TEXT_18:[VGA_NEW_TEXT,18,Color.WHITE],
+	types.TEXT_16:[VGA_NEW_TEXT,16,Color.WHITE],
+	types.TEXT_24:[VGA_NEW_TEXT,24,Color.WHITE],
+	types.TEXT_24_Y:[VGA_NEW_TEXT,24,dark_yellow],
 	
-	types.VFX:[OXANIUM,32,dark_yellow],
-	types.VFX_SMALL:[OXANIUM,16,dark_yellow],
+	types.UX:[VGA_NEW_TEXT,54,Color.WHITE],
+	types.UX_M:[VGA_NEW_TEXT,48,Color.WHITE],
+	types.UX_M_YELLOW:[VGA_NEW_TEXT,48,dark_yellow],
+	types.UX_HUD_YELLOW:[VGA_NEW_TEXT,40,dark_yellow],
+	types.UX_S:[VGA_NEW_TEXT,20,Color.WHITE],
+	types.UX_S_YELLOW:[VGA_NEW_TEXT,20,dark_yellow],
+	types.UX_XS:[VGA_NEW_TEXT,16,Color.WHITE],
 	
-	types.SOLD_OUT:[OXANIUM,38,Color.RED],
+	types.VFX:[CARNAGE,32,dark_yellow],
+	types.VFX_SMALL:[CARNAGE,16,dark_yellow],
+	
+	types.SOLD_OUT:[VGA_NEW_TEXT,38,Color.RED],
 }
