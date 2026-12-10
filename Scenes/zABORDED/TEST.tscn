@@ -7,7 +7,7 @@
 [ext_resource type="FontFile" uid="uid://bkw0lisalcs5o" path="res://Assets/Léonce/HUD/Fonts/GravityBold8.ttf" id="3_2dvfe"]
 [ext_resource type="Texture2D" uid="uid://d1s2b4426xmwv" path="res://Assets/Léonce/HUD/Charms/boxing_glove.png" id="3_bmxfp"]
 [ext_resource type="Texture2D" uid="uid://bv8uswmm2hve2" path="res://Assets/Léonce/HUD/Charms/lighter.png" id="3_h4te4"]
-[ext_resource type="FontFile" uid="uid://cphq4tli08ehr" path="res://Assets/Léonce/HUD/Fonts/carnage.ttf" id="3_hksjp"]
+[ext_resource type="FontFile" uid="uid://cphq4tli08ehr" path="res://Fonts/carnage.ttf" id="3_hksjp"]
 [ext_resource type="Texture2D" uid="uid://cc7q641qhv3am" path="res://Assets/Tilesets/Roof Edges/roof_edges.png" id="3_r3my8"]
 [ext_resource type="Texture2D" uid="uid://df3q61okoh0s1" path="res://Assets/Léonce/HUD/lifebar_container.png" id="3_smxo4"]
 [ext_resource type="Texture2D" uid="uid://dmpap71f31ofu" path="res://Assets/Léonce/HUD/lifebar_primary.png" id="4_0pgch"]
@@ -8578,7 +8578,7 @@ wear_lines = Array[ExtResource("74_5dgyk")]([SubResource("Resource_v1ttx")])
 stamp_color = Color(0.11995789, 0.12939501, 0.11681192, 0.654902)
 detail_color = Color(0.038397167, 0.038397167, 0.03839716, 1)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D2" unique_id=396815253]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D2" unique_id=2033959910]
 modulate = Color(0.21960784, 0.21960784, 0.21960784, 0.61960787)
 
 [node name="RoadBrushPath2D" type="Path2D" parent="Land_layers/Roads" unique_id=1520984235]
@@ -8611,10 +8611,10 @@ modulate = Color(0.10013283, 0.111220814, 0.100132935, 0.654902)
 [node name="DetailLayer" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=859240602]
 modulate = Color(0.654902, 0.654902, 0.654902, 0.039215688)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=1380844294]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=1649640831]
 modulate = Color(0.1882353, 0.1882353, 0.1882353, 0.12941177)
 
-[node name="WearLine_1" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=1183033267]
+[node name="WearLine_1" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=982787455]
 modulate = Color(0.05490196, 0.05490196, 0.05490196, 0.20392157)
 
 [node name="RoadBrushPath2D3" parent="Land_layers/Roads" unique_id=1071800667 instance=ExtResource("83_3js2r")]
@@ -8631,7 +8631,7 @@ wear_lines = Array[ExtResource("74_5dgyk")]([SubResource("Resource_v1ttx")])
 stamp_color = Color(0.11995789, 0.12939501, 0.11681192, 0.654902)
 detail_color = Color(0.038397167, 0.038397167, 0.03839716, 1)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D3" unique_id=1573145846]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D3" unique_id=915517849]
 modulate = Color(0.21960784, 0.21960784, 0.21960784, 0.61960787)
 
 [node name="Player" type="Node2D" parent="." unique_id=1892447495]
