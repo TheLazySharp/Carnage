@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{08c7a879-6480-4dfd-8bdd-25d109b77d55}">
+		<property name="assetPath">
+			<value>sx/sx_uni_plr_perfect_hit_01.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>1.5602916666666666</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{0d701801-4c48-4b6b-9f49-8aaddc86404a}</destination>
+		</relationship>
+	</object>
+</objects>
