@@ -25,6 +25,11 @@ var raid_music_events : PackedStringArray = PackedStringArray([
 const RAID_MUSIC_VOLUME : float = 0.4         # linear, temporary mix until the settings menu (VCA) exists
 const RAID_MUSIC_PAUSE_RATIO : float = 0.35   # share of RAID_MUSIC_VOLUME kept while the game is paused
 const FMOD_STOP_IMMEDIATE : int = 1           # FMOD_STUDIO_STOP_IMMEDIATE
+
+const FMOD_STOP_ALLOW_FADEOUT : int = 0       # FMOD_STUDIO_STOP_ALLOWFADEOUT
+const MENU_MUSIC_EVENT : String = "event:/MX/mx_menu"
+const GAME_OVER_MUSIC_EVENT : String = "event:/MX/mx_gameover"
+
 # "music_progression" parameter set by the sound designer on every raid track
 const MUSIC_PROGRESSION_PARAMETER : String = "music_progression"
 const MUSIC_PROGRESSION_LOOP : int = 0         # raid
@@ -36,6 +41,8 @@ var raid_music_instance : FmodEvent = null
 var raid_music_progression_is_global : bool = false
 var raid_music_progression : int = MUSIC_PROGRESSION_LOOP
 var last_raid_music_index : int = -1
+var menu_music_instance : FmodEvent = null
+var game_over_music_instance : FmodEvent = null
 
 var last_ui_click_ms : int = -100000
 var focus_sound_pending : bool = false
@@ -44,7 +51,7 @@ var last_focused_control : Control = null
 # Event descriptions resolved once, then played without any string lookup
 var ui_event_descriptions : Dictionary[String, FmodEventDescription] = {}
 var last_play_ms_by_event : Dictionary[FmodEventDescription, int] = {}  # rate limit shared by every emitter
-
+var fmod_muted : bool = false  # debug toggle (F7)
 var engine_db : int
 
 
@@ -158,6 +165,9 @@ func play_ui(event_path : String) -> void:
 
 ## Raid start: the previous track (menu mode) ends, then a new one at random, never the previous one
 func start_raid_music() -> void:
+	# Menu or game over track still playing (first raid, retry): it fades out
+	menu_music_instance = _stop_music(menu_music_instance)
+	game_over_music_instance = _stop_music(game_over_music_instance)
 	if raid_music_progression_is_global:
 		# A global parameter would be reset to 0 by the new track: the old one stops at once instead
 		_release_music(raid_music_instance)
@@ -213,9 +223,13 @@ func on_raid_left() -> void:
 		end_raid_music()
 
 
+## Death: the raid track fades out, the game over track takes over until the main menu
 func _on_raid_game_over(game_is_over : bool) -> void:
-	if game_is_over:
-		end_raid_music()
+	if !game_is_over:
+		return
+	end_raid_music()
+	if game_over_music_instance == null:
+		game_over_music_instance = _start_music(GAME_OVER_MUSIC_EVENT)
 
 
 func _release_music(music : FmodEvent) -> void:
@@ -234,21 +248,17 @@ func _on_game_paused_music(game_on_pause : bool) -> void:
 	else:
 		raid_music_instance.set_volume(RAID_MUSIC_VOLUME)
 
-
 # ---------------- SHARED HELPERS ----------------
 
 ## Shared by every script: resolves an FMOD event once and caches it (null + one warning if the path is wrong)
 func get_event_description(event_path : String) -> FmodEventDescription:
 	return _get_ui_event_description(event_path)
 
-
 ## Null-safe one-shot: a wrong or missing path stays silent instead of crashing
 func play_event(description : FmodEventDescription) -> void:
 	if description == null:
 		return
 	FmodServer.play_one_shot_using_event_description(description)
-
-
 
 
 ## One-shot shared by many emitters (enemies...): at most one play every min_interval_ms for this event
@@ -261,3 +271,44 @@ func play_event_rate_limited(description : FmodEventDescription, min_interval_ms
 		return
 	last_play_ms_by_event[description] = now_ms
 	FmodServer.play_one_shot_using_event_description(description)
+
+## Debug builds only: F7 mutes / unmutes every FMOD sound (Godot's own mute button does not reach FMOD)
+func _input(event : InputEvent) -> void:
+	if !OS.is_debug_build():
+		return
+	var key_event : InputEventKey = event as InputEventKey
+	if key_event == null or !key_event.pressed or key_event.echo or key_event.keycode != KEY_F7:
+		return
+	fmod_muted = !fmod_muted
+	if fmod_muted:
+		FmodServer.mute_all_events()
+	else:
+		FmodServer.unmute_all_events()
+		
+
+# ---------------- MENU / GAME OVER MUSIC ----------------
+
+## Main menu (boot, back from a run, the tutorial or a game over): the menu track, started once
+func enter_main_menu() -> void:
+	end_raid_music()
+	game_over_music_instance = _stop_music(game_over_music_instance)
+	if menu_music_instance == null:
+		menu_music_instance = _start_music(MENU_MUSIC_EVENT)
+
+
+func _start_music(event_path : String) -> FmodEvent:
+	var description : FmodEventDescription = get_event_description(event_path)
+	if description == null:
+		return null
+	var music : FmodEvent = FmodServer.create_event_instance_from_description(description)
+	music.set_volume(RAID_MUSIC_VOLUME)  # same temporary music mix as the raids
+	music.start()
+	return music
+
+
+## FMOD fade out, the instance frees itself once stopped. Returns null for the caller's variable
+func _stop_music(music : FmodEvent) -> FmodEvent:
+	if music != null:
+		music.stop(FMOD_STOP_ALLOW_FADEOUT)
+		music.release()
+	return null

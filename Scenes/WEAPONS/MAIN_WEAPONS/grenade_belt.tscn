@@ -7,8 +7,6 @@
 script = ExtResource("1_vvthh")
 grenade_belt_data = ExtResource("2_crl5p")
 
-[node name="GrenadeLaunchSFX" type="AudioStreamPlayer2D" parent="." unique_id=1011108374]
-
 [node name="CoolDown" type="Timer" parent="." unique_id=278663175]
 wait_time = 5.0
 autostart = true

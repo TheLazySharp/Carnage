@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ce4ashdy18nn3"]
 
 [ext_resource type="Script" uid="uid://b4w306m6nlsvc" path="res://Resources/Scripts/weapon_data.gd" id="1_thk0o"]
-[ext_resource type="Texture2D" uid="uid://cot3vothio3eh" path="res://Assets/weapons/POISON.png" id="2_thk0o"]
+[ext_resource type="Texture2D" uid="uid://t6d5othsyi7s" path="res://Assets/Léonce/HUD/Weapons/poison_vial.png" id="2_14nfh"]
 [ext_resource type="AudioStream" uid="uid://ds3o1i3g30puq" path="res://Assets/Audio/SFX/Weapons/glass/smashed_glass_1.mp3" id="3_14nfh"]
 [ext_resource type="AudioStream" uid="uid://078mcasgk8ac" path="res://Assets/Audio/SFX/Weapons/glass/smashed_glass_2.mp3" id="4_c6leg"]
 [ext_resource type="AudioStream" uid="uid://d318ms2qyxch" path="res://Assets/Audio/SFX/Weapons/glass/smashed_glass_3.mp3" id="5_tgmjl"]
@@ -16,7 +16,7 @@ stream_2/stream = ExtResource("5_tgmjl")
 script = ExtResource("1_thk0o")
 weapon_ref = 40
 weapon_name = "Poison"
-weapon_icon = ExtResource("2_thk0o")
+weapon_icon = ExtResource("2_14nfh")
 max_level = 35
 type_1 = 5
 type_2 = 6

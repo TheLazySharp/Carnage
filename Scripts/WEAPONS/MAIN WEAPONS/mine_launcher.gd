@@ -10,9 +10,10 @@ var game_paused : bool = false
 var cool_down_upgrade : float
 @onready var car : CharacterBody2D = $"/root/World/Car"
 @onready var mine_marker: Marker2D = $"/root/World/Car/MineMarker"
-@onready var drop_mine_sfx: AudioStreamPlayer2D = $DropMineSfx
 @onready var flow_field : FlowFieldManager = get_node_or_null("/root/World/FlowFieldManager") as FlowFieldManager
 
+@export var shot_event_path: String = "event:/SX/Plr/Weapons/sx_uni_plr_car_mine_drop"
+var shot_event_description: FmodEventDescription = null  # cached once: no path lookup per shot
 
 # ---- MANEUVER-DRIVEN FIRE -----
 @export var auto_fire : bool = false      # legacy cooldown drops
@@ -37,8 +38,12 @@ func _ready() -> void:
 	SignalManager.maneuver_salvo_repeated.connect(_on_maneuver_performed)
 
 	cool_down.wait_time = launcher_data.base_cool_down
-	#max_lvl = launcher_data.max_level
-	drop_mine_sfx.stream = launcher_data.weapon_sfx
+	# FMOD shot sound: the event description is cached once
+	if not shot_event_path.is_empty():
+		if FmodServer.check_event_path(shot_event_path):
+			shot_event_description = FmodServer.get_event(shot_event_path)
+		else:
+			push_warning("mine launcher: unknown FMOD event path '%s'" % shot_event_path)
 
 	cool_down.wait_time = launcher_data.cool_down.get_value()
 	launcher_data.cool_down.stat_adjusted.connect(_on_cool_down_modified)
@@ -75,7 +80,7 @@ func drop_mine()-> void:
 		var landmine : Node2D = LANDMINE.instantiate()
 		get_node("/root/World/Explosives").add_child(landmine)
 		landmine.global_position = mine_marker.global_position
-		drop_mine_sfx.play()
+		_play_drop_sound()
 		await get_tree().create_timer(0.2).timeout
 	
 func desactivate() -> void:
@@ -123,4 +128,9 @@ func _throw_next_mine() -> void:
 	explosives.add_child(landmine)
 	landmine.global_position = start
 	landmine.throw_to(target, throw_duration, throw_scale_peak)
-	drop_mine_sfx.play()
+	_play_drop_sound()
+	
+## FMOD one-shot from the cached description, attached to the weapon (follows the car)
+func _play_drop_sound() -> void:
+	if shot_event_description != null:
+		FmodServer.play_one_shot_using_event_description_attached(shot_event_description, self)

@@ -7,7 +7,7 @@ extends Control
 
 
 func _ready() -> void:
-	AudioMaster.end_raid_music()  # back from a run or the tutorial: the raid track fades out
+	AudioMaster.enter_main_menu()  # menu track; any raid or game over track fades out
 	LoadoutManager.unload()
 	
 	#TUTO TO BE UPDATED
@@ -18,7 +18,6 @@ func _ready() -> void:
 		training.hide()
 	else: 
 		training.show()
-
 
 
 func _on_start_pressed() -> void:

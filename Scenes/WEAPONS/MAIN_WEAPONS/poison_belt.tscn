@@ -6,5 +6,3 @@
 [node name="PoisonBelt" type="Node2D" unique_id=1646551024]
 script = ExtResource("1_farfc")
 poison_belt_data = ExtResource("2_3gnes")
-
-[node name="PoisonLaunchSFX" type="AudioStreamPlayer2D" parent="." unique_id=1011108374]

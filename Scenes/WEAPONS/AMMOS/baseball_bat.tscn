@@ -1,10 +1,7 @@
 [gd_scene format=3 uid="uid://c5g74aadec237"]
 
 [ext_resource type="Script" uid="uid://dl2sr8c0jfw2k" path="res://Scripts/WEAPONS/AMMOS/baseball_bat.gd" id="1_uojmr"]
-[ext_resource type="AudioStream" uid="uid://b4y6672sb30ve" path="res://Assets/Audio/SFX/Weapons/whoosh/whoosh1.mp3" id="2_0g6yb"]
 [ext_resource type="Resource" uid="uid://kc8u8rovj5ox" path="res://Resources/Weapons/Ammos/baseballbat.tres" id="2_6btos"]
-[ext_resource type="AudioStream" uid="uid://ct31jha7cmuqv" path="res://Assets/Audio/SFX/Weapons/whoosh/whoosh2.mp3" id="3_6btos"]
-[ext_resource type="AudioStream" uid="uid://booeo1e3h42f" path="res://Assets/Audio/SFX/Weapons/whoosh/whoosh3.mp3" id="4_sji5y"]
 [ext_resource type="Texture2D" uid="uid://dicg0tm2ll52j" path="res://Assets/Léonce/VFX/batx1.png" id="6_5gfqc"]
 [ext_resource type="Texture2D" uid="uid://nhgth4kt71xp" path="res://Assets/Léonce/VFX/batx2.png" id="7_5gfqc"]
 [ext_resource type="Texture2D" uid="uid://wihdyfi8ysdv" path="res://Assets/Léonce/VFX/batx3.png" id="8_d8yev"]
@@ -13,12 +10,6 @@
 [ext_resource type="AudioStream" uid="uid://bs5tthsudx3in" path="res://Assets/Audio/SFX/Punches/punch_2.mp3" id="11_5gfqc"]
 [ext_resource type="AudioStream" uid="uid://blilblq7ek3vy" path="res://Assets/Audio/SFX/Punches/punch_5.mp3" id="12_d8yev"]
 [ext_resource type="Texture2D" uid="uid://drex42dm8ryu3" path="res://Assets/Léonce/VFX/bat_impact01.png" id="13_5gfqc"]
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_rtr7b"]
-streams_count = 3
-stream_0/stream = ExtResource("2_0g6yb")
-stream_1/stream = ExtResource("3_6btos")
-stream_2/stream = ExtResource("4_sji5y")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0gjtc"]
 atlas = ExtResource("6_5gfqc")
@@ -367,10 +358,6 @@ swing_radius = 70.0
 knockback_force = 1200.0
 kill_knockback_force = 500.0
 enemy_mask = 2
-
-[node name="WhooshSFX" type="AudioStreamPlayer" parent="." unique_id=953759488]
-stream = SubResource("AudioStreamRandomizer_rtr7b")
-bus = &"Weapons"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=360242140]
 z_index = 15

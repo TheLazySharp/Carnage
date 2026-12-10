@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dkgc43byv26j" path="res://Scripts/UI/multiplier_bar.gd" id="1_2misf"]
 [ext_resource type="Texture2D" uid="uid://djcc1g1xxno2d" path="res://Assets/Léonce/HUD/combobar_container.png" id="1_t08lt"]
-[ext_resource type="Texture2D" uid="uid://dqoiiti6gtyxd" path="res://Assets/Léonce/HUD/combobar_fill.png" id="2_2misf"]
+[ext_resource type="Texture2D" uid="uid://iio8mtwur6mv" path="res://Assets/Léonce/HUD/combobar_fillb.png" id="2_2misf"]
 [ext_resource type="Texture2D" uid="uid://ixg7chxpbrip" path="res://Assets/Léonce/HUD/combobar_max.png" id="3_kn8ch"]
 
 [sub_resource type="Animation" id="Animation_wiqah"]
@@ -32,8 +32,8 @@ tracks/1/keys = {
 "values": [Color(1, 1, 1, 0)]
 }
 
-[sub_resource type="Animation" id="Animation_34we5"]
-resource_name = "combobar_step01-04"
+[sub_resource type="Animation" id="Animation_2misf"]
+resource_name = "combobar_step01-02"
 length = 0.12
 loop_mode = 1
 tracks/0/type = "value"
@@ -55,10 +55,68 @@ tracks/1/path = NodePath("ColorRect:color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.049564987, 0.06666667, 0.11528612, 0.11977051),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.11528612, 0.11977051),
+"transitions": PackedFloat32Array(0.2, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 0.5019608, 0.64705884, 1), Color(1, 0.2858838, 0.548712, 1), Color(0.7294118, 0.03137255, 0.23529412, 1), Color(1, 0.16000003, 0.2020002, 0)]
+"values": [Color(1, 1, 1, 1), Color(0.03137255, 0.039215688, 0.6313726, 1), Color(1, 0.16000003, 0.2020002, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_kn8ch"]
+resource_name = "combobar_step03-04"
+length = 0.12
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11528613),
+"transitions": PackedFloat32Array(3.605001, 1),
+"update": 0,
+"values": [Vector2(1.19, 1), Vector2(0.205, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.11528612, 0.11977051),
+"transitions": PackedFloat32Array(0.2, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0.14117648, 0.94509804, 1), Color(1, 0.16000003, 0.2020002, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_34we5"]
+resource_name = "combobar_step05-06"
+length = 0.12
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:offset_transform_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.11528613),
+"transitions": PackedFloat32Array(3.605001, 1),
+"update": 0,
+"values": [Vector2(1.19, 1), Vector2(0.205, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.11528612, 0.11977051),
+"transitions": PackedFloat32Array(0.2, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.07058824, 0.3764706, 0.88235295, 1), Color(1, 0.16000003, 0.2020002, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_y1ber"]
@@ -84,10 +142,10 @@ tracks/1/path = NodePath("ColorRect:color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.049564987, 0.06666667, 0.11528612, 0.11977051),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.11528612, 0.11977051),
+"transitions": PackedFloat32Array(0.2, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 0.5019608, 0.64705884, 1), Color(1, 0.30980393, 0.4627451, 1), Color(1, 0.15686275, 0.19215687, 1), Color(1, 0.16000003, 0.2020002, 0)]
+"values": [Color(1, 1, 1, 1), Color(0, 0.59607846, 1, 1), Color(1, 0.16000003, 0.2020002, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_bndhb"]
@@ -113,10 +171,10 @@ tracks/1/path = NodePath("ColorRect:color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.049564987, 0.06666667, 0.11528612, 0.11977051),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.11528612, 0.11977051),
+"transitions": PackedFloat32Array(0.2, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 0.75317776, 0.59229034, 1), Color(0.99999934, 0.5694943, 0.23847541, 1), Color(1, 0.5137255, 0, 1), Color(1, 0.16000003, 0.2020002, 0)]
+"values": [Color(1, 1, 1, 1), Color(0.18039216, 0.75686276, 0.95686275, 1), Color(1, 0.16000003, 0.2020002, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_0pgch"]
@@ -142,10 +200,10 @@ tracks/1/path = NodePath("ColorRect:color")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.049564987, 0.06666667, 0.11528612, 0.11977051),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.11528612, 0.11977051),
+"transitions": PackedFloat32Array(0.20306465, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 0.8526275, 0.6478646, 1), Color(0.9999998, 0.7793067, 0.4559853, 1), Color(1, 0.75686276, 0.09019608, 1), Color(1, 0.16000003, 0.2020002, 0)]
+"values": [Color(1, 1, 1, 1), Color(0.18431373, 0.9411765, 1, 1), Color(1, 0.16000003, 0.2020002, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_rp7bd"]
@@ -172,17 +230,19 @@ tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.11528612, 0.11977051),
-"transitions": PackedFloat32Array(1, 1, 1),
+"transitions": PackedFloat32Array(0.2, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 0.16000003, 0.2020002, 0)]
+"values": [Color(1, 1, 1, 1), Color(1, 0.14509805, 0.23921569, 1), Color(1, 0.16000003, 0.2020002, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_34we5"]
 _data = {
 &"RESET": SubResource("Animation_wiqah"),
-&"combobar_step01-04": SubResource("Animation_34we5"),
-&"combobar_step05-07": SubResource("Animation_y1ber"),
-&"combobar_step08-10": SubResource("Animation_bndhb"),
+&"combobar_step01-02": SubResource("Animation_2misf"),
+&"combobar_step03-04": SubResource("Animation_kn8ch"),
+&"combobar_step05-06": SubResource("Animation_34we5"),
+&"combobar_step07-08": SubResource("Animation_y1ber"),
+&"combobar_step09-10": SubResource("Animation_bndhb"),
 &"combobar_step11-12": SubResource("Animation_0pgch"),
 &"combobar_step13": SubResource("Animation_rp7bd")
 }

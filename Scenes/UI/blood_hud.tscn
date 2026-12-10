@@ -1,25 +1,26 @@
 [gd_scene format=3 uid="uid://b0veydhfq15p5"]
 
 [ext_resource type="Script" uid="uid://cq1pthas2l5yi" path="res://Scripts/UI/blood_hud.gd" id="1_5wt7w"]
+[ext_resource type="Texture2D" uid="uid://cl10iok7ytlxb" path="res://Assets/Léonce/HUD/charms_backdrop.png" id="3_0got2"]
+[ext_resource type="Script" uid="uid://bxpjp0lssuhx4" path="res://Scripts/UI/weapon_icon.gd" id="3_1yewq"]
 [ext_resource type="Script" uid="uid://ykv0w2dfothx" path="res://Scripts/UI/maneuver_list.gd" id="4_7w0t5"]
 [ext_resource type="FontFile" uid="uid://kgitlfu8ltvm" path="res://Fonts/GravityBold8_COMBO.ttf" id="4_vg2v0"]
 [ext_resource type="Shader" uid="uid://emuycmeolx6o" path="res://Shaders/combo_word.gdshader" id="4_wdp25"]
 [ext_resource type="Script" uid="uid://dt2h72s8x5oog" path="res://Scripts/UI/TEXTS/combo_word.gd" id="5_vg2v0"]
+[ext_resource type="FontFile" uid="uid://bvnw7lk1a7e14" path="res://Assets/Léonce/HUD/Fonts/Wordsized.ttf" id="6_fat0c"]
 [ext_resource type="PackedScene" uid="uid://ccaily2n3xbbk" path="res://Scenes/UI/multiplier_bar.tscn" id="7_5ul1y"]
+[ext_resource type="Texture2D" uid="uid://dp0irds7my07j" path="res://Assets/Léonce/HUD/corner.png" id="7_512ip"]
 [ext_resource type="FontFile" uid="uid://cphq4tli08ehr" path="res://Fonts/carnage.ttf" id="7_ufal1"]
 [ext_resource type="FontFile" uid="uid://bkw0lisalcs5o" path="res://Assets/Léonce/HUD/Fonts/GravityBold8.ttf" id="8_camu2"]
 [ext_resource type="Script" uid="uid://rkltbl65g0fd" path="res://Scripts/FONTS/GUI_TIMER.gd" id="8_vg2v0"]
-[ext_resource type="Script" uid="uid://bxpjp0lssuhx4" path="res://Scripts/UI/gear_icon.gd" id="9_sr6w0"]
 [ext_resource type="FontFile" uid="uid://clqmp3rgaclrm" path="res://Fonts/Oxanium-Bold.ttf" id="12_p8bil"]
+[ext_resource type="Texture2D" uid="uid://cbhjrfi8w6nn7" path="res://Assets/Léonce/HUD/ultbar_container.png" id="14_p8bil"]
+[ext_resource type="Texture2D" uid="uid://c88y34snbyx58" path="res://Assets/Léonce/HUD/ultbar_container_fill.png" id="15_7yomn"]
+[ext_resource type="Texture2D" uid="uid://dcn1b07lsxc44" path="res://Assets/Léonce/HUD/ultbar_fill.png" id="16_1gqwe"]
 [ext_resource type="Script" uid="uid://dnsiegvdcg1l" path="res://Scripts/UI/lucky_charms_icon.gd" id="16_vqpl2"]
+[ext_resource type="Texture2D" uid="uid://dabevn31gkgkg" path="res://Assets/Léonce/HUD/ultbar_rdy_off.png" id="17_1yewq"]
 [ext_resource type="Script" uid="uid://dpkkxegm8kor1" path="res://Scripts/UI/fps.gd" id="17_beu0v"]
-
-[sub_resource type="Gradient" id="Gradient_5ul1y"]
-offsets = PackedFloat32Array(0, 0.4405458, 1)
-colors = PackedColorArray(0.9882353, 0.85490197, 0, 1, 1, 0.38039216, 0, 1, 1, 0, 0, 1)
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_b44ma"]
-gradient = SubResource("Gradient_5ul1y")
+[ext_resource type="Texture2D" uid="uid://c8vbj6mahmvgv" path="res://Assets/Léonce/HUD/ultbar_rdy_on.png" id="18_0got2"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5ul1y"]
 shader = ExtResource("4_wdp25")
@@ -27,28 +28,7 @@ shader_parameter/fill_ratio = 0.0
 shader_parameter/text_start_x = 0.0
 shader_parameter/text_width = 1.0
 shader_parameter/base_tint = Color(1, 1, 1, 1)
-shader_parameter/fill_gradient = SubResource("GradientTexture1D_b44ma")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oghlj"]
-bg_color = Color(0.011990776, 0.033049192, 0.008309989, 1)
-skew = Vector2(0.5, 0)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.6790145, 2.8637796e-06, 2.8878452e-07, 1)
-expand_margin_left = 2.0
-expand_margin_top = 2.0
-expand_margin_right = 2.0
-expand_margin_bottom = 2.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_42lo8"]
-bg_color = Color(0.9943078, 0.08685986, 5.7756904e-07, 1)
-skew = Vector2(0.5, 0)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+shader_parameter/fill_color = Color(1, 1, 1, 1)
 
 [sub_resource type="Animation" id="Animation_yq1aw"]
 length = 0.001
@@ -111,6 +91,119 @@ _data = {
 &"time_warning": SubResource("Animation_1cojt")
 }
 
+[sub_resource type="Animation" id="Animation_06g4k"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:self_modulate:r")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.79, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:self_modulate:g")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.023699978, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TextureRect:self_modulate:b")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0.2408183, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TextureRect:self_modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_ah3u2"]
+resource_name = "ult_rdy"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:self_modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 1,
+"values": []
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:self_modulate:r")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0.79, -0.25, 0, 0.25, 0, 0.79, -0.083333336, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("TextureRect:self_modulate:g")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0.023699978, -0.25, 0, 0.25, 0, 0.023699978, -0.083333336, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/3/type = "bezier"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TextureRect:self_modulate:b")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0.2408183, -0.25, 0, 0.25, 0, 0.2408183, -0.083333336, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+tracks/4/type = "bezier"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("TextureRect:self_modulate:a")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"handle_modes": PackedInt32Array(0, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 1, -0.083333336, -0.16666667, 0, 0),
+"times": PackedFloat32Array(0, 0.5)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p8uxf"]
+_data = {
+&"RESET": SubResource("Animation_06g4k"),
+&"ult_rdy": SubResource("Animation_ah3u2")
+}
+
 [node name="HUD" type="Control" unique_id=1655855182]
 custom_minimum_size = Vector2(0, 160)
 layout_mode = 3
@@ -121,219 +214,694 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_5wt7w")
 
-[node name="Gear" type="Control" parent="." unique_id=563957042]
+[node name="Weapons" type="Control" parent="." unique_id=563957042]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 307.0
-offset_top = 714.0
-offset_right = 610.0
-offset_bottom = 754.0
-grow_horizontal = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="Gear" unique_id=1300849008]
-custom_minimum_size = Vector2(42, 42)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -3.0
-offset_right = -96.33331
-offset_bottom = 3.0
-grow_horizontal = 2
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -146.5
+offset_right = 97.0
+offset_bottom = 146.5
 grow_vertical = 2
-scale = Vector2(1.5, 1.5)
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Gear/MarginContainer" unique_id=1479628394]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-size_flags_horizontal = 0
-theme_override_constants/separation = 4
+[node name="CenterLeft" type="VBoxContainer" parent="Weapons" unique_id=1592874168]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -75.0
+offset_right = 181.085
+offset_bottom = 125.0
+grow_vertical = 2
+theme_override_constants/separation = 50
 
-[node name="Gear0" type="Panel" parent="Gear/MarginContainer/HBoxContainer" unique_id=1036561300]
-custom_minimum_size = Vector2(32, 32)
+[node name="Slot" type="Control" parent="Weapons/CenterLeft" unique_id=1308571713]
 layout_mode = 2
 
-[node name="Icon" type="TextureRect" parent="Gear/MarginContainer/HBoxContainer/Gear0" unique_id=7525604]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("9_sr6w0")
+[node name="Background" type="ColorRect" parent="Weapons/CenterLeft/Slot" unique_id=13622628]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 74.455
+offset_bottom = 29.895
+color = Color(0.05490196, 0.039215688, 0.07058824, 0.827451)
 
-[node name="Gear1" type="Panel" parent="Gear/MarginContainer/HBoxContainer" unique_id=1879349429]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
+[node name="angle" type="TextureRect" parent="Weapons/CenterLeft/Slot/Background" unique_id=1408858715]
+modulate = Color(0.7882353, 0.023529412, 0.24313726, 1)
+layout_mode = 0
+offset_left = 62.895004
+offset_top = 14.154999
+offset_right = 82.89496
+offset_bottom = 34.15498
+texture = ExtResource("7_512ip")
 
-[node name="Icon" type="TextureRect" parent="Gear/MarginContainer/HBoxContainer/Gear1" unique_id=924513159]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("9_sr6w0")
-
-[node name="Gear2" type="Panel" parent="Gear/MarginContainer/HBoxContainer" unique_id=168040872]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Gear/MarginContainer/HBoxContainer/Gear2" unique_id=1909973401]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("9_sr6w0")
-
-[node name="Gear3" type="Panel" parent="Gear/MarginContainer/HBoxContainer" unique_id=941404635]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Gear/MarginContainer/HBoxContainer/Gear3" unique_id=965433602]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("9_sr6w0")
-
-[node name="Gear4" type="Panel" parent="Gear/MarginContainer/HBoxContainer" unique_id=1476870231]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="Gear/MarginContainer/HBoxContainer/Gear4" unique_id=331172090]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("9_sr6w0")
-
-[node name="LuckyCharms" type="Control" parent="." unique_id=1305298769]
+[node name="WeaponShadow" type="TextureRect" parent="Weapons/CenterLeft/Slot" unique_id=1026882454]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -485.0
-offset_top = -87.0
-offset_right = -155.0
-offset_bottom = -47.0
+offset_left = -67.5
+offset_top = -21.0
+offset_right = -35.49843
+offset_bottom = 11.0
 grow_horizontal = 2
 grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+stretch_mode = 3
+script = ExtResource("3_1yewq")
 
-[node name="MarginContainer" type="MarginContainer" parent="LuckyCharms" unique_id=741128850]
-custom_minimum_size = Vector2(42, 0)
+[node name="ColorRect2" type="ColorRect" parent="Weapons/CenterLeft/Slot" unique_id=1887487612]
+visible = false
 layout_mode = 1
-anchors_preset = 15
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = 27.515015
+offset_right = 80.0
+offset_bottom = 29.515015
+grow_vertical = 0
+color = Color(0.79, 0.023699978, 0.2408183, 0.5921569)
+
+[node name="WeaponTexture" type="TextureRect" parent="Weapons/CenterLeft/Slot" unique_id=626957177]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -72.5
+offset_top = -24.130005
+offset_right = -40.5
+offset_bottom = 7.869995
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+stretch_mode = 3
+script = ExtResource("3_1yewq")
+
+[node name="Slot1" type="Control" parent="Weapons/CenterLeft" unique_id=316577532]
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="Weapons/CenterLeft/Slot1" unique_id=1432317448]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 74.455
+offset_bottom = 29.895
+color = Color(0.05490196, 0.039215688, 0.07058824, 0.827451)
+
+[node name="angle" type="TextureRect" parent="Weapons/CenterLeft/Slot1/Background" unique_id=643958872]
+modulate = Color(0.7882353, 0.023529412, 0.24313726, 1)
+layout_mode = 0
+offset_left = 62.895004
+offset_top = 14.154999
+offset_right = 82.89496
+offset_bottom = 34.15498
+texture = ExtResource("7_512ip")
+
+[node name="WeaponShadow" type="TextureRect" parent="Weapons/CenterLeft/Slot1" unique_id=1799861953]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -67.5
+offset_top = -21.0
+offset_right = -35.49843
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+stretch_mode = 3
+script = ExtResource("3_1yewq")
+
+[node name="ColorRect2" type="ColorRect" parent="Weapons/CenterLeft/Slot1" unique_id=347303707]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = 27.515015
+offset_right = 80.0
+offset_bottom = 29.515015
+grow_vertical = 0
+color = Color(0.79, 0.023699978, 0.2408183, 0.5921569)
+
+[node name="WeaponTexture" type="TextureRect" parent="Weapons/CenterLeft/Slot1" unique_id=1607198612]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -72.5
+offset_top = -24.130005
+offset_right = -40.5
+offset_bottom = 7.869995
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+stretch_mode = 3
+script = ExtResource("3_1yewq")
+
+[node name="Slot2" type="Control" parent="Weapons/CenterLeft" unique_id=1514159496]
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="Weapons/CenterLeft/Slot2" unique_id=2072780631]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 74.455
+offset_bottom = 29.895
+color = Color(0.05490196, 0.039215688, 0.07058824, 0.827451)
+
+[node name="angle" type="TextureRect" parent="Weapons/CenterLeft/Slot2/Background" unique_id=1109723551]
+modulate = Color(0.7882353, 0.023529412, 0.24313726, 1)
+layout_mode = 0
+offset_left = 62.895004
+offset_top = 14.154999
+offset_right = 82.89496
+offset_bottom = 34.15498
+texture = ExtResource("7_512ip")
+
+[node name="WeaponShadow" type="TextureRect" parent="Weapons/CenterLeft/Slot2" unique_id=1032048505]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -67.5
+offset_top = -21.0
+offset_right = -35.49843
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+stretch_mode = 3
+script = ExtResource("3_1yewq")
+
+[node name="ColorRect2" type="ColorRect" parent="Weapons/CenterLeft/Slot2" unique_id=564029387]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = 27.515015
+offset_right = 80.0
+offset_bottom = 29.515015
+grow_vertical = 0
+color = Color(0.79, 0.023699978, 0.2408183, 0.5921569)
+
+[node name="WeaponTexture" type="TextureRect" parent="Weapons/CenterLeft/Slot2" unique_id=587280010]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -72.5
+offset_top = -24.130005
+offset_right = -40.5
+offset_bottom = 7.869995
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+stretch_mode = 3
+script = ExtResource("3_1yewq")
+
+[node name="Slot3" type="Control" parent="Weapons/CenterLeft" unique_id=1582468643]
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="Weapons/CenterLeft/Slot3" unique_id=2050157393]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 74.455
+offset_bottom = 29.895
+color = Color(0.05490196, 0.039215688, 0.07058824, 0.827451)
+
+[node name="angle" type="TextureRect" parent="Weapons/CenterLeft/Slot3/Background" unique_id=1827455462]
+modulate = Color(0.7882353, 0.023529412, 0.24313726, 1)
+layout_mode = 0
+offset_left = 62.895004
+offset_top = 14.154999
+offset_right = 82.89496
+offset_bottom = 34.15498
+texture = ExtResource("7_512ip")
+
+[node name="WeaponShadow" type="TextureRect" parent="Weapons/CenterLeft/Slot3" unique_id=1932936077]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -67.5
+offset_top = -21.0
+offset_right = -35.49843
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+stretch_mode = 3
+script = ExtResource("3_1yewq")
+
+[node name="ColorRect2" type="ColorRect" parent="Weapons/CenterLeft/Slot3" unique_id=1069919916]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = 27.515015
+offset_right = 80.0
+offset_bottom = 29.515015
+grow_vertical = 0
+color = Color(0.79, 0.023699978, 0.2408183, 0.5921569)
+
+[node name="WeaponTexture" type="TextureRect" parent="Weapons/CenterLeft/Slot3" unique_id=789632520]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -72.5
+offset_top = -24.130005
+offset_right = -40.5
+offset_bottom = 7.869995
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+stretch_mode = 3
+script = ExtResource("3_1yewq")
+
+[node name="Slot4" type="Control" parent="Weapons/CenterLeft" unique_id=1234638304]
+layout_mode = 2
+
+[node name="Background" type="ColorRect" parent="Weapons/CenterLeft/Slot4" unique_id=869047297]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 74.455
+offset_bottom = 29.895
+color = Color(0.05490196, 0.039215688, 0.07058824, 0.827451)
+
+[node name="angle" type="TextureRect" parent="Weapons/CenterLeft/Slot4/Background" unique_id=1912203420]
+modulate = Color(0.7882353, 0.023529412, 0.24313726, 1)
+layout_mode = 0
+offset_left = 62.895004
+offset_top = 14.154999
+offset_right = 82.89496
+offset_bottom = 34.15498
+texture = ExtResource("7_512ip")
+
+[node name="WeaponShadow" type="TextureRect" parent="Weapons/CenterLeft/Slot4" unique_id=1572939153]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -67.5
+offset_top = -21.0
+offset_right = -35.49843
+offset_bottom = 11.0
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+stretch_mode = 3
+script = ExtResource("3_1yewq")
+
+[node name="ColorRect2" type="ColorRect" parent="Weapons/CenterLeft/Slot4" unique_id=2062257857]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = 27.515015
+offset_right = 80.0
+offset_bottom = 29.515015
+grow_vertical = 0
+color = Color(0.79, 0.023699978, 0.2408183, 0.5921569)
+
+[node name="WeaponTexture" type="TextureRect" parent="Weapons/CenterLeft/Slot4" unique_id=1491085432]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -72.5
+offset_top = -24.130005
+offset_right = -40.5
+offset_bottom = 7.869995
+grow_horizontal = 2
+grow_vertical = 0
+scale = Vector2(2, 2)
+mouse_filter = 2
+stretch_mode = 3
+script = ExtResource("3_1yewq")
+
+[node name="Legend" type="Control" parent="Weapons/CenterLeft" unique_id=982786344]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Weapons/CenterLeft/Legend" unique_id=1548646759]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -194.71
+offset_top = -25.0
+offset_right = -89.98459
+offset_bottom = 12.005356
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9019608, 0.9764706, 1, 0.827451)
+theme_override_colors/font_shadow_color = Color(0, 0.30588236, 0.41568628, 0.8235294)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 0
+theme_override_fonts/font = ExtResource("6_fat0c")
+text = "weapons"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Weapons/CenterLeft/Legend/Label" unique_id=1863362136]
+modulate = Color(0.7882353, 0.023529412, 0.24313726, 1)
+layout_mode = 0
+offset_left = 14.51
+offset_top = 12.725
+offset_right = 34.510002
+offset_bottom = 32.72499
+texture = ExtResource("7_512ip")
+
+[node name="LuckyCharms" type="Control" parent="." unique_id=1305298769]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -3.0
-offset_right = -37.333313
-offset_bottom = 3.0
+offset_left = -266.0
+offset_top = -71.0
+offset_right = -19.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="BottomRight" type="HBoxContainer" parent="LuckyCharms" unique_id=1851026897]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.00012
+offset_right = 90.00012
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.5, 1.5)
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
-
-[node name="HBoxContainer" type="HBoxContainer" parent="LuckyCharms/MarginContainer" unique_id=1653196697]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
 size_flags_horizontal = 0
-theme_override_constants/separation = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 60
 
-[node name="LuckyCharm0" type="Panel" parent="LuckyCharms/MarginContainer/HBoxContainer" unique_id=491722283]
-custom_minimum_size = Vector2(32, 32)
+[node name="Slot" type="Control" parent="LuckyCharms/BottomRight" unique_id=69083406]
 layout_mode = 2
 
-[node name="Icon" type="TextureRect" parent="LuckyCharms/MarginContainer/HBoxContainer/LuckyCharm0" unique_id=1368963290]
+[node name="Background" type="TextureRect" parent="LuckyCharms/BottomRight/Slot" unique_id=1605630079]
+modulate = Color(0, 0.1505, 0.21, 0.8235294)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("3_0got2")
+stretch_mode = 2
+flip_h = true
+
+[node name="CharmShadow" type="TextureRect" parent="LuckyCharms/BottomRight/Slot" unique_id=1974249583]
+modulate = Color(0, 0, 0, 0.78431374)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -28.834991
+offset_top = -29.494995
+offset_right = 35.16501
+offset_bottom = 34.505005
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch_mode = 3
 script = ExtResource("16_vqpl2")
 
-[node name="LuckyCharm1" type="Panel" parent="LuckyCharms/MarginContainer/HBoxContainer" unique_id=512538618]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="LuckyCharms/MarginContainer/HBoxContainer/LuckyCharm1" unique_id=1534928699]
+[node name="CharmTexture" type="TextureRect" parent="LuckyCharms/BottomRight/Slot" unique_id=7510100]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+stretch_mode = 3
 script = ExtResource("16_vqpl2")
 
-[node name="LuckyCharm2" type="Panel" parent="LuckyCharms/MarginContainer/HBoxContainer" unique_id=246225975]
-custom_minimum_size = Vector2(32, 32)
+[node name="Slot2" type="Control" parent="LuckyCharms/BottomRight" unique_id=607309739]
 layout_mode = 2
 
-[node name="Icon" type="TextureRect" parent="LuckyCharms/MarginContainer/HBoxContainer/LuckyCharm2" unique_id=611836415]
+[node name="Background" type="TextureRect" parent="LuckyCharms/BottomRight/Slot2" unique_id=968078880]
+modulate = Color(0, 0.1505, 0.21, 0.8235294)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("3_0got2")
+stretch_mode = 2
+flip_h = true
+
+[node name="CharmShadow" type="TextureRect" parent="LuckyCharms/BottomRight/Slot2" unique_id=76173518]
+modulate = Color(0, 0, 0, 0.78431374)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -28.834991
+offset_top = -29.494995
+offset_right = 35.16501
+offset_bottom = 34.505005
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch_mode = 3
 script = ExtResource("16_vqpl2")
 
-[node name="LuckyCharm3" type="Panel" parent="LuckyCharms/MarginContainer/HBoxContainer" unique_id=732668000]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="LuckyCharms/MarginContainer/HBoxContainer/LuckyCharm3" unique_id=2018117562]
+[node name="CharmTexture" type="TextureRect" parent="LuckyCharms/BottomRight/Slot2" unique_id=975867507]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+stretch_mode = 3
 script = ExtResource("16_vqpl2")
 
-[node name="LuckyCharm4" type="Panel" parent="LuckyCharms/MarginContainer/HBoxContainer" unique_id=1852508529]
-custom_minimum_size = Vector2(32, 32)
+[node name="Slot3" type="Control" parent="LuckyCharms/BottomRight" unique_id=1157919363]
 layout_mode = 2
 
-[node name="Icon" type="TextureRect" parent="LuckyCharms/MarginContainer/HBoxContainer/LuckyCharm4" unique_id=439753115]
+[node name="Background" type="TextureRect" parent="LuckyCharms/BottomRight/Slot3" unique_id=2074785674]
+modulate = Color(0, 0.1505, 0.21, 0.8235294)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("3_0got2")
+stretch_mode = 2
+flip_h = true
+
+[node name="CharmShadow" type="TextureRect" parent="LuckyCharms/BottomRight/Slot3" unique_id=2028282721]
+modulate = Color(0, 0, 0, 0.78431374)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -28.834991
+offset_top = -29.494995
+offset_right = 35.16501
+offset_bottom = 34.505005
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch_mode = 3
 script = ExtResource("16_vqpl2")
 
-[node name="LuckyCharm5" type="Panel" parent="LuckyCharms/MarginContainer/HBoxContainer" unique_id=75746474]
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-
-[node name="Icon" type="TextureRect" parent="LuckyCharms/MarginContainer/HBoxContainer/LuckyCharm5" unique_id=42210883]
+[node name="CharmTexture" type="TextureRect" parent="LuckyCharms/BottomRight/Slot3" unique_id=2068055951]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+stretch_mode = 3
 script = ExtResource("16_vqpl2")
+
+[node name="Slot4" type="Control" parent="LuckyCharms/BottomRight" unique_id=2122815033]
+layout_mode = 2
+
+[node name="Background" type="TextureRect" parent="LuckyCharms/BottomRight/Slot4" unique_id=524573292]
+modulate = Color(0, 0.1505, 0.21, 0.8235294)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_0got2")
+stretch_mode = 2
+flip_h = true
+
+[node name="CharmShadow" type="TextureRect" parent="LuckyCharms/BottomRight/Slot4" unique_id=653807903]
+modulate = Color(0, 0, 0, 0.78431374)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -28.834991
+offset_top = -29.494995
+offset_right = 35.16501
+offset_bottom = 34.505005
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch_mode = 3
+script = ExtResource("16_vqpl2")
+
+[node name="CharmTexture" type="TextureRect" parent="LuckyCharms/BottomRight/Slot4" unique_id=1989904809]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch_mode = 3
+script = ExtResource("16_vqpl2")
+
+[node name="Slot5" type="Control" parent="LuckyCharms/BottomRight" unique_id=1837879661]
+layout_mode = 2
+
+[node name="Background" type="TextureRect" parent="LuckyCharms/BottomRight/Slot5" unique_id=926855594]
+modulate = Color(0, 0.1505, 0.21, 0.8235294)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_0got2")
+stretch_mode = 2
+flip_h = true
+
+[node name="CharmShadow" type="TextureRect" parent="LuckyCharms/BottomRight/Slot5" unique_id=515001626]
+modulate = Color(0, 0, 0, 0.78431374)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -28.834991
+offset_top = -29.494995
+offset_right = 35.16501
+offset_bottom = 34.505005
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch_mode = 3
+script = ExtResource("16_vqpl2")
+
+[node name="CharmTexture" type="TextureRect" parent="LuckyCharms/BottomRight/Slot5" unique_id=173268109]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch_mode = 3
+script = ExtResource("16_vqpl2")
+
+[node name="Legend" type="Control" parent="LuckyCharms/BottomRight" unique_id=468605436]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="LuckyCharms/BottomRight/Legend" unique_id=970869090]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = 21.18
+offset_right = 94.65999
+offset_bottom = 43.449947
+grow_vertical = 2
+rotation = -1.5707964
+theme_override_colors/font_color = Color(0.9019608, 0.9764706, 1, 0.827451)
+theme_override_colors/font_shadow_color = Color(4.813075e-08, 0.30515063, 0.4159125, 0.8235294)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 0
+theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/font = ExtResource("6_fat0c")
+text = "charms"
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="LuckyCharms/BottomRight/Legend/Label" unique_id=2093620050]
+modulate = Color(0.7882353, 0.023529412, 0.24313726, 1)
+layout_mode = 0
+offset_left = 55.945
+offset_top = 4.555
+offset_right = 75.94507
+offset_bottom = 24.555
+texture = ExtResource("7_512ip")
+flip_h = true
 
 [node name="Combos" type="Control" parent="." unique_id=821568671]
 layout_mode = 1
@@ -343,7 +911,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ComboList" type="VBoxContainer" parent="Combos" unique_id=889170344 node_paths=PackedStringArray("entry_labels")]
+[node name="ComboList" type="VBoxContainer" parent="Combos" unique_id=889170344 node_paths=PackedStringArray("entry_labels", "hud")]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -356,9 +924,9 @@ grow_horizontal = 2
 theme_override_constants/separation = 8
 script = ExtResource("4_7w0t5")
 entry_labels = [NodePath("Label"), NodePath("Label2"), NodePath("Label3"), NodePath("Label4"), NodePath("Label5")]
-newest_color = Color(0.95445794, 3.6098063e-06, 1.347661e-06, 1)
+hud = NodePath("../..")
 
-[node name="ComboWord" type="Label" parent="Combos/ComboList" unique_id=159879408 groups=["combo_word"]]
+[node name="ComboWord" type="Label" parent="Combos/ComboList" unique_id=159879408 node_paths=PackedStringArray("hud") groups=["combo_word"]]
 material = SubResource("ShaderMaterial_5ul1y")
 layout_mode = 2
 size_flags_horizontal = 8
@@ -369,6 +937,7 @@ theme_override_font_sizes/font_size = 24
 text = "COMBO"
 vertical_alignment = 1
 script = ExtResource("5_vg2v0")
+hud = NodePath("../../..")
 
 [node name="Label" type="Label" parent="Combos/ComboList" unique_id=1564647794]
 layout_mode = 2
@@ -406,19 +975,6 @@ theme_override_fonts/font = ExtResource("8_camu2")
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 2
 vertical_alignment = 1
-
-[node name="UltimateGauge" type="ProgressBar" parent="Combos" unique_id=2144426514]
-layout_mode = 0
-offset_left = 791.0
-offset_top = 725.0
-offset_right = 933.02106
-offset_bottom = 766.9159
-theme_override_styles/background = SubResource("StyleBoxFlat_oghlj")
-theme_override_styles/fill = SubResource("StyleBoxFlat_42lo8")
-max_value = 1.0
-step = 0.0
-value = 0.5
-show_percentage = false
 
 [node name="MultiplierBar" parent="Combos" unique_id=1763166196 instance=ExtResource("7_5ul1y")]
 layout_mode = 1
@@ -472,3 +1028,56 @@ script = ExtResource("8_vg2v0")
 
 [node name="TimeAnimationPlayer" type="AnimationPlayer" parent="TimeUI/Time" unique_id=1286407918]
 libraries/ = SubResource("AnimationLibrary_cn5rm")
+
+[node name="UltimateGauge" type="Control" parent="." unique_id=1675849410]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Background" type="TextureRect" parent="UltimateGauge" unique_id=372463920]
+self_modulate = Color(0.06209497, 0.15892643, 0.28594622, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -81.5
+offset_top = -86.22
+offset_right = -26.5
+offset_bottom = -59.21997
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(3, 3)
+texture = ExtResource("14_p8bil")
+stretch_mode = 2
+
+[node name="UltimateProgressBar" type="TextureProgressBar" parent="UltimateGauge/Background" unique_id=1210655418 groups=["ultimate_gauge"]]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture_under = ExtResource("15_7yomn")
+texture_progress = ExtResource("16_1gqwe")
+tint_under = Color(0.014191186, 0.037296686, 0.060530894, 1)
+
+[node name="UltReadyTexture" type="TextureRect" parent="UltimateGauge/Background/UltimateProgressBar" unique_id=723408038]
+self_modulate = Color(0.015540866, 0.0830724, 0.16046149, 1)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("17_1yewq")
+stretch_mode = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UltimateGauge/Background/UltimateProgressBar/UltReadyTexture" unique_id=476155935]
+libraries/ = SubResource("AnimationLibrary_p8uxf")
+
+[node name="TextureRect" type="TextureRect" parent="UltimateGauge/Background/UltimateProgressBar/UltReadyTexture" unique_id=1908877179]
+self_modulate = Color(0.79, 0.023699978, 0.2408183, 0)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("18_0got2")
+stretch_mode = 2

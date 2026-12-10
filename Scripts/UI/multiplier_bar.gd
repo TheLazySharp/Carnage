@@ -12,8 +12,8 @@ extends TextureProgressBar
 @export var max_on_animation: StringName = &"max_on"
 @export var max_off_animation: StringName = &"RESET"
 @export_group("Step animations")
-@export var tier_last_steps: PackedInt32Array = PackedInt32Array([4, 7, 10, 12, 13])  # last step (1 = bottom) of each color tier
-@export var tier_filling_animations: Array[StringName] = [&"combobar_step01-04", &"combobar_step05-07", &"combobar_step08-10", &"combobar_step11-12", &"combobar_step13"]  # looping animation of the segment being filled
+@export var tier_last_steps: PackedInt32Array = PackedInt32Array([2, 4, 6, 8, 10, 12, 13])  # last step (1 = bottom) of each color tier
+@export var tier_filling_animations: Array[StringName] = [&"combobar_step01-02", &"combobar_step03-04", &"combobar_step05-06", &"combobar_step07-08", &"combobar_step09-10", &"combobar_step11-12", &"combobar_step13"]  # looping animation of the segment being filled
 @export var step_idle_animation: StringName = &"RESET"  # empty or filled segment (the filled color comes from the fill texture)
 
 var step_nodes: Array[Control] = []            # index 0 = bottom step
@@ -129,3 +129,11 @@ func _play_step(step_index: int, animation_name: StringName) -> void:
 func _play_max(animation_name: StringName) -> void:
 	if max_animation_player != null and max_animation_player.has_animation(animation_name):
 		max_animation_player.play(animation_name)
+
+## Number (1 = bottom of the full bar) of the segment being filled; at max, the top segment. 0 = no bar
+func get_filling_segment_number() -> int:
+	if segment_count <= 0:
+		return 0
+	if next_step_index >= 0:
+		return step_offset + next_step_index + 1
+	return step_offset + segment_count

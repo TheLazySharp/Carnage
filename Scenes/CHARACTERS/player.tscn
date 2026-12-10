@@ -632,6 +632,7 @@ break_on_wall_hit = false
 [node name="UltimateManager" type="Node2D" parent="." unique_id=1767501934]
 script = ExtResource("29_1ihg5")
 combo_recharge_share = 0.5
+start_charged = false
 
 [node name="CarSprite" type="Sprite2D" parent="." unique_id=1213502237]
 material = SubResource("ShaderMaterial_vd0i7")

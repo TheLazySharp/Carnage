@@ -263,12 +263,8 @@ collision_mask = 1026
 [node name="ExplosionShape" type="CollisionShape2D" parent="ExplosionArea" unique_id=1618164039 groups=["explosives"]]
 shape = SubResource("CircleShape2D_dfktb")
 
-[node name="ExplosionSFX" type="AudioStreamPlayer" parent="." unique_id=1699463355]
-bus = &"Weapons"
-
 [node name="GrenadePin" parent="." unique_id=257877405 instance=ExtResource("5_3iuea")]
 
 [connection signal="area_entered" from="ExplosionArea" to="." method="_on_explosion_area_entered"]
 [connection signal="area_exited" from="ExplosionArea" to="." method="_on_explosion_area_exited"]
 [connection signal="area_shape_entered" from="ExplosionArea" to="." method="_on_explosion_area_shape_entered"]
-[connection signal="finished" from="ExplosionSFX" to="." method="_on_explosion_sfx_finished"]

@@ -136,6 +136,8 @@ func _update_hud() -> void:
 	if combo_bar != null and car.player != null:
 		# The max is read every update: level-ups and charms can change it between raids
 		combo_bar.set_multiplier(combo_multiplier, car.player.combo_max.get_value())
+		if combo_word != null:
+			combo_word.set_segment(combo_bar.get_filling_segment_number())
 
 func _on_perfect_drift_hit(_hit_position: Vector2) -> void:
 	last_drift_hit_time = Time.get_ticks_msec() / 1000.0

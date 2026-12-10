@@ -43,14 +43,14 @@ var damage_multiplier : float = 1.0  # set by the launcher (combo)
 var targets: Array[Node2D]
 
 @onready var flow_field: FlowFieldManager = $/root/World/FlowFieldManager
-@onready var explosion_sfx: AudioStreamPlayer = $ExplosionSFX
 @onready var explosion_shape: CollisionShape2D = $ExplosionArea/ExplosionShape
 @onready var camera_2d: Camera2D = $/root/World/Car/Camera2D
 @onready var poison_animation: AnimationPlayer = $PoisonAnimation
 @onready var poison_vial_sprite: AnimatedSprite2D = $PoisonVial
 @onready var poison_particles: GPUParticles2D = $PoisonVial/Pivot/PoisonParticles
 
-
+@export var explosion_event_path: String = "event:/SX/Plr/Weapons/sx_uni_plr_car_poison_explosion"
+var explosion_event_description: FmodEventDescription = null  # cached once: no path lookup per shot
 
 
 func _ready() -> void:
@@ -58,8 +58,14 @@ func _ready() -> void:
 	sprite_base_scale = poison_vial_sprite.scale
 	sprite_base_y = poison_vial_sprite.position.y
 	max_lvl = vial_data.max_level
-	explosion_sfx.stream = vial_data.weapon_sfx
 	damages = int(vial_data.dmg.get_value())
+	
+	# FMOD explosion sound: the path is checked once
+	if not explosion_event_path.is_empty():
+		if FmodServer.check_event_path(explosion_event_path):
+			explosion_event_description = FmodServer.get_event(explosion_event_path)
+		else:
+			push_warning("Poison vial: unknown FMOD event path '%s'" % explosion_event_path)
 
 	if flow_field == null:
 		push_warning("poison vial: no FlowFieldManager in group 'flow_field', landing spots are not checked")
@@ -181,11 +187,15 @@ func explosion()-> void:
 		if vial_data.status != EnemyManager.Status.NONE and "apply_status" in target:
 			target.apply_status(vial_data.status, vial_data.status_duration, vial_data.status_power * damage_multiplier)
 
-## The sound outlives the vial (freed on landing): moved to the world, freed once played
+## FMOD event at the explosion position, independent of this node (freed right after).
+## Released at once: FMOD destroys the instance when the sound has finished
 func _play_detached_sfx() -> void:
-	explosion_sfx.reparent(get_node("/root/World/VFX/Explosions"))
-	explosion_sfx.finished.connect(explosion_sfx.queue_free)
-	explosion_sfx.play()
+	if explosion_event_description == null:
+		return
+	var explosion_event: FmodEvent = FmodServer.create_event_instance_from_description(explosion_event_description)
+	explosion_event.set_2d_attributes(Transform2D(0.0, global_position))
+	explosion_event.start()
+	explosion_event.release()
 
 ## Poison puddle where the vial broke (scene not made yet: nothing while null)
 func _spawn_puddle() -> void:

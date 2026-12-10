@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://kc8u8rovj5ox"]
 
 [ext_resource type="Script" uid="uid://b4w306m6nlsvc" path="res://Resources/Scripts/weapon_data.gd" id="1_xa5hb"]
+[ext_resource type="Texture2D" uid="uid://danbtw2dt62wh" path="res://Assets/Léonce/HUD/Weapons/bat.png" id="2_xcjiq"]
 [ext_resource type="AudioStream" uid="uid://b4y6672sb30ve" path="res://Assets/Audio/SFX/Weapons/whoosh/whoosh1.mp3" id="3_qxs31"]
-[ext_resource type="Texture2D" uid="uid://ylvo2vm75nhr" path="res://Assets/weapons/bat.png" id="3_xa5hb"]
 [ext_resource type="AudioStream" uid="uid://ct31jha7cmuqv" path="res://Assets/Audio/SFX/Weapons/whoosh/whoosh2.mp3" id="4_up3sg"]
 [ext_resource type="AudioStream" uid="uid://booeo1e3h42f" path="res://Assets/Audio/SFX/Weapons/whoosh/whoosh3.mp3" id="5_nmfun"]
 
@@ -16,7 +16,7 @@ stream_2/stream = ExtResource("5_nmfun")
 script = ExtResource("1_xa5hb")
 weapon_ref = 10
 weapon_name = "Baseball bat"
-weapon_icon = ExtResource("3_xa5hb")
+weapon_icon = ExtResource("2_xcjiq")
 max_level = 35
 description = "hit enemies on car sides"
 type_2 = 6

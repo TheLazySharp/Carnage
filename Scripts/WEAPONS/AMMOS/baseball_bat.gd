@@ -19,10 +19,14 @@ class_name BaseballBat
 @export_group("JUICE")
 @export var punch_sfx_min_interval : float = 0.07  # real seconds
 @export var impact_count : int = 4
+@export var whoosh_event_path : String = "event:/SX/Plr/Weapons/sx_uni_plr_car_bat_whoosh"
+@export var punch_event_path : String = ""         # empty: the Godot PunchSFX placeholder plays instead
+
+var whoosh_event_description : FmodEventDescription = null  # cached once: no path lookup per swing
+var punch_event_description : FmodEventDescription = null
 
 
 @onready var punch_sfx: AudioStreamPlayer = $PunchSFX
-@onready var whoosh_sfx : AudioStreamPlayer = $WhooshSFX
 @onready var sprite : AnimatedSprite2D = $AnimatedSprite2D
 @onready var player : CharacterBody2D = $/root/World/Car
 @onready var impact_animation: AnimatedSprite2D = $ImpactAnimation
@@ -46,6 +50,8 @@ var impact_index : int = 0
 
 func _ready() -> void:
 	SignalManager.game_paused.connect(_on_game_paused)
+	whoosh_event_description = _get_event_description(whoosh_event_path)
+	punch_event_description = _get_event_description(punch_event_path)
 	sprite.hide()
 	sprite.animation_finished.connect(sprite.hide)
 	var reach : CircleShape2D = CircleShape2D.new()
@@ -99,7 +105,7 @@ func swing(animation_index : int, right_side : bool, rear : bool, damage : int) 
 	sprite.show()
 	sprite.stop()
 	sprite.play(animation_name)
-	whoosh_sfx.play()
+	_play_one_shot(whoosh_event_description)
 	swinging = true
 	# First hit on the first frame: the drawing starts with the stroke
 	_update_sweep()
@@ -164,13 +170,17 @@ func _hit_swept(from_degrees : float, to_degrees : float) -> void:
 	if hit_count > 0:
 		_play_punch()
 
-## Rate limited in real time: the hit stop slows the game clock, not the sound
+## Rate limited in real time: the hit stop slows the game clock, not the sound.
+## FMOD event when its path is set, Godot PunchSFX placeholder otherwise
 func _play_punch() -> void:
 	var now : float = Time.get_ticks_msec() / 1000.0
 	if now - last_punch_time < punch_sfx_min_interval:
 		return
 	last_punch_time = now
-	punch_sfx.play()
+	if punch_event_description != null:
+		_play_one_shot(punch_event_description)
+	else:
+		punch_sfx.play()
 
 
 ## The oldest star of the pool, restarted on the hit enemy
@@ -198,3 +208,18 @@ func _on_game_paused(game_on_pause : bool) -> void:
 		sprite.pause()
 	elif swinging:
 		sprite.play()
+
+## Event description for a path, or null when the path is empty or unknown
+func _get_event_description(event_path : String) -> FmodEventDescription:
+	if event_path.is_empty():
+		return null
+	if not FmodServer.check_event_path(event_path):
+		push_warning("BaseballBat: unknown FMOD event path '%s'" % event_path)
+		return null
+	return FmodServer.get_event(event_path)
+
+
+## FMOD one-shot from a cached description, attached to the bat (follows the car)
+func _play_one_shot(event_description : FmodEventDescription) -> void:
+	if event_description != null:
+		FmodServer.play_one_shot_using_event_description_attached(event_description, self)

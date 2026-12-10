@@ -9,12 +9,12 @@ var game_paused:=false
 var cool_down_upgrade : float
 @onready var car : CharacterBody2D = $"/root/World/Car"
 
-@onready var grenade_launch_sfx: AudioStreamPlayer2D = $GrenadeLaunchSFX
 
 # ---- MANEUVER-DRIVEN FIRE -----
 @export var auto_fire: bool = false   # legacy cooldown throws in random directions
 @export var sfx_min_interval: float = 0.12  # one launch sound at most every N seconds
-@export var sfx_polyphony: int = 3          # overlapping launch sounds before the oldest is cut
+@export var shot_event_path: String = "event:/SX/Plr/Weapons/sx_uni_plr_car_saw_rotating"
+var shot_event_description: FmodEventDescription = null  # cached once: no path lookup per shot
 
 var combo_multiplier: float = 1.0
 var salvo: ManeuverSalvo = ManeuverSalvo.new()
@@ -27,9 +27,12 @@ func _ready() -> void:
 	SignalManager.maneuver_salvo_repeated.connect(_on_maneuver_performed)
 
 	cool_down.wait_time = grenade_belt_data.base_cool_down
-	grenade_launch_sfx.stream = grenade_belt_data.weapon_sfx
-	# Several launch sounds can overlap instead of cutting each other
-	grenade_launch_sfx.max_polyphony = sfx_polyphony
+	# FMOD shot sound: the event description is cached once
+	if not shot_event_path.is_empty():
+		if FmodServer.check_event_path(shot_event_path):
+			shot_event_description = FmodServer.get_event(shot_event_path)
+		else:
+			push_warning("grenade belt: unknown FMOD event path '%s'" % shot_event_path)
 
 	cool_down.wait_time = grenade_belt_data.cool_down.get_value()
 	grenade_belt_data.cool_down.stat_adjusted.connect(_on_cool_down_modified)
@@ -78,7 +81,7 @@ func _physics_process(delta: float) -> void:
 		grenade.launch_grenade(global_position, salvo.next_angle(), salvo.damage_multiplier)
 	# One sound per volley, not per grenade
 	if sfx_cooldown <= 0.0:
-		grenade_launch_sfx.play()
+		_play_launch_sound()
 		sfx_cooldown = sfx_min_interval
 
 
@@ -90,3 +93,8 @@ func _on_maneuver_performed(maneuver_type: ManeuverManager.Type, intensity: floa
 	if !grenade_belt_data.weapon_is_active or game_paused or LoadoutManager.get_weapon(maneuver_type) != grenade_belt_data:
 		return
 	salvo.start(grenade_belt_data, maneuver_type, intensity, drift_level, is_amplified, attack_angle, combo_multiplier)
+
+## FMOD one-shot from the cached description, attached to the weapon (follows the car)
+func _play_launch_sound() -> void:
+	if shot_event_description != null:
+		FmodServer.play_one_shot_using_event_description_attached(shot_event_description, self)

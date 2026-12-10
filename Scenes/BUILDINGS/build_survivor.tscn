@@ -838,7 +838,8 @@ offset_left = 18.0
 offset_top = 70.0
 offset_right = 175.0
 offset_bottom = 121.0
-text = "HELP ME !"
+text = "HELP 
+ME !"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("4_gn62t")

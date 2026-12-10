@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b4w306m6nlsvc" path="res://Resources/Scripts/weapon_data.gd" id="1_4e15k"]
 [ext_resource type="Resource" uid="uid://bla2di7wvuhnn" path="res://Resources/Weapons/Ammos/saw.tres" id="2_rwvnu"]
 [ext_resource type="PackedScene" uid="uid://dmpgkp1cor6kw" path="res://Scenes/WEAPONS/AMMOS/saw.tscn" id="3_v3rsq"]
-[ext_resource type="Texture2D" uid="uid://bruc8j13cgqpb" path="res://Assets/weapons/saws_carrier.png" id="4_orh3p"]
+[ext_resource type="Texture2D" uid="uid://kifnqxvh5akr" path="res://Assets/Léonce/HUD/Weapons/sawblade.png" id="4_rwvnu"]
 [ext_resource type="AudioStream" uid="uid://bawy3nrrngww" path="res://Assets/Audio/SFX/Weapons/saw/saw_1.mp3" id="5_fftuc"]
 [ext_resource type="AudioStream" uid="uid://cdpmyig7w087r" path="res://Assets/Audio/SFX/Weapons/saw/saw_2.mp3" id="6_ovyvm"]
 
@@ -16,7 +16,7 @@ stream_1/stream = ExtResource("6_ovyvm")
 script = ExtResource("1_4e15k")
 weapon_ref = 26
 weapon_name = "Saw carrier"
-weapon_icon = ExtResource("4_orh3p")
+weapon_icon = ExtResource("4_rwvnu")
 max_level = 35
 description = "Throw circular saw"
 type_2 = 3

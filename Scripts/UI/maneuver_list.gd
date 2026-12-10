@@ -6,10 +6,8 @@ extends Container
 
 @export var entry_labels: Array[Label] = []           # the maneuver lines, top (newest) to bottom
 @export_group("Style")
-@export var newest_color: Color = Color.WHITE
+@export var hud: BloodHud                             # owns the blue scale (multiplier bar colors)
 @export var newest_font_size: int = 0                 # 0 = keep the scene font size
-@export var second_color: Color = Color(1.0, 0.55, 0.1)   # line 2: start of the gradient
-@export var oldest_color: Color = Color(1.0, 0.85, 0.1)   # last line: end of the gradient (yellow)
 @export_range(0.0, 1.0) var oldest_alpha: float = 0.35    # opacity of the last line (the newest is opaque)
 @export var locked_color: Color = Color(0.55, 0.55, 0.55)
 @export_group("Timing")
@@ -33,17 +31,20 @@ func _ready() -> void:
 	entry_texts.resize(entry_count)
 	entry_locked.resize(entry_count)
 	entry_locked.fill(false)
-	# Fixed style per slot, computed once: color gradient toward yellow, rising transparency
+	# Newest line: max color. Older lines: blue scale from brightest to darkest,
+	# evenly picked when there are fewer lines than colors
+	var blue_scale: PackedColorArray = hud.get_blue_scale() if hud != null else PackedColorArray([Color.WHITE])
 	for slot_index: int in entry_count:
 		var label: Label = entry_labels[slot_index]
 		var depth_ratio: float = float(slot_index) / float(maxi(entry_count - 1, 1))
 		if slot_index == 0:
-			slot_colors[slot_index] = newest_color
+			slot_colors[slot_index] = hud.color_max if hud != null else Color.WHITE
 			if newest_font_size > 0:
 				label.add_theme_font_size_override("font_size", newest_font_size)
 		else:
 			var gradient_ratio: float = float(slot_index - 1) / float(maxi(entry_count - 2, 1))
-			slot_colors[slot_index] = second_color.lerp(oldest_color, gradient_ratio)
+			var scale_index: int = blue_scale.size() - 1 - roundi(gradient_ratio * (blue_scale.size() - 1))
+			slot_colors[slot_index] = blue_scale[scale_index]
 		label.modulate.a = lerpf(1.0, oldest_alpha, depth_ratio)
 		label.pivot_offset_ratio = Vector2(0.5, 0.5)  # the pop grows from the centre, whatever the text length
 		label.visible = false

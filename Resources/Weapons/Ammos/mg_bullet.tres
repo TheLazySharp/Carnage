@@ -1,13 +1,13 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://tmw3kk1tg1re"]
 
 [ext_resource type="Script" uid="uid://b4w306m6nlsvc" path="res://Resources/Scripts/weapon_data.gd" id="1_mcb0t"]
-[ext_resource type="Texture2D" uid="uid://dld63d0r7lmc8" path="res://Assets/weapons/long_bullet.png" id="2_mcb0t"]
+[ext_resource type="Texture2D" uid="uid://hqk8s4nhxr0u" path="res://Assets/Léonce/HUD/Weapons/minigun.png" id="2_p5mt2"]
 
 [resource]
 script = ExtResource("1_mcb0t")
 weapon_ref = 7
 weapon_name = "MG bullet"
-weapon_icon = ExtResource("2_mcb0t")
+weapon_icon = ExtResource("2_p5mt2")
 max_level = 10
 type_1 = 6
 type_2 = 6

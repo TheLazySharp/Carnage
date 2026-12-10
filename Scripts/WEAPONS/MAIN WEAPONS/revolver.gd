@@ -9,12 +9,13 @@ var fire_rate_upgrade : float
 @onready var fire_point: Marker2D = $FirePoint
 @onready var car: CharacterBody2D = $/root/World/Car
 @onready var fire_range: CollisionShape2D = $FireRange/FireRangeShape
-@onready var shot_sfx: AudioStreamPlayer2D = $ShotSFX
+
 
 # ---- MANEUVER-DRIVEN FIRE -----
 @export var auto_fire: bool = false   # legacy auto-targeting (off: fire on maneuvers only)
 @export var sfx_min_interval: float = 0.1   # one shot sound at most every N seconds
-@export var sfx_polyphony: int = 4          # overlapping shot sounds before the oldest is cut
+@export var shot_event_path: String = "event:/SX/Plr/Weapons/sx_uni_plr_car_revolver_shot"
+var shot_event_description: FmodEventDescription = null  # cached once: no path lookup per shot
 
 @export var critical_multiplier: float = 2.0
 @export var muzzle_flash_count: int = 3
@@ -60,8 +61,12 @@ func _ready() -> void:
 	SignalManager.combo_changed.connect(_on_combo_changed)
 	SignalManager.maneuver_salvo_repeated.connect(_on_maneuver_performed)
 
-	shot_sfx.stream = revolver_data.weapon_sfx
-	shot_sfx.max_polyphony = sfx_polyphony
+	# FMOD shot sound: the event description is cached once
+	if not shot_event_path.is_empty():
+		if FmodServer.check_event_path(shot_event_path):
+			shot_event_description = FmodServer.get_event(shot_event_path)
+		else:
+			push_warning("Revolver: unknown FMOD event path '%s'" % shot_event_path)
 	fire_rate.wait_time = revolver_data.base_fire_rate
 	max_lvl = revolver_data.max_level
 	
@@ -100,7 +105,7 @@ func _physics_process(delta: float) -> void:
 		shots_left -= 1
 		shot_timer += shot_interval
 		if sfx_cooldown <= 0.0:
-			shot_sfx.play()
+			_play_shot_sound()
 			sfx_cooldown = sfx_min_interval
 
 func shoot_from_pool()-> void :
@@ -124,7 +129,7 @@ func shoot_from_pool()-> void :
 				var bullet2 : AmmoREV = get_bullet_from_pool()
 				bullet2.fire(parallel_origin,dir,angle)
 		_play_muzzle_flash(fire_point.global_position, angle)
-		shot_sfx.play()
+		_play_shot_sound()
 		
 
 func _on_fire_rate_timeout() -> void:
@@ -283,3 +288,8 @@ func _play_muzzle_flash(start_position: Vector2, angle: float) -> void:
 	var muzzle_flash: MuzzleFlashVFX = muzzle_flashes[muzzle_flash_index]
 	muzzle_flash_index = (muzzle_flash_index + 1) % muzzle_flashes.size()
 	muzzle_flash.activate(start_position, angle)
+
+## FMOD one-shot from the cached description, attached to the weapon (follows the car)
+func _play_shot_sound() -> void:
+	if shot_event_description != null:
+		FmodServer.play_one_shot_using_event_description_attached(shot_event_description, self)

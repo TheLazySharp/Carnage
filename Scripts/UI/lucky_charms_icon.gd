@@ -1,8 +1,7 @@
 extends TextureRect
 
 var i : int
-@onready var panel: Panel = $".."
-
+@onready var panel: Control = $".."
 
 func _ready() -> void:
 	i = int(panel.name)

@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b4w306m6nlsvc" path="res://Resources/Scripts/weapon_data.gd" id="1_27q37"]
 [ext_resource type="Resource" uid="uid://bp0x5m5caby4l" path="res://Resources/Weapons/Ammos/grenade.tres" id="2_27q37"]
-[ext_resource type="Texture2D" uid="uid://c6dg5y574fd6i" path="res://Assets/weapons/grenade_belt.png" id="4_oyn8n"]
+[ext_resource type="Texture2D" uid="uid://cmtu5mlcqi5ga" path="res://Assets/Léonce/HUD/Weapons/grenade.png" id="3_23uq5"]
 [ext_resource type="AudioStream" uid="uid://c1eaahubfa6id" path="res://Assets/Audio/SFX/Weapons/launcher.mp3" id="5_ethcs"]
 
 [sub_resource type="Resource" id="Resource_23uq5"]
@@ -16,7 +16,7 @@ stream_0/stream = ExtResource("5_ethcs")
 script = ExtResource("1_27q37")
 weapon_ref = 24
 weapon_name = "Grenade belt"
-weapon_icon = ExtResource("4_oyn8n")
+weapon_icon = ExtResource("3_23uq5")
 max_level = 35
 description = "Throw randomly a grenade"
 type_1 = 2

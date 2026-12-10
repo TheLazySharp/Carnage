@@ -6,5 +6,3 @@
 [node name="SawCarrier" type="Node2D" unique_id=1646551024]
 script = ExtResource("1_qc6h5")
 carrier_data = ExtResource("2_mrr6u")
-
-[node name="SawLaunchSFX" type="AudioStreamPlayer2D" parent="." unique_id=1011108374]

@@ -13,16 +13,28 @@ class_name UltimateManager
 var charge: float = 0.0  # 0..1, ready at 1
 var combo_multiplier: float = 1.0
 var game_paused: bool = false
-var gauge: ProgressBar = null
+@export var ult_ready_animation: StringName = &"ult_rdy"  # loops while the gauge is full
+@export var ult_ready_event_path: String = ""               # FMOD event started when the gauge gets full, stopped otherwise (empty = no sound)
+
+const FMOD_STOP_ALLOW_FADEOUT: int = 0  # FMOD_STUDIO_STOP_ALLOWFADEOUT: lets the event play its fade-out
+var ult_ready_event: FmodEvent = null
+
+var gauge: TextureProgressBar = null
+var ult_ready_player: AnimationPlayer = null
+var is_ready_displayed: bool = false  # last ready state sent to the HUD
 
 
 func _ready() -> void:
-	gauge = get_node_or_null("../../CanvasLayer/HUD/Combos/UltimateGauge") as ProgressBar
+	# Found by group: the HUD layout can move it freely. Range (0..100) comes from the scene
+	gauge = get_tree().get_first_node_in_group(&"ultimate_gauge") as TextureProgressBar
 	if gauge != null:
-		gauge.min_value = 0.0
-		gauge.max_value = 1.0
-		gauge.step = 0.0
-		gauge.show_percentage = false
+		ult_ready_player = gauge.get_node_or_null("UltReadyTexture/AnimationPlayer") as AnimationPlayer
+	# One event instance, created once and restarted on each ready state
+	if not ult_ready_event_path.is_empty():
+		if FmodServer.check_event_path(ult_ready_event_path):
+			ult_ready_event = FmodServer.create_event_instance(ult_ready_event_path)
+		else:
+			push_warning("UltimateManager: unknown FMOD event path '%s'" % ult_ready_event_path)
 	charge = 1.0 if start_charged else 0.0
 	SignalManager.maneuver_performed.connect(_on_maneuver_performed)
 	SignalManager.combo_changed.connect(_on_combo_changed)
@@ -67,5 +79,34 @@ func _on_game_paused(game_on_pause: bool) -> void:
 
 
 func _update_gauge() -> void:
-	if gauge != null:
-		gauge.value = charge
+	if gauge == null:
+		return
+	# charge is 0..1, the gauge range comes from the scene (0..100)
+	gauge.value = lerpf(gauge.min_value, gauge.max_value, charge)
+	var is_ready: bool = charge >= 1.0
+	if is_ready != is_ready_displayed:
+		is_ready_displayed = is_ready
+		_on_ready_state_changed(is_ready)
+
+
+## "ULT RDY": ult_ready loops and the FMOD event plays while the gauge is full, both stop otherwise
+func _on_ready_state_changed(is_ready: bool) -> void:
+	if ult_ready_event != null:
+		if is_ready:
+			ult_ready_event.start()
+		else:
+			ult_ready_event.stop(FMOD_STOP_ALLOW_FADEOUT)
+	if ult_ready_player == null or not ult_ready_player.has_animation(ult_ready_animation):
+		print("ultimate manager : ",ult_ready_animation)
+		print("ultimate manager : ",ult_ready_player)
+		return
+	if is_ready:
+		ult_ready_player.play(ult_ready_animation)
+	else:
+		ult_ready_player.stop()
+		
+func _exit_tree() -> void:
+	if ult_ready_event != null:
+		ult_ready_event.stop(FMOD_STOP_ALLOW_FADEOUT)
+		ult_ready_event.release()
+		ult_ready_event = null

@@ -5,7 +5,6 @@ const SAW = preload("uid://dmpgkp1cor6kw")
 
 @export var arc_radius : float = 30.0     # distance of the saws from the launcher
 @export var ring_center_offset : Vector2 = Vector2(0.0, 20.0)  # ring center, in launcher local space (follows the car rotation)
-@onready var saw_launch_sfx: AudioStreamPlayer2D = $SawLaunchSFX
 @onready var car : CharacterBody2D = $"/root/World/Car"
 var last_sfx_time : float = -1000.0
 @onready var bullets_container : Node = $"/root/World/Bullets"
@@ -16,7 +15,8 @@ var saw_pool : Array[Node2D] = []
 # ---- MANEUVER-DRIVEN FIRE -----
 @export var auto_fire: bool = false   # legacy auto-targeting bursts (off: fire on maneuvers only)
 @export var sfx_min_interval: float = 0.08  # one shot sound at most every N seconds (no buzz)
-@export var sfx_polyphony: int = 4          # overlapping shot sounds before the oldest is cut
+@export var shot_event_path: String = "event:/SX/Plr/Weapons/sx_uni_plr_car_saw_rotating"
+var shot_event_description: FmodEventDescription = null  # cached once: no path lookup per shot
 
 var combo_multiplier : float = 1.0
 var game_paused : bool = false
@@ -27,9 +27,12 @@ func _ready() -> void:
 	SignalManager.combo_changed.connect(_on_combo_changed)
 	SignalManager.maneuver_salvo_repeated.connect(_on_maneuver_performed)
 
-	saw_launch_sfx.stream = carrier_data.weapon_sfx
-	# Several shot sounds can overlap instead of cutting each other
-	saw_launch_sfx.max_polyphony = sfx_polyphony
+	# FMOD shot sound: the event description is cached once
+	if not shot_event_path.is_empty():
+		if FmodServer.check_event_path(shot_event_path):
+			shot_event_description = FmodServer.get_event(shot_event_path)
+		else:
+			push_warning("Revolver: unknown FMOD event path '%s'" % shot_event_path)
 	
 	_create_saws(pool_size)
 
@@ -80,4 +83,10 @@ func _play_launch_sfx() -> void:
 	if now - last_sfx_time < sfx_min_interval:
 		return
 	last_sfx_time = now
-	saw_launch_sfx.play()
+	_play_launch_sound()
+
+
+## FMOD one-shot from the cached description, attached to the weapon (follows the car)
+func _play_launch_sound() -> void:
+	if shot_event_description != null:
+		FmodServer.play_one_shot_using_event_description_attached(shot_event_description, self)

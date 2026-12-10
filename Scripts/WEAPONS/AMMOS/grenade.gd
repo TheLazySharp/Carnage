@@ -48,19 +48,27 @@ var damage_multiplier : float = 1.0  # set by the launcher (combo)
 var targets: Array[Node2D]
 
 @onready var flow_field: FlowFieldManager = $/root/World/FlowFieldManager
-@onready var explosion_sfx: AudioStreamPlayer = $ExplosionSFX
 @onready var explosion_shape: CollisionShape2D = $ExplosionArea/ExplosionShape
 @onready var camera_2d: Camera2D = $/root/World/Car/Camera2D
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite
 @onready var grenade_pin: CPUParticles2D = $GrenadePin
+
+@export var explosion_event_path: String = "event:/SX/Plr/Weapons/sx_uni_plr_car_grenade_explosion"
+var explosion_event_description: FmodEventDescription = null  # cached once: no path lookup per shot
 
 
 func _ready() -> void:
 	SignalManager.game_paused.connect(_on_game_paused)
 	sprite_base_scale = animated_sprite.scale
 	max_lvl = grenade_data.max_level
-	explosion_sfx.stream = grenade_data.weapon_sfx
 	damages = int(grenade_data.dmg.get_value())
+
+	# FMOD explosion sound: the path is checked once
+	if not explosion_event_path.is_empty():
+		if FmodServer.check_event_path(explosion_event_path):
+			explosion_event_description = FmodServer.get_event(explosion_event_path)
+		else:
+			push_warning("grenade : unknown FMOD event path '%s'" % explosion_event_path)
 
 	if flow_field == null:
 		push_warning("Grenade: no FlowFieldManager in group 'flow_field', landing spots are not checked")
@@ -69,7 +77,6 @@ func _ready() -> void:
 	if can_launch:
 		can_launch = false
 		start_flight()
-
 
 ## Called by the launcher. from_pos is the car global_position.
 ## p_throw_angle: world direction of a directed throw (NAN = random direction)
@@ -182,7 +189,7 @@ func explosion()-> void:
 	new_explosion.global_position = self.global_position
 	get_node("/root/World/VFX/Explosions").add_child(new_explosion)
 	
-	explosion_sfx.play()
+	_play_explosion_sound()
 	camera_2d.screen_shake(8,0.5)
 	
 	var dealt : int = roundi(grenade_data.dmg.get_value() * damage_multiplier)
@@ -196,6 +203,8 @@ func explosion()-> void:
 
 			elif targets[i].is_in_group("explosives") and "chain_explosion" in targets[i]:
 				targets[i].chain_explosion(self)
+	targets.clear()
+	queue_free()
 
 
 func chain_explosion(from_mine : Node2D) -> void:
@@ -243,7 +252,12 @@ func _on_explosion_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_
 		targets.append(area.get_parent())
 
 
-func _on_explosion_sfx_finished() -> void:
-	targets.clear()
-	expl_limitor = 0
-	self.queue_free()
+## FMOD event at the explosion position, independent of this node (freed right after).
+## Released at once: FMOD destroys the instance when the sound has finished
+func _play_explosion_sound() -> void:
+	if explosion_event_description == null:
+		return
+	var explosion_event: FmodEvent = FmodServer.create_event_instance_from_description(explosion_event_description)
+	explosion_event.set_2d_attributes(Transform2D(0.0, global_position))
+	explosion_event.start()
+	explosion_event.release()

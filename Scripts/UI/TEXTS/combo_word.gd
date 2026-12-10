@@ -4,7 +4,8 @@ extends GuiCombo
 
 var shader_material: ShaderMaterial = null
 var current_fill: float = -1.0  # last value sent to the shader (avoids redundant updates)
-
+@export var hud: BloodHud                      # owns the blue scale (multiplier bar colors)
+var current_segment: int = -1                  # last segment whose color was sent to the shader
 
 func _ready() -> void:
 	super()  # font, size, color and outline from FontManager
@@ -35,3 +36,10 @@ func _update_text_bounds() -> void:
 			text_start_x = size.x - text_width
 	shader_material.set_shader_parameter(&"text_start_x", text_start_x)
 	shader_material.set_shader_parameter(&"text_width", maxf(text_width, 1.0))
+
+## Fill color = color of the multiplier bar segment being filled
+func set_segment(segment_number: int) -> void:
+	if segment_number == current_segment or hud == null:
+		return
+	current_segment = segment_number
+	shader_material.set_shader_parameter(&"fill_color", hud.get_segment_color(segment_number))

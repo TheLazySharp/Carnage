@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://c5l0xm4m5tt65"]
 
 [ext_resource type="Script" uid="uid://b4w306m6nlsvc" path="res://Resources/Scripts/weapon_data.gd" id="1_h4agg"]
-[ext_resource type="Texture2D" uid="uid://hi7u0rqjoil8" path="res://Assets/weapons/Flamer.png" id="2_hu2li"]
+[ext_resource type="Texture2D" uid="uid://cewexxortmd3a" path="res://Assets/Léonce/HUD/Weapons/flamethrower.png" id="2_ftdy4"]
 [ext_resource type="AudioStream" uid="uid://cyrjmjhgu2sdi" path="res://Assets/Audio/SFX/Weapons/Flamer.mp3" id="3_rqr78"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pwes4"]
@@ -12,7 +12,7 @@ stream_0/stream = ExtResource("3_rqr78")
 script = ExtResource("1_h4agg")
 weapon_ref = 9
 weapon_name = "Flame"
-weapon_icon = ExtResource("2_hu2li")
+weapon_icon = ExtResource("2_ftdy4")
 max_level = 35
 type_1 = 5
 type_2 = 6

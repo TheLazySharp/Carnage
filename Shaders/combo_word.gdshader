@@ -7,8 +7,8 @@ uniform float text_start_x = 0.0;
 uniform float text_width = 1.0;
 // Tint of the unfilled part (multiplies the font color)
 uniform vec4 base_tint : source_color = vec4(1.0);
-// Fill tint read at fill_ratio: the color evolves as the word fills
-uniform sampler2D fill_gradient : source_color, hint_default_white, filter_linear, repeat_disable;
+// Tint of the filled part: color of the multiplier bar segment being filled, set by ComboWord
+uniform vec4 fill_color : source_color = vec4(1.0);
 
 varying float local_x;
 
@@ -21,7 +21,6 @@ void fragment() {
 	float fill_edge_x = text_start_x + text_width * fill_ratio;
 	// Hard edge, and nothing filled at 0
 	float is_filled = step(local_x, fill_edge_x) * step(0.0001, fill_ratio);
-	vec4 fill_tint = texture(fill_gradient, vec2(fill_ratio, 0.5));
 	// COLOR already holds font color * glyph texture: multiplying keeps the outline dark
-	COLOR *= mix(base_tint, fill_tint, is_filled);
+	COLOR *= mix(base_tint, fill_color, is_filled);
 }

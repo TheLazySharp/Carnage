@@ -383,7 +383,7 @@ scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_42lo8")
 animation = &"moving"
 
-[node name="CodecLine" type="Control" parent="CanvasLayer" unique_id=275921967 node_paths=PackedStringArray("portrait", "name_label", "line_label", "rescue_sfx")]
+[node name="CodecLine" type="Control" parent="CanvasLayer" unique_id=275921967 node_paths=PackedStringArray("portrait", "name_label", "line_label")]
 layout_mode = 3
 anchors_preset = 5
 anchor_left = 0.5
@@ -397,7 +397,6 @@ script = ExtResource("17_2jlsx")
 portrait = NodePath("Portrait")
 name_label = NodePath("Name")
 line_label = NodePath("Line")
-rescue_sfx = NodePath("RescueSfx")
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer/CodecLine" unique_id=556189233]
 layout_mode = 1
@@ -445,8 +444,6 @@ offset_right = 387.0
 offset_bottom = 77.0
 text = "Nice ride. Smells like death."
 script = ExtResource("19_ow65e")
-
-[node name="RescueSfx" type="AudioStreamPlayer" parent="CanvasLayer/CodecLine" unique_id=826454524]
 
 [node name="HordeOutline" type="Node2D" parent="." unique_id=200299998]
 z_index = 10

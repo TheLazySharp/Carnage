@@ -15,10 +15,12 @@ var damage_multiplier : float = 1.0  # set by the launcher (combo)
 var sprite_base_scale : Vector2 = Vector2.ONE  # the flight scales the sprite only, never the areas
 
 @onready var animation_mine: AnimatedSprite2D = $AnimationMine
-@onready var explosion_sfx: AudioStreamPlayer = $ExplosionSFX
 @onready var explosion_area: Area2D = $ExplosionArea
 @onready var camera_2d: Camera2D = $/root/World/Car/Camera2D
 @onready var trigger_area: Area2D = $TriggerArea
+
+@export var explosion_event_path: String = "event:/SX/Plr/Weapons/sx_uni_plr_car_dynamite_explosion"
+var explosion_event_description: FmodEventDescription = null  # cached once: no path lookup per shot
 
 var game_paused : bool = false
 
@@ -27,7 +29,13 @@ func _ready() -> void:
 	SignalManager.game_paused.connect(_on_game_paused)
 
 	max_lvl = mine_data.max_level
-	explosion_sfx.stream = mine_data.weapon_sfx
+	
+	# FMOD explosion sound: the path is checked once
+	if not explosion_event_path.is_empty():
+		if FmodServer.check_event_path(explosion_event_path):
+			explosion_event_description = FmodServer.get_event(explosion_event_path)
+		else:
+			push_warning("landmine: unknown FMOD event path '%s'" % explosion_event_path)
 	
 	damages = int(mine_data.dmg.get_value())
 	sprite_base_scale = animation_mine.scale
@@ -83,10 +91,9 @@ func explosion()-> void:
 	explosion_area.set_deferred("monitoring", false)
 	explosion_area.set_deferred("monitorable", false)
 
-	if explosion_sfx.stream == null:
-		queue_free()
-		return
-	explosion_sfx.play()
+	# The FMOD sound lives on its own: the mine can go now
+	_play_explosion_sound()
+	queue_free()
 
 
 func chain_explosion(from_mine : Node2D) -> void:
@@ -129,5 +136,12 @@ func _on_explosion_area_exited(area: Area2D) -> void:
 					targets.remove_at(i)
 
 
-func _on_explosion_sfx_finished() -> void:
-	queue_free()
+## FMOD event at the explosion position, independent of this node (freed right after).
+## Released at once: FMOD destroys the instance when the sound has finished
+func _play_explosion_sound() -> void:
+	if explosion_event_description == null:
+		return
+	var explosion_event: FmodEvent = FmodServer.create_event_instance_from_description(explosion_event_description)
+	explosion_event.set_2d_attributes(Transform2D(0.0, global_position))
+	explosion_event.start()
+	explosion_event.release()

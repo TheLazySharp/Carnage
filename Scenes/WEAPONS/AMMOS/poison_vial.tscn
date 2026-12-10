@@ -294,9 +294,6 @@ texture = ExtResource("2_tgas8")
 lifetime = 0.31
 process_material = SubResource("ParticleProcessMaterial_sbrmc")
 
-[node name="ExplosionSFX" type="AudioStreamPlayer" parent="." unique_id=217084418]
-bus = &"Weapons"
-
 [node name="ExplosionArea" type="Area2D" parent="." unique_id=500087504 groups=["explosives"]]
 collision_layer = 1024
 collision_mask = 2
