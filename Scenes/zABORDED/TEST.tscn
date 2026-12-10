@@ -181,6 +181,8 @@
 [ext_resource type="Texture2D" uid="uid://doli7tlek85ix" path="res://Assets/Léonce/VFX/Smoke/particles_misc01.png" id="148_at31f"]
 [ext_resource type="Texture2D" uid="uid://ct7nbddk1bwct" path="res://Assets/Léonce/VFX/poison_vial.png" id="149_5du53"]
 [ext_resource type="Script" uid="uid://cgtx0miqnk4mx" path="res://Scenes/zABORDED/damage_number_spawner.gd" id="174_sj0kx"]
+[ext_resource type="Texture2D" uid="uid://d02snbx2o0rdo" path="res://Assets/Léonce/Pickups/healthpack.png" id="182_qutac"]
+[ext_resource type="Texture2D" uid="uid://buhi8jwr0oafm" path="res://Assets/Léonce/Pickups/healthpack_shadow.png" id="183_kdh3o"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gc67n"]
 atlas = ExtResource("5_rp7bd")
@@ -5497,6 +5499,92 @@ turbulence_noise_scale = 3.19
 offsets = PackedFloat32Array(0.1919192, 0.6666667)
 colors = PackedColorArray(0.9, 0.615, 0, 1, 1, 1, 1, 0)
 
+[sub_resource type="Animation" id="Animation_xr0a0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Healthpack Shadow:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_f8r0f"]
+resource_name = "healthpack"
+length = 1.8
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.3, 0.40000004, 0.5, 0.6, 0.70000005, 0.8000001, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4000001, 1.5, 1.6, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Healthpack Shadow:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.10000001, 0.20000002, 0.3, 0.40000004, 0.5, 0.6, 0.70000005, 0.8000001, 0.90000004, 1, 1.1, 1.2, 1.3000001, 1.4000001, 1.5, 1.6000001, 1.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5, 0, 1, 2, 3, 4, 5]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.40000004, 0.8000001, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, -2), Vector2(0, 0), Vector2(0, -2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ijoew"]
+_data = {
+&"RESET": SubResource("Animation_xr0a0"),
+&"healthpack": SubResource("Animation_f8r0f")
+}
+
 [node name="Node2D" type="Node2D" unique_id=283109215]
 
 [node name="TextureSlicer" type="Node2D" parent="." unique_id=142767713]
@@ -9271,3 +9359,23 @@ end_drop = 1.0
 spread = 2.0
 pop_scale = 1.5
 color_over_time = SubResource("Gradient_a7cj8")
+
+[node name="Healthpack" type="Node2D" parent="." unique_id=1914680683]
+position = Vector2(2008, 1161)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Healthpack" unique_id=1972688577]
+root_node = NodePath("../Healthpack")
+libraries/ = SubResource("AnimationLibrary_ijoew")
+autoplay = &"healthpack"
+
+[node name="Healthpack" type="Sprite2D" parent="Healthpack" unique_id=1584424898]
+z_index = 10
+texture = ExtResource("182_qutac")
+hframes = 6
+
+[node name="Healthpack Shadow" type="Sprite2D" parent="Healthpack/Healthpack" unique_id=1969058523]
+self_modulate = Color(0, 0, 0, 0.7372549)
+z_index = -1
+position = Vector2(1, 1)
+texture = ExtResource("183_kdh3o")
+hframes = 6
