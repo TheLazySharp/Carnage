@@ -181,8 +181,13 @@
 [ext_resource type="Texture2D" uid="uid://doli7tlek85ix" path="res://Assets/Léonce/VFX/Smoke/particles_misc01.png" id="148_at31f"]
 [ext_resource type="Texture2D" uid="uid://ct7nbddk1bwct" path="res://Assets/Léonce/VFX/poison_vial.png" id="149_5du53"]
 [ext_resource type="Script" uid="uid://cgtx0miqnk4mx" path="res://Scenes/zABORDED/damage_number_spawner.gd" id="174_sj0kx"]
+[ext_resource type="Texture2D" uid="uid://f5ktrcq3qu2c" path="res://Assets/Léonce/VFX/freeze_shatter_particles.png" id="182_f8r0f"]
 [ext_resource type="Texture2D" uid="uid://d02snbx2o0rdo" path="res://Assets/Léonce/Pickups/healthpack.png" id="182_qutac"]
+[ext_resource type="Texture2D" uid="uid://defse7ie32o1v" path="res://Assets/Léonce/VFX/freeze_crystals_under.png" id="183_ijoew"]
 [ext_resource type="Texture2D" uid="uid://buhi8jwr0oafm" path="res://Assets/Léonce/Pickups/healthpack_shadow.png" id="183_kdh3o"]
+[ext_resource type="Texture2D" uid="uid://dysbn0k5y4tta" path="res://Assets/Léonce/VFX/freeze_break_particles.png" id="184_ihvxr"]
+[ext_resource type="Texture2D" uid="uid://b0gmule1lrcud" path="res://Assets/Léonce/VFX/freeze_crystals_over.png" id="185_io244"]
+[ext_resource type="Texture2D" uid="uid://bh0407ivvtunt" path="res://Assets/Léonce/Pickups/freeze_pickup.png" id="188_ny77w"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gc67n"]
 atlas = ExtResource("5_rp7bd")
@@ -5499,6 +5504,51 @@ turbulence_noise_scale = 3.19
 offsets = PackedFloat32Array(0.1919192, 0.6666667)
 colors = PackedColorArray(0.9, 0.615, 0, 1, 1, 1, 1, 0)
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_881lp"]
+particles_animation = true
+particles_anim_h_frames = 10
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_1xj8r"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.7, 1), 0.0, 0.0, 0, 0, Vector2(0.9719625, 0), -2.8190637, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_tyiq4"]
+curve = SubResource("Curve_1xj8r")
+
+[sub_resource type="Gradient" id="Gradient_f1od2"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.005319149, 0.9468085)
+colors = PackedColorArray(0, 0, 0, 1, 0.6117647, 0.9019608, 0.92941177, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_nhvyv"]
+gradient = SubResource("Gradient_f1od2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r7ksg"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 1.0
+radial_velocity_min = 102.03998
+radial_velocity_max = 285.70996
+gravity = Vector3(0, 0, 0)
+color_initial_ramp = SubResource("GradientTexture1D_nhvyv")
+alpha_curve = SubResource("CurveTexture_tyiq4")
+anim_offset_max = 1.0
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.5
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_cbgfx"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_rrb4x"]
+offsets = PackedFloat32Array(0.6184211, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
 [sub_resource type="Animation" id="Animation_xr0a0"]
 length = 0.001
 tracks/0/type = "value"
@@ -5516,7 +5566,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Healthpack Shadow:frame")
+tracks/1/path = NodePath("Freeze Shadow:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -5538,6 +5588,34 @@ tracks/2/keys = {
 "values": [Vector2(0, 0)]
 }
 
+[sub_resource type="Animation" id="Animation_mxa5i"]
+resource_name = "freeze_pickup"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.20000002, 0.26666668, 0.33333334, 0.40000004, 0.4666667, 0.53333336, 0.6, 0.6666667, 0.73333335, 0.8000001, 0.86666673, 0.9333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Freeze Shadow:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.13333334, 0.20000002, 0.26666668, 0.33333334, 0.40000004, 0.4666667, 0.53333336, 0.6, 0.6666667, 0.73333335, 0.8000001, 0.86666673, 0.9333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+}
+
 [sub_resource type="Animation" id="Animation_f8r0f"]
 resource_name = "healthpack"
 length = 1.8
@@ -5557,7 +5635,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Healthpack Shadow:frame")
+tracks/1/path = NodePath("Freeze Shadow:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -5582,6 +5660,7 @@ tracks/2/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ijoew"]
 _data = {
 &"RESET": SubResource("Animation_xr0a0"),
+&"freeze_pickup": SubResource("Animation_mxa5i"),
 &"healthpack": SubResource("Animation_f8r0f")
 }
 
@@ -8666,7 +8745,7 @@ wear_lines = Array[ExtResource("74_5dgyk")]([SubResource("Resource_v1ttx")])
 stamp_color = Color(0.11995789, 0.12939501, 0.11681192, 0.654902)
 detail_color = Color(0.038397167, 0.038397167, 0.03839716, 1)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D2" unique_id=2033959910]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D2" unique_id=52524430]
 modulate = Color(0.21960784, 0.21960784, 0.21960784, 0.61960787)
 
 [node name="RoadBrushPath2D" type="Path2D" parent="Land_layers/Roads" unique_id=1520984235]
@@ -8699,10 +8778,10 @@ modulate = Color(0.10013283, 0.111220814, 0.100132935, 0.654902)
 [node name="DetailLayer" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=859240602]
 modulate = Color(0.654902, 0.654902, 0.654902, 0.039215688)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=1649640831]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=449845474]
 modulate = Color(0.1882353, 0.1882353, 0.1882353, 0.12941177)
 
-[node name="WearLine_1" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=982787455]
+[node name="WearLine_1" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=1093110789]
 modulate = Color(0.05490196, 0.05490196, 0.05490196, 0.20392157)
 
 [node name="RoadBrushPath2D3" parent="Land_layers/Roads" unique_id=1071800667 instance=ExtResource("83_3js2r")]
@@ -8719,7 +8798,7 @@ wear_lines = Array[ExtResource("74_5dgyk")]([SubResource("Resource_v1ttx")])
 stamp_color = Color(0.11995789, 0.12939501, 0.11681192, 0.654902)
 detail_color = Color(0.038397167, 0.038397167, 0.03839716, 1)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D3" unique_id=915517849]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D3" unique_id=625717430]
 modulate = Color(0.21960784, 0.21960784, 0.21960784, 0.61960787)
 
 [node name="Player" type="Node2D" parent="." unique_id=1892447495]
@@ -9360,22 +9439,116 @@ spread = 2.0
 pop_scale = 1.5
 color_over_time = SubResource("Gradient_a7cj8")
 
-[node name="Healthpack" type="Node2D" parent="." unique_id=1914680683]
+[node name="FreezePOC" type="Sprite2D" parent="." unique_id=1857964823]
+z_index = 4
+position = Vector2(2177, 1272)
+texture = ExtResource("140_bqj4u")
+hframes = 13
+vframes = 3
+frame = 13
+
+[node name="ShatterParticles" type="GPUParticles2D" parent="FreezePOC" unique_id=684759321]
+material = SubResource("CanvasItemMaterial_881lp")
+position = Vector2(-5, 0)
+emitting = false
+amount = 16
+texture = ExtResource("182_f8r0f")
+lifetime = 0.3
+one_shot = true
+explosiveness = 0.8
+process_material = SubResource("ParticleProcessMaterial_r7ksg")
+
+[node name="Crystals" type="Sprite2D" parent="FreezePOC" unique_id=496994840]
+self_modulate = Color(0.6117647, 0.9019608, 0.92941177, 1)
+z_index = -1
+position = Vector2(-13, -1)
+texture = ExtResource("183_ijoew")
+hframes = 10
+frame = 3
+
+[node name="BreakFreeParticles" type="CPUParticles2D" parent="FreezePOC/Crystals" unique_id=436331463]
+z_index = 8
+material = SubResource("CanvasItemMaterial_cbgfx")
+position = Vector2(2, 1)
+emitting = false
+amount = 4
+texture = ExtResource("184_ihvxr")
+lifetime = 0.25
+one_shot = true
+emission_shape = 1
+emission_sphere_radius = 13.0
+direction = Vector2(-1, 0)
+spread = 20.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+linear_accel_max = 100.0
+damping_min = 40.0
+damping_max = 70.0
+color = Color(0.6117647, 0.9019608, 0.92941177, 1)
+color_ramp = SubResource("Gradient_rrb4x")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+
+[node name="Sprite2D" type="Sprite2D" parent="FreezePOC/Crystals" unique_id=1243499444]
+self_modulate = Color(0.6117647, 0.9019608, 0.92941177, 1)
+z_index = 5
+position = Vector2(7, -2)
+texture = ExtResource("185_io244")
+hframes = 3
+
+[node name="Sprite2D2" type="Sprite2D" parent="FreezePOC/Crystals" unique_id=115191767]
+self_modulate = Color(0.6117647, 0.9019608, 0.92941177, 1)
+z_index = 5
+position = Vector2(10, 5)
+texture = ExtResource("185_io244")
+hframes = 3
+frame = 1
+
+[node name="Sprite2D3" type="Sprite2D" parent="FreezePOC/Crystals" unique_id=775509884]
+self_modulate = Color(0.6117647, 0.9019608, 0.92941177, 1)
+z_index = 5
+position = Vector2(3, 5)
+texture = ExtResource("185_io244")
+hframes = 3
+frame = 2
+
+[node name="Healthpack Pickup" type="Node2D" parent="." unique_id=1914680683]
 position = Vector2(2008, 1161)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Healthpack" unique_id=1972688577]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Healthpack Pickup" unique_id=1972688577]
 root_node = NodePath("../Healthpack")
 libraries/ = SubResource("AnimationLibrary_ijoew")
 autoplay = &"healthpack"
 
-[node name="Healthpack" type="Sprite2D" parent="Healthpack" unique_id=1584424898]
+[node name="Healthpack" type="Sprite2D" parent="Healthpack Pickup" unique_id=1584424898]
 z_index = 10
 texture = ExtResource("182_qutac")
 hframes = 6
 
-[node name="Healthpack Shadow" type="Sprite2D" parent="Healthpack/Healthpack" unique_id=1969058523]
+[node name="Healthpack Shadow" type="Sprite2D" parent="Healthpack Pickup/Healthpack" unique_id=1969058523]
 self_modulate = Color(0, 0, 0, 0.7372549)
 z_index = -1
 position = Vector2(1, 1)
 texture = ExtResource("183_kdh3o")
 hframes = 6
+
+[node name="Freeze Pickup" type="Node2D" parent="." unique_id=1195318176]
+position = Vector2(1882, 1151)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Freeze Pickup" unique_id=1483630681]
+root_node = NodePath("../Freeze")
+libraries/ = SubResource("AnimationLibrary_ijoew")
+autoplay = &"freeze_pickup"
+
+[node name="Freeze" type="Sprite2D" parent="Freeze Pickup" unique_id=317728629]
+z_index = 10
+texture = ExtResource("188_ny77w")
+hframes = 15
+
+[node name="Freeze Shadow" type="Sprite2D" parent="Freeze Pickup/Freeze" unique_id=1265768575]
+self_modulate = Color(0, 0, 0, 0.7372549)
+z_index = -1
+position = Vector2(3, 3)
+texture = ExtResource("188_ny77w")
+hframes = 15
