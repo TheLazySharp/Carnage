@@ -95,6 +95,9 @@
 		<property name="length">
 			<value>2.3404375000000002</value>
 		</property>
+		<property name="pitch">
+			<value>-2.79999995</value>
+		</property>
 		<relationship name="modulators">
 			<destination>{af1616d0-682f-422e-9021-144ecd2a4eb6}</destination>
 			<destination>{5d5b99f2-0ec8-4406-abd0-9aecaa15ad45}</destination>

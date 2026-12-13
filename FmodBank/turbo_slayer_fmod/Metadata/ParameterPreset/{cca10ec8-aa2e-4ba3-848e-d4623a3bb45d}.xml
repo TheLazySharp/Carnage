@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{cca10ec8-aa2e-4ba3-848e-d4623a3bb45d}">
+		<property name="name">
+			<value>flamethrower</value>
+		</property>
+		<relationship name="folder">
+			<destination>{72a6a52d-2874-40e4-b238-7bba0dafd5d3}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{b9f87bf0-720e-49d5-aa89-98ef1d2fc1e8}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{b9f87bf0-720e-49d5-aa89-98ef1d2fc1e8}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

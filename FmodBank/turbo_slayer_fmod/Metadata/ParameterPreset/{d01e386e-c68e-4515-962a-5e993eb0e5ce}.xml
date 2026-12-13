@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{d01e386e-c68e-4515-962a-5e993eb0e5ce}">
+		<property name="name">
+			<value>Nitro</value>
+		</property>
+		<relationship name="folder">
+			<destination>{72a6a52d-2874-40e4-b238-7bba0dafd5d3}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{9baa9846-1411-49a3-89ff-d5415ed048ed}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{9baa9846-1411-49a3-89ff-d5415ed048ed}">
+		<property name="maximum">
+			<value>100</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>
