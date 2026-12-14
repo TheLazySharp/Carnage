@@ -13,7 +13,7 @@ var cool_down_upgrade : float
 # ---- MANEUVER-DRIVEN FIRE -----
 @export var auto_fire: bool = false   # legacy cooldown throws in random directions
 @export var sfx_min_interval: float = 0.12  # one launch sound at most every N seconds
-@export var shot_event_path: String = "event:/SX/Plr/Weapons/sx_uni_plr_car_saw_rotating"
+@export var shot_event_path: String = "event:/SX/Plr/Weapons/sx_uni_plr_grenade_launch"
 var shot_event_description: FmodEventDescription = null  # cached once: no path lookup per shot
 
 var combo_multiplier: float = 1.0

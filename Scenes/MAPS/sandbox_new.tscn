@@ -430,7 +430,7 @@ z_index = 10
 
 [node name="Horde" parent="Spawners" unique_id=898307467 instance=ExtResource("32_i6nq4")]
 position = Vector2(1646.9214, 226.07727)
-nb_horde = 12
+nb_horde = 10
 max_enemy_count = 30
 horde_radius_px = 64.0
 
@@ -461,8 +461,6 @@ position = Vector2(12.431885, 1852.4446)
 position = Vector2(18, 2141)
 
 [node name="SpawnerAuto" parent="Spawners" unique_id=210156015 instance=ExtResource("34_4v516")]
-is_active = false
-max_enemy_count = 100
 
 [node name="SpawnRate" parent="Spawners/SpawnerAuto" index="0" unique_id=2090149341]
 wait_time = 0.2
