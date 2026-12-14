@@ -34,10 +34,10 @@ var is_dashing : bool = false #overdrive charm use
 
 
 # ---------------- SFX (FMOD one-shots, paths copied from the Fmod Explorer) ----------------
-const DAMAGE_EVENT : String = "event:/REPLACE/damages"
+const DAMAGE_EVENT : String = "event:/SX/Plr/Car/sx_uni_plr_car_hit"
 const DEATH_EVENT : String = "event:/SX/Plr/Car/sx_uni_plr_car_explosion"
 const DRIFT_HIT_EVENT : String = "event:/SX/Npc/Zombie Colossal/sx_uni_npc_colossal_zombie_footsteps"
-const CAR_HIT_EVENT : String = "event:/SX/Npc/Zombie/sx_uni_npc_zombie_crushed"
+const CAR_HIT_EVENT : String = "event:/SX/Plr/Car/sx_uni_plr_car_hit"
 const AIR_THROW_EVENT : String = "event:/REPLACE/car_air_throw"
 const DRIFT_HIT_SFX_MIN_INTERVAL : float = 0.08  # several enemies in one swipe: one sound, not a buzz
 const DAMAGE_SFX_MIN_INTERVAL : float = 0.1      # stuck in a horde: a rhythm, not a buzz

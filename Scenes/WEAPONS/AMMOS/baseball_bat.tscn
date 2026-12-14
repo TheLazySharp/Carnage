@@ -6,9 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://nhgth4kt71xp" path="res://Assets/Léonce/VFX/batx2.png" id="7_5gfqc"]
 [ext_resource type="Texture2D" uid="uid://wihdyfi8ysdv" path="res://Assets/Léonce/VFX/batx3.png" id="8_d8yev"]
 [ext_resource type="Texture2D" uid="uid://8arpe48wnv3v" path="res://Assets/Léonce/VFX/batx4.png" id="9_d8yev"]
-[ext_resource type="AudioStream" uid="uid://srrrrde7rko6" path="res://Assets/Audio/SFX/Punches/punch_1.mp3" id="10_wnwlu"]
-[ext_resource type="AudioStream" uid="uid://bs5tthsudx3in" path="res://Assets/Audio/SFX/Punches/punch_2.mp3" id="11_5gfqc"]
-[ext_resource type="AudioStream" uid="uid://blilblq7ek3vy" path="res://Assets/Audio/SFX/Punches/punch_5.mp3" id="12_d8yev"]
 [ext_resource type="Texture2D" uid="uid://drex42dm8ryu3" path="res://Assets/Léonce/VFX/bat_impact01.png" id="13_5gfqc"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0gjtc"]
@@ -286,13 +283,6 @@ animations = [{
 "speed": 20.0
 }]
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ssidi"]
-random_pitch = 1.2599211
-streams_count = 3
-stream_0/stream = ExtResource("10_wnwlu")
-stream_1/stream = ExtResource("11_5gfqc")
-stream_2/stream = ExtResource("12_d8yev")
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_n16jf"]
 atlas = ExtResource("13_5gfqc")
 region = Rect2(0, 0, 31, 31)
@@ -363,11 +353,6 @@ enemy_mask = 2
 z_index = 15
 sprite_frames = SubResource("SpriteFrames_2xqxx")
 animation = &"swing_1"
-
-[node name="PunchSFX" type="AudioStreamPlayer" parent="." unique_id=1057178479]
-stream = SubResource("AudioStreamRandomizer_ssidi")
-max_polyphony = 3
-bus = &"Weapons"
 
 [node name="ImpactAnimation" type="AnimatedSprite2D" parent="." unique_id=1931284282]
 top_level = true

@@ -57,6 +57,8 @@ func _on_cut_area_entered(area: Area2D) -> void:
 		var dealt: int = roundi(damages * damage_multiplier)
 		area.get_damages(dealt, velocity, knockback_force, saw_data.death_type)
 		saw_data.total_damages_dealt += dealt
+		if launcher != null:
+			launcher.on_saw_hit()
 
 func _on_game_paused(games_is_paused : bool) -> void : 
 	game_paused = games_is_paused
@@ -99,7 +101,9 @@ func _set_cut_enabled(enabled: bool) -> void:
 func _on_screen_exited() -> void:
 	desactivate()
 
-## The blade bites into the wall: placed at the contact point, then removed (wall VFX / SFX go here)
+## The blade bites into the wall: placed at the contact point, then removed (wall VFX go here)
 func _on_wall_hit(hit_position : Vector2) -> void:
 	global_position = hit_position - move_direction * wall_hit_radius
+	if launcher != null:
+		launcher.on_saw_wall_hit()
 	desactivate()

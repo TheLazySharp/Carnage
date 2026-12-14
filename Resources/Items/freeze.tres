@@ -3,11 +3,13 @@
 [ext_resource type="Script" uid="uid://d2ppotku88svd" path="res://Scripts/ITEMS/EFFECTS/enemies_freeze.gd" id="1_ebmr7"]
 [ext_resource type="Texture2D" uid="uid://ers5f6abq1k" path="res://Assets/UI/skull.png" id="2_lrn2h"]
 [ext_resource type="Script" uid="uid://ctc62ptewno8k" path="res://Resources/Scripts/item_data.gd" id="3_v7x5g"]
+[ext_resource type="PackedScene" uid="uid://c43lvbhqd3h3e" path="res://Scenes/ITEMS/freeze_item.tscn" id="4_lrn2h"]
 
 [resource]
 script = ExtResource("3_v7x5g")
 name = "Freeze"
 icon = ExtResource("2_lrn2h")
+visual_scene = ExtResource("4_lrn2h")
 description = "Enemies are frozen"
 effect_script = ExtResource("1_ebmr7")
 metadata/_custom_type_script = "uid://ctc62ptewno8k"

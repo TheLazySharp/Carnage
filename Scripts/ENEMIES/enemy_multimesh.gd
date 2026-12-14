@@ -106,7 +106,6 @@ var near_wall : bool = false
 @onready var damage_flash_timer: Timer = $DamageFlashTimer
 @onready var collision_box: CollisionShape2D = $CollisionShape2D
 @onready var marker_damages: Marker2D = $MarkerDamages
-@export var damages_label: PackedScene
 #@export var blood_particles: PackedScene = null
 
 # GAME
@@ -535,8 +534,7 @@ func _on_damage_timer_on_player_timeout() -> void:
 		player.get_damages_from_mob(dmg.get_value())
   
 func display_damages(damages: int) -> void:
-	var text_offset := Vector2(randf_range(-10.0, 10.0), randf_range(-50.0, 10.0))
-	damage_label_pool.show_damages(damages, marker_damages.global_position + text_offset)
+	damage_label_pool.show_damages(damages, marker_damages.global_position)
   
 func blow_up(blood_position: Vector2, blood_direction : Vector2)-> void:
 	var blood_rotation: float = (blood_direction if blood_direction != Vector2.ZERO else last_move_dir).angle()

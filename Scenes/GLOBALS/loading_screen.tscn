@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dqtnhe0d0udv4"]
 
 [ext_resource type="Script" uid="uid://buubqswhtqi80" path="res://Scripts/SCENES/loading_screen.gd" id="1_dara5"]
+[ext_resource type="FontFile" uid="uid://bdu4c4fpbnfq1" path="res://Fonts/VGA New_TEXT.ttf" id="2_73bvr"]
+[ext_resource type="Script" uid="uid://cjxfpofcqwoy2" path="res://Scripts/FONTS/GUI_text_18.gd" id="3_x4rj8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3app6"]
 bg_color = Color(1, 0.776, 0, 1)
@@ -42,12 +44,15 @@ alignment = 1
 
 [node name="Message" type="Label" parent="Root/ColorRect/CenterContainer/VBoxContainer" unique_id=423041342]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("2_73bvr")
 text = "Loading"
 horizontal_alignment = 1
+script = ExtResource("3_x4rj8")
 
 [node name="LoadingBar" type="ProgressBar" parent="Root/ColorRect/CenterContainer/VBoxContainer" unique_id=1170584902]
 custom_minimum_size = Vector2(150, 30)
 custom_maximum_size = Vector2(150, 30)
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("2_73bvr")
 theme_override_styles/fill = SubResource("StyleBoxFlat_3app6")

@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://d0lahqyoq4cie"]
+
+[ext_resource type="FontFile" uid="uid://cphq4tli08ehr" path="res://Fonts/carnage.ttf" id="1_aaisq"]
+[ext_resource type="Script" uid="uid://rohg6el6o141" path="res://Scripts/UI/ready_go.gd" id="1_oo3xj"]
+
+[sub_resource type="Animation" id="Animation_smxo4"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ready/Control:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ready/ColorRect:size:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(9, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_rrfj3"]
+resource_name = "ready"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Ready/Control:position:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2, 0, 2),
+"points": PackedFloat32Array(-131, 0, 0, 0.03333334, 21.833334, -5, -0.03481213, -2.3498187, 0.13333333, 9, 5, -0.23333335, -3, 0.25, 0, 130, -0.03333336, -32, 0, 0),
+"times": PackedFloat32Array(0, 0.20000002, 0.8, 1)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Ready/ColorRect:size:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 0, 0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0.03333334, 1.5000001, 9, -0.25, 0, 0.25, 0, 9, -0.25, 0, 0.25, 0, 0, 0, 0, 0.03333334, 1.5000001),
+"times": PackedFloat32Array(0, 0.20000002, 0.8000001, 1)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_smxo4"]
+_data = {
+&"RESET": SubResource("Animation_smxo4"),
+&"ready": SubResource("Animation_rrfj3")
+}
+
+[node name="Ready" type="Control" unique_id=2131010242]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(6.19, 6.19)
+script = ExtResource("1_oo3xj")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=461156935]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_smxo4")
+autoplay = &"ready"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1088038656]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -106.83002
+offset_top = 7.2349854
+offset_right = 106.829956
+offset_bottom = 16.234985
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.94509804)
+
+[node name="Control" type="Control" parent="." unique_id=1942536600]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="READY" type="RichTextLabel" parent="Control" unique_id=125063207]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -42.52002
+offset_top = -5.4999695
+offset_right = 257.47998
+offset_bottom = 65.110016
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.3, 0.3)
+theme_override_colors/default_color = Color(0.9515795, 0.95157963, 0.9515795, 1)
+theme_override_fonts/normal_font = ExtResource("1_aaisq")
+theme_override_font_sizes/normal_font_size = 30
+bbcode_enabled = true
+text = "READY?"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+shortcut_keys_enabled = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_finished"]

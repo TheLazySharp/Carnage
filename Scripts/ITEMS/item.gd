@@ -2,6 +2,7 @@ extends Node2D
 
 var current_item : ItemData
 @onready var icon: TextureRect = $Icon
+@onready var visual_root: Node2D = $VisualRoot
 
 @onready var player: CharacterBody2D = $"/root/World/Car"
 
@@ -43,7 +44,7 @@ func _on_area_entered(area: Area2D) -> void:
 func building_launch_spawn(origin : Vector2, landing : Vector2, spawn_item_res : ItemData) -> void:
 	can_be_collected = false
 	current_item = spawn_item_res
-	icon.texture = current_item.icon
+	setup_visual()
 	spawn_origin = origin
 	landing_pos = landing
 	global_position = origin
@@ -72,3 +73,15 @@ func _physics_process(delta: float) -> void:
 
 func _on_game_paused(game_on_pause : bool) -> void:
 	game_paused = game_on_pause
+
+func setup_visual() -> void:
+	# Guard: visual already built for this instance
+	if visual_root.get_child_count() > 0:
+		return
+	if current_item.visual_scene == null:
+		# Fallback: legacy static icon
+		icon.texture = current_item.icon
+		icon.visible = true
+		return
+	icon.visible = false
+	visual_root.add_child(current_item.visual_scene.instantiate())

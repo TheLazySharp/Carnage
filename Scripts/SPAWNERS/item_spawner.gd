@@ -24,8 +24,8 @@ func on_spawned(instance : Node) -> void:
 	if !is_active:
 		return
 	var inst_item : Node2D = instance
-	inst_item.icon.texture = item.icon
-	#print("item spawned at : ",inst_item.global_position)
+	inst_item.setup_visual()
+
 
 func _on_spawn_timer_timeout() -> void:
 	if !is_active:

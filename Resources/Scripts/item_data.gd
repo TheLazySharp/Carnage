@@ -4,6 +4,7 @@ class_name ItemData
 @export_category("General")
 @export var name: String
 @export var icon: Texture2D
+@export var visual_scene : PackedScene
 @export var description: String
 @export var effect_script : GDScript
 @export_placeholder("event:/SX/...") var pickup_event : String = ""  # FMOD one-shot played on pickup, empty = silent
