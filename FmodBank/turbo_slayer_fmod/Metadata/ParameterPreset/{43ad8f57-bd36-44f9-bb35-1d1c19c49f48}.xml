@@ -24,5 +24,16 @@
 		<property name="isExposedRecursively">
 			<value>false</value>
 		</property>
+		<relationship name="modulators">
+			<destination>{82861d50-8ea3-4fee-b155-f7123bd495b8}</destination>
+		</relationship>
+	</object>
+	<object class="SeekModulator" id="{82861d50-8ea3-4fee-b155-f7123bd495b8}">
+		<property name="nameOfPropertyBeingModulated">
+			<value>cursorPosition</value>
+		</property>
+		<property name="speedAscending">
+			<value>0.93000000715255737</value>
+		</property>
 	</object>
 </objects>

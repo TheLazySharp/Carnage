@@ -111,6 +111,7 @@ func _update_wave(life_ratio: float) -> void:
 		lowest_threshold = conduit_thresholds[0]
 		for threshold: float in conduit_thresholds:
 			lowest_threshold = minf(lowest_threshold, threshold)
+	@warning_ignore("incompatible_ternary")
 	var bar_width: float = primary_bar.texture_progress.get_width() if primary_bar.texture_progress != null else primary_bar.size.x
 	wave_sprite.position.x = primary_bar.texture_progress_offset.x + bar_width * clampf(life_ratio, lowest_threshold, wave_follow_limit) + wave_offset_x
 	if life_ratio >= 1.0 or life_ratio < lowest_threshold:
@@ -180,10 +181,9 @@ func _on_sandbox_mode() -> void :
 	sandbox_active = true
 
 
-func _unhandled_input(event : InputEvent) -> void:
-	if sandbox_active and event.is_action_pressed("sandbox_toggle_weapons"):
-		self.hide()
-
+#func _unhandled_input(event : InputEvent) -> void:
+	#if sandbox_active and event.is_action_pressed("sandbox_toggle_weapons"):
+		#self.hide()
 
 func _on_loading_ended() -> void : 
 	if !bars_inited:

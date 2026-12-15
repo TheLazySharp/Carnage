@@ -22,7 +22,7 @@
 [ext_resource type="Script" uid="uid://drt4cerri52hh" path="res://Scripts/VFX/camera_2d.gd" id="21_tj0a7"]
 [ext_resource type="PackedScene" uid="uid://y0gpp1mfd5sx" path="res://Scenes/MAPS/map_city.tscn" id="22_nilsc"]
 [ext_resource type="Script" uid="uid://b53gepxrtesmg" path="res://Scripts/VFX/damage_label_pool.gd" id="23_hu2wj"]
-[ext_resource type="PackedScene" uid="uid://h2ouuk33ddpd" path="res://Scenes/UI/damages_text.tscn" id="24_tuibr"]
+[ext_resource type="FontFile" uid="uid://b72h57su1vu4y" path="res://Assets/Léonce/HUD/Fonts/VGA New.ttf" id="23_rolyj"]
 [ext_resource type="Script" uid="uid://cwjmyhyvmlkqc" path="res://Scripts/VFX/blood_impact_pool.gd" id="25_7yg05"]
 [ext_resource type="PackedScene" uid="uid://csipc7vvea0td" path="res://Scenes/VFX/blood_enemy_death.tscn" id="26_li2yr"]
 [ext_resource type="Script" uid="uid://deh0gmmbray7" path="res://Scripts/VFX/blood_shot_pool.gd" id="27_ravr4"]
@@ -116,6 +116,10 @@ _data = {
 &"RESET": SubResource("Animation_yxjhj"),
 &"blinking_red": SubResource("Animation_qe1gh")
 }
+
+[sub_resource type="Gradient" id="Gradient_a7cj8"]
+offsets = PackedFloat32Array(0.1919192, 0.6666667)
+colors = PackedColorArray(0.9, 0.615, 0, 1, 1, 1, 1, 0)
 
 [node name="World" type="Node2D" unique_id=1548430314]
 script = ExtResource("1_64hcd")
@@ -390,7 +394,16 @@ z_index = 8
 [node name="DamageLabelPool" type="Node2D" parent="VFX" unique_id=280784807]
 z_index = 8
 script = ExtResource("23_hu2wj")
-label_scene = ExtResource("24_tuibr")
+font = ExtResource("23_rolyj")
+font_size = 16
+outline_size = 3
+duration = 0.5
+arc_height = 15.0
+horizontal_distance = 5.0
+end_drop = 1.0
+spread = 2.0
+pop_scale = 1.5
+color_over_time = SubResource("Gradient_a7cj8")
 
 [node name="BloodImpactPool" type="Node2D" parent="VFX" unique_id=468181774]
 script = ExtResource("25_7yg05")
@@ -417,7 +430,7 @@ z_index = 10
 
 [node name="Horde" parent="Spawners" unique_id=898307467 instance=ExtResource("32_i6nq4")]
 position = Vector2(1646.9214, 226.07727)
-nb_horde = 12
+nb_horde = 10
 max_enemy_count = 30
 horde_radius_px = 64.0
 
@@ -448,8 +461,6 @@ position = Vector2(12.431885, 1852.4446)
 position = Vector2(18, 2141)
 
 [node name="SpawnerAuto" parent="Spawners" unique_id=210156015 instance=ExtResource("34_4v516")]
-is_active = false
-max_enemy_count = 100
 
 [node name="SpawnRate" parent="Spawners/SpawnerAuto" index="0" unique_id=2090149341]
 wait_time = 0.2

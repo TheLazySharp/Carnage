@@ -15,7 +15,7 @@ var damage_multiplier: float = 1.0   # set on ignite (combo)
 var fire_time_left: float = 0.0      # maneuver mode: remaining burn time
 
 @onready var player: Sprite2D =  $"/root/World/Car/CarSprite"
-@onready var flame_sfx: AudioStreamPlayer2D = $FlameSfx
+
 
 @onready var jet: GPUParticles2D = $Flamethrower
 @onready var collision_pol: CollisionPolygon2D = $CollisionPolygon2D
@@ -29,7 +29,6 @@ func _ready() -> void:
 	SignalManager.game_paused.connect(_on_game_paused)
 
 	max_lvl = flame_data.max_level
-	flame_sfx.stream = flame_data.weapon_sfx
 	damages = int(flame_data.dmg.get_value())
 	# GPUParticles2D emits by default: pooled flames must stay off until ignited
 	jet.emitting = false
@@ -57,7 +56,6 @@ func throw_fire() -> void:
 		return
 	is_firing = true
 	jet.emitting = true
-	flame_sfx.play()
 	await get_tree().create_timer(0.5).timeout
 	if !jet.emitting:
 		return
@@ -79,7 +77,6 @@ func extinguish() -> void:
 	await get_tree().create_timer(0.5).timeout
 	if fire_time_left > 0.0:
 		return
-	flame_sfx.stop()
 	is_firing = false
 
 func burn_enemies() -> void:
@@ -114,7 +111,6 @@ func _on_area_exited(area: Area2D) -> void:
 			await get_tree().create_timer(0.5).timeout
 			jet.emitting = false
 			await get_tree().create_timer(0.5).timeout
-			flame_sfx.stop()
 			is_firing = false
 			targets.clear()
 	else : return

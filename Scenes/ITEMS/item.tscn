@@ -32,4 +32,6 @@ grow_vertical = 2
 size_flags_horizontal = 4
 texture = ExtResource("2_psl1o")
 
+[node name="VisualRoot" type="Node2D" parent="." unique_id=1552012847]
+
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_entered"]

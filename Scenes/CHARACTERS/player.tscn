@@ -14,8 +14,6 @@
 [ext_resource type="Script" uid="uid://b1scnpur1dpt5" path="res://Scripts/CHARACTERS/PLAYER/engine_audio_manager.gd" id="14_iish4"]
 [ext_resource type="Shader" uid="uid://d1quj0fpa74xf" path="res://Shaders/flash.gdshader" id="17_s25yl"]
 [ext_resource type="Script" uid="uid://cgiigywajssx1" path="res://Scripts/CHARACTERS/PLAYER/car_beacon.gd" id="21_3arfo"]
-[ext_resource type="AudioStream" uid="uid://dxkrhhd1y7ehy" path="res://Assets/Audio/SFX/Car/Beeps/beep_far.mp3" id="22_s25yl"]
-[ext_resource type="AudioStream" uid="uid://bj3qouo8llu14" path="res://Assets/Audio/SFX/Car/Beeps/beep_close.mp3" id="23_vd0i7"]
 [ext_resource type="Script" uid="uid://bqwvqyc8nxkoq" path="res://Scripts/CHARACTERS/PLAYER/drift_manager.gd" id="24_s25yl"]
 [ext_resource type="Script" uid="uid://d2hlfbbyr8pnm" path="res://Scripts/CHARACTERS/PLAYER/burnout_manager.gd" id="25_nbmfc"]
 [ext_resource type="Script" uid="uid://c5ljb2upjo7kq" path="res://Scripts/CHARACTERS/PLAYER/bloody_engine.gd" id="25_vd0i7"]
@@ -569,14 +567,6 @@ current = true
 
 [node name="Beacon" type="Node2D" parent="." unique_id=1728405434]
 script = ExtResource("21_3arfo")
-
-[node name="FarBeeps" type="AudioStreamPlayer2D" parent="Beacon" unique_id=1182574168]
-stream = ExtResource("22_s25yl")
-bus = &"Beeps"
-
-[node name="CloseBeeps" type="AudioStreamPlayer2D" parent="Beacon" unique_id=1781271603]
-stream = ExtResource("23_vd0i7")
-bus = &"Beeps"
 
 [node name="BeepTimer" type="Timer" parent="Beacon" unique_id=2026395165]
 autostart = true

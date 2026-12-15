@@ -4,8 +4,6 @@
 [ext_resource type="Resource" uid="uid://c5l0xm4m5tt65" path="res://Resources/Weapons/Ammos/flame.tres" id="2_2how3"]
 [ext_resource type="PackedScene" uid="uid://eu51ghbhqnnm" path="res://Scenes/VFX/flamethrower.tscn" id="3_vnrpn"]
 
-[sub_resource type="AudioStreamMP3" id="AudioStreamMP3_huv7q"]
-
 [node name="Flame" type="Area2D" unique_id=1083180534 groups=["weapons"]]
 z_index = 14
 collision_layer = 1024
@@ -24,11 +22,6 @@ polygon = PackedVector2Array(0, -6, 74, -24, 98, -13, 98, 16, 75, 23, 0, 6)
 [node name="BurnRate" type="Timer" parent="." unique_id=1265053086]
 wait_time = 0.5
 one_shot = true
-
-[node name="FlameSfx" type="AudioStreamPlayer2D" parent="." unique_id=245711220]
-stream = SubResource("AudioStreamMP3_huv7q")
-bus = &"Weapons"
-parameters/looping = true
 
 [node name="Flamethrower" parent="." unique_id=335828530 instance=ExtResource("3_vnrpn")]
 

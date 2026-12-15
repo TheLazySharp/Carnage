@@ -93,7 +93,7 @@
 	<object class="MixerBusPanner" id="{8796f001-9d05-4378-898e-40f895b37b3e}" />
 	<object class="SingleSound" id="{fd6439e5-daa1-4a9b-8c4f-d1f72ed94f68}">
 		<property name="length">
-			<value>2.0803958333333332</value>
+			<value>2.3404375000000002</value>
 		</property>
 		<relationship name="modulators">
 			<destination>{7cfffab2-d7f4-4ec9-b2c0-1407903c32b6}</destination>

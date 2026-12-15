@@ -34,11 +34,11 @@ var is_dashing : bool = false #overdrive charm use
 
 
 # ---------------- SFX (FMOD one-shots, paths copied from the Fmod Explorer) ----------------
-const DAMAGE_EVENT : String = "event:/REPLACE/damages"
+const DAMAGE_EVENT : String = "event:/SX/Plr/Car/sx_uni_plr_car_damage"
 const DEATH_EVENT : String = "event:/SX/Plr/Car/sx_uni_plr_car_explosion"
-const DRIFT_HIT_EVENT : String = "event:/SX/Npc/Zombie Colossal/sx_uni_npc_colossal_zombie_footsteps"
-const CAR_HIT_EVENT : String = "event:/SX/Npc/Zombie/sx_uni_npc_zombie_crushed"
-const AIR_THROW_EVENT : String = "event:/REPLACE/car_air_throw"
+const DRIFT_HIT_EVENT : String = "event:/SX/Npc/Zombie/sx_uni_npc_zombie_punch_in_the_air"
+const CAR_HIT_EVENT : String = "event:/SX/Plr/Car/sx_uni_plr_car_hit"
+const AIR_THROW_EVENT : String = "event:/SX/Npc/Zombie/sx_uni_npc_zombie_throw_in_the_air"
 const DRIFT_HIT_SFX_MIN_INTERVAL : float = 0.08  # several enemies in one swipe: one sound, not a buzz
 const DAMAGE_SFX_MIN_INTERVAL : float = 0.1      # stuck in a horde: a rhythm, not a buzz
 
@@ -509,9 +509,7 @@ func _apply_enemy_hit_slowdown() -> void:
 func _car_hit_feedback(thrown_in_air : bool, speed_ratio : float) -> void:
 	var now : float = Time.get_ticks_msec() / 1000.0
 	if thrown_in_air:
-		if now - last_air_throw_sfx_time >= JUICE.car_hit_sfx_min_interval:
-			last_air_throw_sfx_time = now
-			AudioMaster.play_event(air_throw_sound)
+		_play_air_throw_sfx()
 	elif now - last_car_hit_sfx_time >= JUICE.car_hit_sfx_min_interval:
 		last_car_hit_sfx_time = now
 		AudioMaster.play_event(car_hit_sound)
@@ -568,6 +566,7 @@ func _throw_enemy(hit_enemy : Enemy, direction : Vector2, can_pierce : bool) -> 
 	# Every hit: sprite kick and sound
 	sprite_fx.car_hit_kick(hit_enemy.global_position, 1.0)
 	_play_drift_hit_sfx()
+	_play_air_throw_sfx()  # perfect hit and ram: the enemy is sent flying too
 	# Time and camera effects: once per cooldown, never chained inside a horde
 	if JuiceManager.try_drift_hit_juice():
 		JuiceManager.hit_stop(JUICE.drift_hit_stop_duration)
@@ -584,6 +583,15 @@ func _play_drift_hit_sfx() -> void:
 	last_drift_hit_sfx_time = now
 	AudioMaster.play_event(drift_hit_sound)
 
+
+
+## Enemy sent flying (air throw, perfect hit, ram): one shared limiter, a horde gives a rhythm, not a buzz
+func _play_air_throw_sfx() -> void:
+	var now : float = Time.get_ticks_msec() / 1000.0
+	if now - last_air_throw_sfx_time < JUICE.car_hit_sfx_min_interval:
+		return
+	last_air_throw_sfx_time = now
+	AudioMaster.play_event(air_throw_sound)
 
 # ---------------- GAME STATE ----------------
 func _on_game_paused(game_on_pause : bool) -> void:

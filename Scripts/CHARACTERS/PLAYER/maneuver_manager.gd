@@ -81,6 +81,22 @@ var horn_ready_time : float = 0.0  # real time when the horn can fire again
 ## Rabbit foot: gap between the end of the salvo and its repetition (seconds)
 @export var salvo_repeat_gap: float = 0.1
 
+@export_group("Sounds")
+@export var maneuver_event_path : String = "event:/SX/Plr/sx_uni_plr_maneuver_performed"
+@export var boosted_maneuver_event_path : String = "event:/SX/Plr/sx_uni_plr_boosted_maneuver_performed"
+@export var combo_level_event_path : String = "event:/SX/Plr/sx_uni_plr_combo_level_increased"
+## Highest multiplier of the gauge: mapped to the top of the FMOD "combo" parameter
+@export var combo_parameter_source_max : float = 14.0
+const COMBO_PARAMETER : String = "Combo"  # global parameter in FMOD
+const COMBO_PARAMETER_MIN : float = 1.0
+const COMBO_PARAMETER_MAX : float = 10.0
+var maneuver_sound : FmodEventDescription = null
+var boosted_maneuver_sound : FmodEventDescription = null
+var combo_level_sound : FmodEventDescription = null
+var current_multiplier : float = 1.0
+var multiplier_level : int = 1
+var sent_combo_parameter : float = -1.0
+
 # Thresholds converted once
 var short_drift_min_slip: float
 var u_turn_min_angle: float
@@ -134,7 +150,11 @@ func _ready() -> void:
 	SignalManager.game_paused.connect(_on_game_paused)
 	SignalManager.wall_collision.connect(_on_wall_collision)
 	burnout_manager.burnout_charged.connect(_on_burnout_charged)
-
+	SignalManager.combo_changed.connect(_on_combo_changed)
+	maneuver_sound = AudioMaster.get_event_description(maneuver_event_path)
+	boosted_maneuver_sound = AudioMaster.get_event_description(boosted_maneuver_event_path)
+	combo_level_sound = AudioMaster.get_event_description(combo_level_event_path)
+	_send_combo_parameter()  # raid start: Combo back to the bottom
 
 func _on_game_paused(game_on_pause: bool) -> void:
 	game_paused = game_on_pause
@@ -366,6 +386,8 @@ func _emit_maneuver(maneuver_type: Type, intensity: float) -> void:
 			is_amplified = true
 			SignalManager.charm_triggered.emit(ShopManager.CONST_REFS.Charm_dices)
 	SignalManager.maneuver_performed.emit(maneuver_type, clampf(intensity, 0.0, 1.0), level, is_amplified, attack_angle)
+	# After the emit: the combo has already taken this maneuver into account
+	_play_maneuver_sound(is_amplified)
 
 	if maneuver_type != Type.LOOP and LoadoutManager.get_weapon(maneuver_type) != null and car.player.salvo_repeat_chance > 0.0 and randf() < car.player.salvo_repeat_chance:
 		_repeat_salvo(maneuver_type, clampf(intensity, 0.0, 1.0), level, is_amplified, direction_offset) # Rabbit foot charm
@@ -443,3 +465,31 @@ static func get_spread_angle(index: int, count: int, arc: float, center: float) 
 	if count <= 1:
 		return center
 	return center - arc * 0.5 + arc * index / (count - 1)
+
+
+
+# ------- SOUNDS ----------
+
+## Multiplier after each change: the global Combo parameter follows it, a level-up sound when its integer level rises
+func _on_combo_changed(multiplier : float, _combo_count : int) -> void:
+	current_multiplier = multiplier
+	_send_combo_parameter()
+	var level : int = floori(multiplier)
+	if level > multiplier_level:
+		AudioMaster.play_event(combo_level_sound)
+	multiplier_level = level
+
+
+## Gauge x1..source max -> FMOD 1..10, rounded. Sent only when the value changes
+func _send_combo_parameter() -> void:
+	var ratio : float = clampf((current_multiplier - 1.0) / maxf(combo_parameter_source_max - 1.0, 0.001), 0.0, 1.0)
+	var value : float = roundf(lerpf(COMBO_PARAMETER_MIN, COMBO_PARAMETER_MAX, ratio))
+	if value == sent_combo_parameter:
+		return
+	sent_combo_parameter = value
+	FmodServer.set_global_parameter_by_name(COMBO_PARAMETER, value)
+
+
+## Normal or amplified maneuver sound: both read the global Combo parameter
+func _play_maneuver_sound(is_amplified : bool) -> void:
+	AudioMaster.play_event(boosted_maneuver_sound if is_amplified else maneuver_sound)

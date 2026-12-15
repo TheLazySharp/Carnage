@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="Event" id="{cc0b24ab-fb42-457f-9282-a91466ae241b}">
 		<property name="name">
-			<value>sx_uni_plr_perfect_hit_01</value>
+			<value>sx_uni_plr_perfect_hit</value>
 		</property>
 		<property name="outputFormat">
 			<value>1</value>
@@ -90,7 +90,7 @@
 	<object class="MixerBusPanner" id="{25cb0d74-6607-4e14-8978-ac2fc5d907eb}" />
 	<object class="SingleSound" id="{252a2a80-b2e9-4a09-aa79-feb9c2bec7a9}">
 		<property name="length">
-			<value>1.5602916666666666</value>
+			<value>1.6903125000000001</value>
 		</property>
 		<relationship name="modulators">
 			<destination>{a235f246-a587-4035-83c6-e8da804f056d}</destination>

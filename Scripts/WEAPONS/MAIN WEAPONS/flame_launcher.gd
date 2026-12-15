@@ -13,6 +13,13 @@ const FLAME = preload("uid://baidslgub6j8k")
 var flames : Array[Area2D] = []
 var combo_multiplier : float = 1.0
 
+@export var loop_event_path : String = "event:/SX/Plr/Weapons/sx_uni_plr_car_flamelauncher_fire"  # FMOD loop, plays while the flames burn
+const LOOP_PARAMETER : String = "flamethrower"  # 0 = loop, 1 = play the end of the loop
+const FMOD_STOP_IMMEDIATE : int = 1  # FMOD_STUDIO_STOP_IMMEDIATE
+var flame_loop : FmodEvent = null
+var burn_time_left : float = 0.0  # mirrors the flames' timer: the loop ends when the last flame goes out
+var game_paused : bool = false
+
 func _ready() -> void:
 	if auto_fire:
 		flamer_data.nb_projectile.stat_adjusted.connect(_on_nb_projectile_changed)
@@ -26,6 +33,16 @@ func _ready() -> void:
 	SignalManager.maneuver_performed.connect(_on_maneuver_performed)
 	SignalManager.combo_changed.connect(_on_combo_changed)
 	SignalManager.maneuver_salvo_repeated.connect(_on_maneuver_performed)
+	SignalManager.game_paused.connect(_on_game_paused)
+	# One persistent loop instance, started and ended with the burn
+	var loop_description : FmodEventDescription = AudioMaster.get_event_description(loop_event_path)
+	if loop_description != null:
+		flame_loop = FmodServer.create_event_instance_from_description(loop_description)
+		
+	for parameter : FmodParameterDescription in loop_description.get_parameters():  # TEMP check
+		print("flame loop parameter: ", parameter.get_name(), " | min ", parameter.get_minimum(), " | max ", parameter.get_maximum(), " | global ", parameter.is_global())  # TEMP check
+		
+	set_process(false)  # only counts down while the flames burn
 
 
 func spawn_flame(car_rotation : float, p_nb_projectile : int = int(flamer_data.nb_projectile.get_value()), origin : Vector2 = self.global_position) -> void : 
@@ -67,3 +84,44 @@ func _on_maneuver_performed(maneuver_type: ManeuverManager.Type, intensity: floa
 		flame.global_rotation = angle
 		flame.global_position = ring_center + Vector2.RIGHT.rotated(angle) * arc_radius
 		flame.ignite(burn_duration, damage_multiplier)
+	if count > 0:
+		_start_burn_sound()
+
+
+
+## Flames lit: the loop (re)starts if silent, its end follows the longest burn (same rule as the flames)
+func _start_burn_sound() -> void:
+	if flame_loop == null:
+		return
+	if burn_time_left <= 0.0:
+		# Back to the loop part first: start() also restarts an end still playing
+		flame_loop.set_parameter_by_name(LOOP_PARAMETER, 0.0)
+		flame_loop.start()
+		set_process(true)
+	burn_time_left = maxf(burn_time_left, burn_duration)
+
+
+func _process(delta : float) -> void:
+	if game_paused:
+		return
+	burn_time_left -= delta
+	# Last flame out, or weapon removed from the loadout: FMOD plays the end of the loop
+	if burn_time_left <= 0.0 or !flamer_data.weapon_is_active:
+		burn_time_left = 0.0
+		flame_loop.set_parameter_by_name(LOOP_PARAMETER, 1.0)
+		set_process(false)
+
+
+func _on_game_paused(game_on_pause : bool) -> void:
+	game_paused = game_on_pause
+	if flame_loop != null:
+		flame_loop.set_paused(game_on_pause)
+
+
+## Leaving World (extraction, death, menu): the loop never outlives the raid
+func _exit_tree() -> void:
+	if flame_loop == null:
+		return
+	flame_loop.stop(FMOD_STOP_IMMEDIATE)
+	flame_loop.release()
+	flame_loop = null

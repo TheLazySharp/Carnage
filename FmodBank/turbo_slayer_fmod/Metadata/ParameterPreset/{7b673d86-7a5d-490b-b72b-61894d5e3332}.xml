@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{7b673d86-7a5d-490b-b72b-61894d5e3332}">
+		<property name="name">
+			<value>SFX_VOLUME</value>
+		</property>
+		<relationship name="folder">
+			<destination>{72a6a52d-2874-40e4-b238-7bba0dafd5d3}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{16f70cde-f1c5-44e5-b52e-eb444c34c454}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{16f70cde-f1c5-44e5-b52e-eb444c34c454}">
+		<property name="isGlobal">
+			<value>true</value>
+		</property>
+		<property name="initialValue">
+			<value>1</value>
+		</property>
+		<property name="isExposedRecursively">
+			<value>false</value>
+		</property>
+	</object>
+</objects>

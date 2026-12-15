@@ -1,6 +1,5 @@
 extends Control
 
-@onready var ready_go: Label = $ReadyGo
 @onready var horde: Label = null
 @onready var danger_arrows: Control = null
 
@@ -13,8 +12,7 @@ func _ready() -> void:
 	if !SceneManager.race_mode:
 		horde = $Horde
 		danger_arrows = $DangerArrows
-	car.start_time.connect(_on_start_time)
-	car.engine_ignited.connect(_on_car_ready)
+	#car.start_time.connect(_on_start_time)
 	SignalManager.coloss_incoming.connect(_on_coloss_incoming)
 	SignalManager.last_ten_secs.connect(_on_final_hordes_incoming)
 	SignalManager.day_time_end.connect(_on_day_timer_end)
@@ -24,16 +22,11 @@ func _ready() -> void:
 		get_child(i,false).hide()
 		
 	
-func _on_car_ready() -> void : 
-	if car.visible:
-		ready_go.show()
-		ready_go.text = "READY ?"
-
-func _on_start_time(start : bool) -> void : 
-	if start:
-		ready_go.text = "GO !"
-		await get_tree().create_timer(SceneManager.ready_go_timer).timeout
-		ready_go.hide()
+#func _on_start_time(start : bool) -> void : 
+	#if start:
+		#ready_go.text = "GO !"
+		#await get_tree().create_timer(SceneManager.ready_go_timer).timeout
+		#ready_go.hide()
 
 func _on_coloss_incoming() -> void : 
 	horde.show()
