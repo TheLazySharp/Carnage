@@ -182,6 +182,7 @@ func _navigate(dx: int, dy: int) -> void:
 	if _is_close_button_focused():
 		if dy < 0:
 			get_viewport().gui_release_focus()
+			AudioMaster.play_ui(AudioMaster.UI_FOCUS_EVENT)  # back from the close button to the selection
 			_refresh()
 			_refresh_charms()
 		return
@@ -196,7 +197,10 @@ func _navigate(dx: int, dy: int) -> void:
 		_move_charm_focus(dx, dy)
 
 func _change_tab(direction: int) -> void:
-	tab_container.current_tab = wrapi(tab_container.current_tab + direction, 0, tab_container.get_tab_count())
+	var previous_tab : int = tab_container.current_tab
+	tab_container.current_tab = wrapi(previous_tab + direction, 0, tab_container.get_tab_count())
+	if tab_container.current_tab != previous_tab:
+		AudioMaster.play_ui(AudioMaster.UI_TAB_EVENT)
 
 
 func _on_tab_changed(_tab: int) -> void:
@@ -276,7 +280,11 @@ func _move_selection(direction: int) -> void:
 		if direction > 0:
 			_focus_close_button(maneuvers_close_button)
 		return
+	var previous_row : int = selected_row
 	selected_row = clampi(selected_row + direction, 0, rows.size() - 1)
+	# Focus sound only when the selection really moved (silent against the top of the list)
+	if selected_row != previous_row:
+		AudioMaster.play_ui(AudioMaster.UI_FOCUS_EVENT)
 	_refresh()
 
 
@@ -284,9 +292,10 @@ func _cycle_weapon(direction: int) -> void:
 	if rows.is_empty():
 		return
 	var maneuver_type: ManeuverManager.Type = rows[selected_row]
+	var previous_weapon: WeaponData = LoadoutManager.get_weapon(maneuver_type)
 	var options: Array[WeaponData] = [null]
 	options.append_array(weapons)
-	var index: int = options.find(LoadoutManager.get_weapon(maneuver_type))
+	var index: int = options.find(previous_weapon)
 	for step: int in options.size():
 		index = wrapi(index + direction, 0, options.size())
 		var candidate: WeaponData = options[index]
@@ -296,6 +305,9 @@ func _cycle_weapon(direction: int) -> void:
 		# assign() refuses a weapon already on its maximum: skip to the next one
 		if LoadoutManager.assign(maneuver_type, candidate):
 			break
+	# Sound only when the weapon really changed (nothing else available: silent)
+	if LoadoutManager.get_weapon(maneuver_type) != previous_weapon:
+		AudioMaster.play_ui(AudioMaster.UI_TAB_EVENT)
 	_refresh()
 
 
@@ -358,7 +370,11 @@ func _move_crew_focus(dx: int, dy: int) -> void:
 	if crew_cards.is_empty():
 		return
 	var columns: int = maxi((crew_template.get_parent() as GridContainer).columns, 1)
+	var previous_index : int = crew_index
 	crew_index = clampi(crew_index + dx + dy * columns, 0, crew_cards.size() - 1)
+	# Focus sound only when the selection really moved (silent against the edges)
+	if crew_index != previous_index:
+		AudioMaster.play_ui(AudioMaster.UI_FOCUS_EVENT)
 	_refresh_crew()
 
 
@@ -454,6 +470,8 @@ func _reset_charm_focus() -> void:
 ## Mastery = top row, slots = one row, owned charms = a grid with the OwnedCharmContainer columns
 func _move_charm_focus(dx: int, dy: int) -> void:
 	var columns: int = maxi((owned_charm_template.get_parent() as GridContainer).columns, 1)
+	var previous_zone : CharmZone = focus_zone
+	var previous_index : int = focus_index
 	if dx != 0:
 		var zone_size: int = slot_charms.size()
 		if focus_zone == CharmZone.OWNED:
@@ -494,6 +512,9 @@ func _move_charm_focus(dx: int, dy: int) -> void:
 		elif focus_zone == CharmZone.SLOTS and !mastery_cells.is_empty():
 			focus_zone = CharmZone.MASTERY
 			focus_index = mini(focus_index, mastery_cells.size() - 1)
+	# Focus sound only when the selection really moved (the close button plays its own through AudioMaster)
+	if focus_zone != previous_zone or focus_index != previous_index:
+		AudioMaster.play_ui(AudioMaster.UI_FOCUS_EVENT)
 	_refresh_charms()
 
 
@@ -505,6 +526,7 @@ func _accept_charm() -> void:
 		var mastery_charm: CharmData = _get_focused_charm()
 		if mastery_charm != null and CharmsManager.has_mastery(mastery_charm):
 			CharmsManager.toggle_mastery(mastery_charm)
+			AudioMaster.play_ui(AudioMaster.UI_TAB_EVENT)
 		_refresh_charms()
 		return
 	if picked_index < 0:
@@ -520,9 +542,12 @@ func _accept_charm() -> void:
 		picked_index = -1
 		focus_zone = CharmZone.SLOTS
 		focus_index = slot_index
+		AudioMaster.play_ui(AudioMaster.UI_TAB_EVENT)
 		# Deferred: a mouse click comes from the gui_input of a cell that the rebuild frees
 		_rebuild_charms.call_deferred()
 		return
+	# Pick, cancel or pick another cell of the same zone
+	AudioMaster.play_ui(AudioMaster.UI_TAB_EVENT)
 	_refresh_charms()
 
 

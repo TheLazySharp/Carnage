@@ -15,12 +15,6 @@ var player : CarData
 ## How fast the crawl speed is reached (px/s²)
 @export var creep_accel : float = 200.0
 
-var max_backward_speed : int = 0
-var backward_speed_ratio : float = 0.9
-var friction : float = 0.0
-var turn_speed : float = 0.0
-var velocity_floor : float = 0
-
 @export_group("Charms")
 @export var second_life_invincibility : float = 2.0    # seconds of invincibility after the revival
 @export var second_life_blink_interval : float = 0.15  # one flash every N seconds while invincible
@@ -159,19 +153,13 @@ func _ready() -> void:
 	SignalManager.engine_started.connect(_on_start_engine_finished)
 	ItemManager.repair.connect(_on_repair_picked_up)
 
-	# DRIVING
-	max_backward_speed = roundi(player.unscaled_speed() * backward_speed_ratio)
-	friction = player.friction
-	turn_speed = player.turn_speed
-	velocity_floor = player.velocity_floor
 
 	# COMPONENTS
 	drift_manager.init_drift(self, player, rear_left, rear_right)
-	burnout_manager.init_burnout(player, rear_left_burn_anim, rear_right_burn_anim)
+	burnout_manager.init_burnout(rear_left_burn_anim, rear_right_burn_anim)
 	burnout_manager.rev_changed.connect(func(is_revving : bool) -> void: revving.emit(is_revving))
 	burnout_manager.burnout_ended.connect(func() -> void: burnout_ok.emit(false))
-	#burnout_manager.burnout_launched.connect(func() -> void: dash_manager.try_dash())
-	burnout_manager.burnout_launched.connect(func() -> void: dash_manager.try_timed_dash())
+	burnout_manager.burnout_launched.connect(_on_burnout_launched)
 	dash_manager.init_dash(self, player,SurvivorsManager.on_board_survivors[0])
 	dash_manager.dash_started.connect(func() -> void:
 		is_dashing = true
@@ -264,12 +252,11 @@ func _process_player_inputs(delta : float) -> void:
 			# Steering at a standstill: the car crawls instead of staying still
 			var creep_dir : float = -1.0 if forward_speed < -1.0 else 1.0
 			velocity = velocity.move_toward(forward * creep_dir * creep_speed * absf(steer), creep_accel * delta)
-		else:
-			velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
+		elif !dash_manager.is_dashing:
+			# No friction while dashing: the boost keeps all its push
+			velocity = velocity.move_toward(Vector2.ZERO, player.friction * delta)
 
 	velocity = velocity.limit_length(player.unscaled_speed())
-	if throttle < 0.0:
-		velocity = velocity.limit_length(max_backward_speed)
 
 	# ----------------- ROTATION -----------------
 	var speed : float = velocity.dot(forward)
@@ -287,7 +274,7 @@ func _process_player_inputs(delta : float) -> void:
 		# extra rotation + low grip -> the rear steps out and the car takes an angle
 		steer *= drift_manager.get_slide_turn_bonus()
 
-	angular_speed = steer * turn_speed * steer_factor
+	angular_speed = steer * player.turn_speed * steer_factor
 	rotation += angular_speed * delta
 
 	var forward_velocity : Vector2 = forward * velocity.dot(forward)
@@ -357,6 +344,10 @@ func _handle_wall_collision(collision : KinematicCollision2D, forward : Vector2,
 		drift_locked = true  # drift stays dead until the key is released (see fix 2)
 		drift_manager.force_stop_skid()
 
+## Burnout launch: straight to top speed, then a timed dash
+func _on_burnout_launched() -> void:
+	velocity = Vector2.RIGHT.rotated(rotation) * player.unscaled_speed()
+	dash_manager.try_timed_dash()
 
 # ---------------- AUTOPILOT ----------------
 func _process_autopilot_zoom(delta : float) -> void:
@@ -478,7 +469,7 @@ func _on_hitbox_area_entered(area : Area2D) -> void:
 	if overdrive_kill:
 		damages = maxi(roundi(player.dmg.get_value()), hit_enemy.current_life)
 		StatsManager.total_car_dmg += damages
-	elif velocity.length() >= velocity_floor:
+	elif velocity.length() >= player.velocity_floor:
 		damages = roundi(player.dmg.get_value())
 		StatsManager.total_car_dmg += damages
 	var forward : Vector2 = Vector2.RIGHT.rotated(rotation)
@@ -711,27 +702,13 @@ func _ready_debug() -> void:
 		return
 	player.init_stats()
 
-	# DRIVING
-	max_backward_speed = roundi(player.unscaled_speed() * backward_speed_ratio)
-	friction = player.friction
-	turn_speed = player.turn_speed
-	velocity_floor = player.velocity_floor
 
 	# COMPONENTS
 	drift_manager.init_drift(self, player, rear_left, rear_right)
-	burnout_manager.init_burnout(player, rear_left_burn_anim, rear_right_burn_anim)
-	burnout_manager.burnout_launched.connect(func() -> void: dash_manager.try_timed_dash())
-	dash_manager.init_dash(self, player,null)
+	burnout_manager.init_burnout(rear_left_burn_anim, rear_right_burn_anim)
+	burnout_manager.burnout_launched.connect(_on_burnout_launched)
+	dash_manager.init_dash(self, player, null)  # no driver: the dash is free
 	sprite_fx.init_fx(self, car_sprite, dash_manager)
-
-
-	# Free dash for testing: fuel and nitro always topped up
-	player.current_fuel = int(player.max_fuel.get_value())
-	player.current_nitro = 999999
-	dash_manager.dash_ended.connect(func() -> void:
-		player.current_fuel = int(player.max_fuel.get_value())
-		player.current_nitro = 999999
-	)
 
 	# VFX / AUDIO / LIFE
 	car_sprite.texture = player.car_sprite

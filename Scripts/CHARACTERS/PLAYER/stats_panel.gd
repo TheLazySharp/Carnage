@@ -3,7 +3,6 @@ extends Panel
 var car : CarData
 
 @onready var life_bar: ProgressBar = $HBoxContainer/Levels/LifeBar
-@onready var fuel_bar: ProgressBar = $HBoxContainer/Levels/FuelBar
 @onready var speed_bar: ProgressBar = $HBoxContainer/Levels/SpeedBar
 @onready var torque_bar: ProgressBar = $HBoxContainer/Levels/TorqueBar
 @onready var drift_bar: ProgressBar = $HBoxContainer/Levels/DriftBar
@@ -20,7 +19,6 @@ func _ready() -> void:
 	SignalManager.stats_updated.connect(_on_stats_updated)
 	
 	life_bar.max_value = StatsManager.max_life
-	fuel_bar.max_value = StatsManager.max_fuel
 	speed_bar.max_value = StatsManager.display_max_speed
 	torque_bar.max_value = StatsManager.max_torque
 	drift_bar.max_value = StatsManager.max_drift
@@ -34,7 +32,6 @@ func update_stats() -> void :
 		car = CarManager.selected_car
 
 	life_bar.value = car.max_life.get_value()
-	fuel_bar.value = car.max_fuel.get_value()
 	speed_bar.value = car.max_speed.get_value()
 	torque_bar.value = car.acceleration.get_value()
 	drift_bar.value = car.drift_turn_bonus.get_value()

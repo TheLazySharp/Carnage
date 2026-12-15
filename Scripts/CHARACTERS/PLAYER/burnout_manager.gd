@@ -16,7 +16,6 @@ const REV_CANCEL_SPEED : float = 60.0   # px/s : rev cancel if car is moved
 const REV_PRESS_BUFFER : float = 0.2    # s : laps for a valid fresh press
 const REV_RELEASE_GRACE : float = 0.1   # s : if accel release before drift
 
-var player : CarData
 var burn_anims : Array[AnimatedSprite2D] = []
 
 var state : RevState = RevState.IDLE
@@ -25,8 +24,7 @@ var press_buffer : float = 0.0
 var release_grace : float = 0.0
 
 
-func init_burnout(data : CarData, left_anim : AnimatedSprite2D, right_anim : AnimatedSprite2D) -> void:
-	player = data
+func init_burnout(left_anim : AnimatedSprite2D, right_anim : AnimatedSprite2D) -> void:
 	burn_anims = [left_anim, right_anim]
 	for anim : AnimatedSprite2D in burn_anims:
 		anim.hide()
@@ -75,7 +73,8 @@ func process_burnout(delta : float, throttle : float, speed : float) -> float:
 				cancel()
 			elif Input.is_action_just_released("drift"):
 				if rev_charge >= REV_MIN_CHARGE:
-					throttle = launch()
+					launch()
+					throttle = 1.0
 				else:
 					cancel()
 	return throttle
@@ -98,11 +97,11 @@ func cancel() -> void:
 	burnout_ended.emit()
 
 
-func launch() -> float:
+## The car reacts to burnout_launched: straight to top speed, then a timed dash
+func launch() -> void:
 	stop_rev()
 	burnout_ended.emit()
 	burnout_launched.emit()
-	return float(player.burnout_boost)
 
 
 func stop_rev() -> void:

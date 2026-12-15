@@ -5,12 +5,16 @@ extends Control
 
 enum Phase { LINES, TOTAL, DOLLARS, NEEDLE, DONE }
 
-@export_group("SFX (optional)")
-@export var quantity_sfx : AudioStream
-@export var score_sfx : AudioStream
-@export var total_sfx : AudioStream
-@export var speedometer_sfx : AudioStream
-@export var dollar_sfx : AudioStream
+@export_group("SFX (FMOD)")
+@export var line_event_path : String = "event:/In-game/sx_uni_ui_scoring_line"
+@export var total_event_path : String = "event:/In-game/sx_uni_ui_scoring_total"
+@export var blood_event_path : String = "event:/In-game/sx_uni_ui_scoring_blood"
+@export var xp_event_path : String = "event:/In-game/sx_uni_ui_scoring_xp"
+## Pitch parameters to come from the sound designer (empty = played without parameter). Value sent = progress 0..1
+@export var blood_count_parameter : String = ""
+@export var xp_count_parameter : String = ""
+## Seconds between two ticks of the blood counter / the XP needle: a rhythm, not a buzz
+@export var count_tick_interval : float = 0.06
 
 @export_group("TIMING")
 @export var step_delay : float = 0.25         # min seconds between two displays (the only wait without sfx)
@@ -40,20 +44,20 @@ var upgrades : int = 0
 var line_index : int = 0
 var line_step : int = 0                          # 0 = quantity to show, 1 = score to show
 var wait_left : float = 0.0
-var waiting_player : AudioStreamPlayer = null    # a step is done once this sound ended and wait_left is over
 
 # ---- Needle ----
 var segment_index : int = 0
 var needle_ratio : float = 0.0
 var consumed_xp : float = 0.0                    # XP of the segments already swept
 
-var quantity_player : AudioStreamPlayer
-var score_player : AudioStreamPlayer
-var total_player : AudioStreamPlayer
-var speedometer_player : AudioStreamPlayer
+var line_sound : FmodEventDescription = null
+var total_sound : FmodEventDescription = null
+var blood_sound : FmodEventDescription = null
+var xp_sound : FmodEventDescription = null
 var needle_dropping : bool = false
-
-var dollar_player : AudioStreamPlayer
+var last_tick_ms : int = -100000
+var shown_blood : int = -1
+var tick_parameters : Dictionary[String, float] = {}  # reused for every tick: no allocation
 
 # ---- Dollars ----
 var dollars_earned : int = 0
@@ -64,10 +68,10 @@ func _ready() -> void:
 	BloodBars.hide()
 	stat_template.hide()
 	ok_button.disabled = true
-	quantity_player = _make_player(quantity_sfx)
-	score_player = _make_player(score_sfx)
-	total_player = _make_player(total_sfx)
-	speedometer_player = _make_player(speedometer_sfx)
+	line_sound = AudioMaster.get_event_description(line_event_path)
+	total_sound = AudioMaster.get_event_description(total_event_path)
+	blood_sound = AudioMaster.get_event_description(blood_event_path)
+	xp_sound = AudioMaster.get_event_description(xp_event_path)
 	upgrades = 0
 	upgrades_nb.text = str(upgrades)
 
@@ -76,7 +80,7 @@ func _ready() -> void:
 	dollars_earned = roundi(score["total"] * StatsManager.score_settings.dollars_per_point)
 	InventoryManager.blood_tank_q += dollars_earned
 	BloodBars.update_blood_tank()
-	dollar_player = _make_player(dollar_sfx)
+
 
 	_build_lines()
 	_reset_total_row()
@@ -85,12 +89,6 @@ func _ready() -> void:
 	_set_needle(needle_ratio)
 	level_nb.text = str(segments[0]["level"])
 
-
-func _make_player(stream : AudioStream) -> AudioStreamPlayer:
-	var player : AudioStreamPlayer = AudioStreamPlayer.new()
-	player.stream = stream
-	add_child(player)
-	return player
 
 
 # ---------------- INPUT ----------------
@@ -126,14 +124,16 @@ func _process(delta : float) -> void:
 
 
 func _step_done() -> bool:
-	return wait_left <= 0.0 and (waiting_player == null or !waiting_player.playing)
+	return wait_left <= 0.0
 
 
-func _start_step(player : AudioStreamPlayer) -> void:
-	if player.stream != null:
-		player.play()
-	waiting_player = player
+## The step lasts as long as its sound (at least step_delay). null = silent step
+func _start_step(description : FmodEventDescription) -> void:
 	wait_left = step_delay
+	if description == null:
+		return
+	AudioMaster.play_event(description)
+	wait_left = maxf(step_delay, description.get_length() / 1000.0)
 
 
 func _process_lines() -> void:
@@ -146,11 +146,11 @@ func _process_lines() -> void:
 	var line : Dictionary = score["lines"][line_index]
 	if line_step == 0:
 		_label(row, "Quantity").text = str(line["count"])
-		_start_step(quantity_player)
+		_start_step(null)  # the line sound plays once, with its score
 		line_step = 1
 	else:
 		_label(row, "Score").text = str(line["subtotal"])
-		_start_step(score_player)
+		_start_step(line_sound)
 		line_step = 0
 		line_index += 1
 
@@ -158,15 +158,12 @@ func _process_lines() -> void:
 func _skip_line() -> void:
 	if line_index >= line_rows.size():
 		return
-	quantity_player.stop()
-	score_player.stop()
 	var row : HBoxContainer = line_rows[line_index]
 	var line : Dictionary = score["lines"][line_index]
 	_label(row, "Quantity").text = str(line["count"])
 	_label(row, "Score").text = str(line["subtotal"])
 	line_index += 1
 	line_step = 0
-	waiting_player = null
 	wait_left = 0.0
 
 
@@ -180,7 +177,7 @@ func _show_total() -> void:
 	_label(total_row, "Quantity").text = str(score["subtotal"])
 	_label(total_row, "Points").text = String.num(multiplier, 2)
 	_label(total_row, "Score").text = str(score["total"])
-	_start_step(total_player)
+	_start_step(total_sound)
 
 
 
@@ -199,8 +196,7 @@ func _process_needle(delta : float) -> void:
 	needle_ratio = minf(needle_ratio + needle_fill_speed * delta, segment["to"])
 	_set_needle(needle_ratio)
 	_set_total_left(score["total"] - consumed_xp - (needle_ratio - segment["from"]) * level_xp)
-	if speedometer_player.stream != null and !speedometer_player.playing:
-		speedometer_player.play()
+	_play_count_tick(xp_sound, xp_count_parameter, needle_ratio)
 	if needle_ratio < segment["to"]:
 		return
 	consumed_xp += (segment["to"] - segment["from"]) * level_xp
@@ -218,7 +214,6 @@ func _process_needle(delta : float) -> void:
 
 func _finish() -> void:
 	phase = Phase.DONE
-	speedometer_player.stop()
 	_set_total_left(0.0)
 	ok_button.disabled = false
 	ok_button.grab_focus()
@@ -259,18 +254,19 @@ func _start_dollars() -> void:
 	dollars_row.show()
 
 
-## Dollars counting up from 0, then a short pause before the needle
+## Blood counting up from 0: a tick each time the number goes up, then a short pause before the needle
 func _process_dollars(delta : float) -> void:
 	dollars_elapsed += delta
-	var ratio : float = 2.0
+	var ratio : float = 1.0
 	if dollar_count_duration > 0.0:
 		ratio = minf(dollars_elapsed / dollar_count_duration, 1.0)
-	_label(dollars_row, "Score").text = str(roundi(dollars_earned * ratio))
+	var blood_shown : int = roundi(dollars_earned * ratio)
+	_label(dollars_row, "Score").text = str(blood_shown)
+	if blood_shown != shown_blood:
+		shown_blood = blood_shown
+		_play_count_tick(blood_sound, blood_count_parameter, ratio)
 	if ratio < 1.0:
-		if dollar_player.stream != null and !dollar_player.playing:
-			dollar_player.play()
 		return
-	dollar_player.stop()
 	# The needle phase waits wait_left first (same pause as a gear change)
 	wait_left = step_delay
 	phase = Phase.NEEDLE
@@ -293,3 +289,22 @@ func _set_needle(ratio : float) -> void:
 
 func _label(row : HBoxContainer, label_name : String) -> Label:
 	return row.get_node(label_name) as Label
+
+
+
+
+## Counter tick (blood, XP needle), rate limited.
+## progress 0..1 goes to the pitch parameter once the sound designer adds it
+func _play_count_tick(description : FmodEventDescription, parameter_name : String, progress : float) -> void:
+	if description == null:
+		return
+	var now_ms : int = Time.get_ticks_msec()
+	if now_ms - last_tick_ms < int(count_tick_interval * 1000.0):
+		return
+	last_tick_ms = now_ms
+	if parameter_name.is_empty():
+		AudioMaster.play_event(description)
+		return
+	tick_parameters.clear()
+	tick_parameters[parameter_name] = clampf(progress, 0.0, 1.0)
+	FmodServer.play_one_shot_using_event_description_with_params(description, tick_parameters)

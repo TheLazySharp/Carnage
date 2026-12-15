@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://dsywnht7uy5au" path="res://Scripts/FONTS/GUI_title.gd" id="2_alyf3"]
 [ext_resource type="Texture2D" uid="uid://bqlx6iu4ihme6" path="res://Assets/UI/arrow.png" id="3_2xls2"]
 [ext_resource type="Script" uid="uid://b8qqt5xnga56x" path="res://Scripts/FONTS/GUI_menu.gd" id="3_kdb2l"]
-[ext_resource type="Texture2D" uid="uid://dv0dbia1l7x8h" path="res://Assets/UI/woodbox.png" id="5_767qu"]
 [ext_resource type="Script" uid="uid://dwvwv8qr7tqn6" path="res://Scripts/FONTS/GUI_text_title_low.gd" id="5_hwclg"]
 [ext_resource type="Script" uid="uid://dtnows4f4j3w1" path="res://Scripts/CHARACTERS/PLAYER/stats_panel.gd" id="6_kdb2l"]
 [ext_resource type="Script" uid="uid://cjxfpofcqwoy2" path="res://Scripts/FONTS/GUI_text_18.gd" id="6_usysd"]
@@ -136,7 +135,6 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_g4ctw")
 script = ExtResource("2_2xls2")
-locked_icon = ExtResource("5_767qu")
 
 [node name="Name" type="Label" parent="CarID" unique_id=1608257321]
 layout_mode = 1
@@ -184,6 +182,7 @@ expand_mode = 4
 stretch_mode = 5
 
 [node name="LockedRect" type="ColorRect" parent="CarID/Car" unique_id=865674568]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -257,16 +256,6 @@ horizontal_alignment = 2
 vertical_alignment = 1
 script = ExtResource("10_k7rdh")
 
-[node name="FuelTank" type="Label" parent="CarID/StatsPanel/HBoxContainer/Stats" unique_id=35440440]
-visible = false
-layout_mode = 2
-theme_override_fonts/font = ExtResource("8_k7rdh")
-theme_override_font_sizes/font_size = 24
-text = "Fuel tank"
-horizontal_alignment = 2
-vertical_alignment = 1
-script = ExtResource("10_k7rdh")
-
 [node name="Speed" type="Label" parent="CarID/StatsPanel/HBoxContainer/Stats" unique_id=923228833]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("8_k7rdh")
@@ -318,17 +307,6 @@ layout_mode = 2
 theme_override_constants/separation = 28
 
 [node name="LifeBar" type="ProgressBar" parent="CarID/StatsPanel/HBoxContainer/Levels" unique_id=1260924554]
-custom_minimum_size = Vector2(0, 20)
-layout_mode = 2
-theme_override_styles/background = SubResource("StyleBoxFlat_dfktb")
-theme_override_styles/fill = SubResource("StyleBoxFlat_42lo8")
-max_value = 500.0
-step = 10.0
-value = 200.0
-show_percentage = false
-
-[node name="FuelBar" type="ProgressBar" parent="CarID/StatsPanel/HBoxContainer/Levels" unique_id=854042719]
-visible = false
 custom_minimum_size = Vector2(0, 20)
 layout_mode = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_dfktb")

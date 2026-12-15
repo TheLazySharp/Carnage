@@ -32,8 +32,6 @@ var car : CarData = CarManager.selected_car
 
 @onready var life_bar_new: ProgressBar = $StatsPanel/HBoxContainer/Levels/LifeBarNew
 @onready var life_bar: ProgressBar = $StatsPanel/HBoxContainer/Levels/LifeBarNew/LifeBar
-@onready var fuel_bar_new: ProgressBar = $StatsPanel/HBoxContainer/Levels/FuelBarNew
-@onready var fuel_bar: ProgressBar = $StatsPanel/HBoxContainer/Levels/FuelBarNew/FuelBar
 @onready var speed_bar_new: ProgressBar = $StatsPanel/HBoxContainer/Levels/SpeedBarNew
 @onready var speed_bar: ProgressBar = $StatsPanel/HBoxContainer/Levels/SpeedBarNew/SpeedBar
 @onready var torque_bar_new: ProgressBar = $StatsPanel/HBoxContainer/Levels/TorqueBarNew
@@ -42,36 +40,21 @@ var car : CarData = CarManager.selected_car
 @onready var drift_bar: ProgressBar = $StatsPanel/HBoxContainer/Levels/DriftBarNew/DriftBar
 @onready var damages_bar_new: ProgressBar = $StatsPanel/HBoxContainer/Levels/DamagesBarNew
 @onready var damages_bar: ProgressBar = $StatsPanel/HBoxContainer/Levels/DamagesBarNew/DamagesBar
-@onready var dash_duration_bar_new: ProgressBar = $StatsPanel/HBoxContainer/Levels/DashDurationBarNew
-@onready var dash_duration_bar: ProgressBar = $StatsPanel/HBoxContainer/Levels/DashDurationBarNew/DashDurationBar
-@onready var dash_dmg_bar_new: ProgressBar = $StatsPanel/HBoxContainer/Levels/DashDmgBarNew
-@onready var dash_dmg_bar: ProgressBar = $StatsPanel/HBoxContainer/Levels/DashDmgBarNew/DashDmgBar
-@onready var nitro_tank_bar_new: ProgressBar = $StatsPanel/HBoxContainer/Levels/NitroTankBarNew
-@onready var nitro_tank_bar: ProgressBar = $StatsPanel/HBoxContainer/Levels/NitroTankBarNew/NitroTankBar
-@onready var nitro_gain_bar_new: ProgressBar = $StatsPanel/HBoxContainer/Levels/NitroGainBarNew
-@onready var nitro_gain_bar: ProgressBar = $StatsPanel/HBoxContainer/Levels/NitroGainBarNew/NitroGainBar
+
 
 @onready var life_current: Label = $StatsPanel/HBoxContainer/Values/Life
-@onready var fuel_tank_current: Label = $StatsPanel/HBoxContainer/Values/FuelTank
 @onready var speed_current: Label = $StatsPanel/HBoxContainer/Values/Speed
 @onready var torque_current: Label = $StatsPanel/HBoxContainer/Values/Torque
 @onready var drift_current: Label = $StatsPanel/HBoxContainer/Values/Drift
 @onready var dmg_current: Label = $StatsPanel/HBoxContainer/Values/Dmg
-@onready var dash_lenght_current: Label = $StatsPanel/HBoxContainer/Values/DashLenght
-@onready var dash_dmg_current: Label = $StatsPanel/HBoxContainer/Values/DashDmg
-@onready var nitro_tank_current: Label = $StatsPanel/HBoxContainer/Values/NitroTank
-@onready var nitro_gain_current: Label = $StatsPanel/HBoxContainer/Values/NitroGain
+
 
 @onready var life_new: Label = $StatsPanel/HBoxContainer/NewValues/Life
-@onready var fuel_tank_new: Label = $StatsPanel/HBoxContainer/NewValues/FuelTank
 @onready var speed_new: Label = $StatsPanel/HBoxContainer/NewValues/Speed
 @onready var torque_new: Label = $StatsPanel/HBoxContainer/NewValues/Torque
 @onready var drift_new: Label = $StatsPanel/HBoxContainer/NewValues/Drift
 @onready var dmg_new: Label = $StatsPanel/HBoxContainer/NewValues/Dmg
-@onready var dash_lenght_new: Label = $StatsPanel/HBoxContainer/NewValues/DashLenght
-@onready var dash_dmg_new: Label = $StatsPanel/HBoxContainer/NewValues/DashDmg
-@onready var nitro_tank_new: Label = $StatsPanel/HBoxContainer/NewValues/NitroTank
-@onready var nitro_gain_new: Label = $StatsPanel/HBoxContainer/NewValues/NitroGain
+
 
 # ---- Grid ----
 var row_parts : Array[BoostData] = []   # one per row, same order as the rows
@@ -110,32 +93,18 @@ func _ready() -> void:
 		undo_hint_label.text = tr("LEVELUP_UNDO_HINT")
 
 	life_bar.max_value = StatsManager.max_life
-	fuel_bar.max_value = StatsManager.max_fuel
 	speed_bar.max_value = StatsManager.display_max_speed
 	torque_bar.max_value = StatsManager.max_torque
 	drift_bar.max_value = StatsManager.max_drift_score
 	damages_bar.max_value = StatsManager.max_damages
-	dash_dmg_bar.max_value = StatsManager.max_dash_damages
-	dash_duration_bar.max_value = StatsManager.max_dash_duration
-	nitro_gain_bar.max_value = StatsManager.max_nitro_up
-	nitro_tank_bar.max_value = StatsManager.max_nitro_tank
+
 
 	life_bar_new.max_value = StatsManager.max_life
-	fuel_bar_new.max_value = StatsManager.max_fuel
 	speed_bar_new.max_value = StatsManager.display_max_speed
 	torque_bar_new.max_value = StatsManager.max_torque
 	drift_bar_new.max_value = StatsManager.max_drift_score
 	damages_bar_new.max_value = StatsManager.max_damages
-	dash_dmg_bar_new.max_value = StatsManager.max_dash_damages
-	dash_duration_bar_new.max_value = StatsManager.max_dash_duration
-	nitro_gain_bar_new.max_value = StatsManager.max_nitro_up
-	nitro_tank_bar_new.max_value = StatsManager.max_nitro_tank
 
-	dash_dmg_bar.value = car.dash_dmg_bonus.get_value()
-	dash_duration_bar.value = car.dash_duration.get_value()
-	nitro_gain_bar.value = car.nitro_up.get_value()
-	nitro_tank_bar.value = car.max_nitro.get_value()
-	fuel_bar.value = car.max_fuel.get_value()
 	_refresh_current_bars()
 
 	_build_grid()
@@ -452,18 +421,8 @@ func get_modified_bar(boost : BoostData, target_stat_idx : int) -> ProgressBar:
 			return life_bar_new
 		boost.Target_Stats.CAR_DMG:
 			return damages_bar_new
-		boost.Target_Stats.MAX_FUEL:
-			return fuel_bar_new
 		boost.Target_Stats.DRIFT_TURN_BONUS:
 			return drift_bar_new
-		boost.Target_Stats.DASH_DMG_BONUS:
-			return dash_dmg_bar_new
-		boost.Target_Stats.DASH_DURATION:
-			return dash_duration_bar_new
-		boost.Target_Stats.NITRO_UP:
-			return nitro_gain_bar_new
-		boost.Target_Stats.MAX_NITRO:
-			return nitro_tank_bar_new
 	return null
 
 
@@ -477,18 +436,8 @@ func get_modified_label(boost : BoostData, target_stat_idx : int) -> Label:
 			return life_new
 		boost.Target_Stats.CAR_DMG:
 			return dmg_new
-		boost.Target_Stats.MAX_FUEL:
-			return fuel_tank_new
 		boost.Target_Stats.DRIFT_TURN_BONUS:
 			return drift_new
-		boost.Target_Stats.DASH_DMG_BONUS:
-			return dash_dmg_new
-		boost.Target_Stats.DASH_DURATION:
-			return dash_lenght_new
-		boost.Target_Stats.NITRO_UP:
-			return nitro_gain_new
-		boost.Target_Stats.MAX_NITRO:
-			return nitro_tank_new
 	return null
 
 
@@ -502,18 +451,8 @@ func get_current_bar(boost : BoostData, target_stat_idx : int) -> ProgressBar:
 			return life_bar
 		boost.Target_Stats.CAR_DMG:
 			return damages_bar
-		boost.Target_Stats.MAX_FUEL:
-			return fuel_bar
 		boost.Target_Stats.DRIFT_TURN_BONUS:
 			return drift_bar
-		boost.Target_Stats.DASH_DMG_BONUS:
-			return dash_dmg_bar
-		boost.Target_Stats.DASH_DURATION:
-			return dash_duration_bar
-		boost.Target_Stats.NITRO_UP:
-			return nitro_gain_bar
-		boost.Target_Stats.MAX_NITRO:
-			return nitro_tank_bar
 	return null
 
 
@@ -540,37 +479,22 @@ func _show_bar_preview(current_bar : ProgressBar, modified_bar : ProgressBar, mo
 
 func reset_values() -> void : 
 	life_bar_new.value = life_bar.value
-	fuel_bar_new.value = fuel_bar.value
 	speed_bar_new.value = speed_bar.value
 	torque_bar_new.value = torque_bar.value
 	drift_bar_new.value = drift_bar.value
 	damages_bar_new.value = damages_bar.value
-	dash_dmg_bar_new.value = dash_dmg_bar.value
-	dash_duration_bar_new.value = dash_duration_bar.value
-	nitro_gain_bar_new.value = nitro_gain_bar.value
-	nitro_tank_bar_new.value = nitro_tank_bar.value
 	
 	life_current.text = str(int(car.max_life.get_value()))
-	fuel_tank_current.text = str(int(car.max_fuel.get_value()))
 	speed_current.text = str(int(car.max_speed.get_value()))
 	torque_current.text = str(int(car.acceleration.get_value()))
 	drift_current.text = str(roundi(StatsManager.get_drift_score(car)))
 	dmg_current.text = str(int(car.dmg.get_value()))
-	dash_lenght_current.text = str(int(car.dash_duration.get_value()))
-	dash_dmg_current.text = str(int(car.dash_dmg_bonus.get_value()))
-	nitro_tank_current.text = str(int(car.max_nitro.get_value()))
-	nitro_gain_current.text = str(int(car.nitro_up.get_value()))
 	
 	life_new.text = ""
-	fuel_tank_new.text = ""
 	speed_new.text = ""
 	torque_new.text = ""
 	drift_new.text = ""
 	dmg_new.text = ""
-	dash_lenght_new.text = ""
-	dash_dmg_new.text = ""
-	nitro_tank_new.text = ""
-	nitro_gain_new.text = ""
 
 
 func set_stylebox(sb : StyleBox, color : Color) -> void:

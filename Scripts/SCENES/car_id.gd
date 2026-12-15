@@ -38,7 +38,6 @@ func _input(event: InputEvent) -> void:
 
 
 func update_car_data() -> void:
-
 	CarManager.selected_car = CarManager.all_cars[i]
 	locked_rect.visible = false if CarManager.selected_car.is_unlocked else true
 	icon.texture = CarManager.selected_car.car_sprite

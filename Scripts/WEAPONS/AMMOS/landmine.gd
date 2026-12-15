@@ -19,9 +19,13 @@ var sprite_base_scale : Vector2 = Vector2.ONE  # the flight scales the sprite on
 @onready var camera_2d: Camera2D = $/root/World/Car/Camera2D
 @onready var trigger_area: Area2D = $TriggerArea
 
-@export var explosion_event_path: String = "event:/SX/Plr/Weapons/sx_uni_plr_car_dynamite_explosion"
+@export var explosion_event_path: String = "event:/SX/Plr/Weapons/sx_uni_plr_mine_explosion"
 var explosion_event_description: FmodEventDescription = null  # cached once: no path lookup per shot
-
+@export var beep_event_path : String = "event:/SX/Plr/Weapons/sx_uni_plr_mine_beep"
+@export var beep_delay : float = 0.25  # seconds between the beep and the blast (0 = together)
+var beep_event_description : FmodEventDescription = null
+var beep_time_left : float = 0.0
+var beeping : bool = false
 var game_paused : bool = false
 
 
@@ -39,6 +43,8 @@ func _ready() -> void:
 	
 	damages = int(mine_data.dmg.get_value())
 	sprite_base_scale = animation_mine.scale
+	beep_event_description = AudioMaster.get_event_description(beep_event_path)
+	set_process(false)  # only counts down between the beep and the blast
 
 
 func _on_game_paused(game_on_pause : bool) -> void:
@@ -92,7 +98,7 @@ func explosion()-> void:
 	explosion_area.set_deferred("monitorable", false)
 
 	# The FMOD sound lives on its own: the mine can go now
-	_play_explosion_sound()
+	_play_sound_here(explosion_event_description)
 	queue_free()
 
 
@@ -120,7 +126,7 @@ func _on_explosion_area_shape_entered(_area_rid: RID, area: Area2D, _area_shape_
 func _on_trigger_area_entered(area: Area2D) -> void:
 	if area.is_in_group("ennemies") :
 		if targets.has(area):
-			explosion()
+			_start_beep()
 
 
 func _on_explosion_area_entered(area: Area2D) -> void:
@@ -136,12 +142,34 @@ func _on_explosion_area_exited(area: Area2D) -> void:
 					targets.remove_at(i)
 
 
-## FMOD event at the explosion position, independent of this node (freed right after).
+## FMOD event at the mine position, independent of this node (freed right after the blast).
 ## Released at once: FMOD destroys the instance when the sound has finished
-func _play_explosion_sound() -> void:
-	if explosion_event_description == null:
+func _play_sound_here(description : FmodEventDescription) -> void:
+	if description == null:
 		return
-	var explosion_event: FmodEvent = FmodServer.create_event_instance_from_description(explosion_event_description)
-	explosion_event.set_2d_attributes(Transform2D(0.0, global_position))
-	explosion_event.start()
-	explosion_event.release()
+	var sound_event : FmodEvent = FmodServer.create_event_instance_from_description(description)
+	sound_event.set_2d_attributes(Transform2D(0.0, global_position))
+	sound_event.start()
+	sound_event.release()
+
+
+## Enemy on the mine: beep first, then the blast after beep_delay (paused with the game)
+func _start_beep() -> void:
+	if beeping or expl_limitor >= 1:
+		return
+	beeping = true
+	_play_sound_here(beep_event_description)
+	if beep_delay <= 0.0:
+		explosion()
+		return
+	beep_time_left = beep_delay
+	set_process(true)
+
+
+func _process(delta : float) -> void:
+	if game_paused:
+		return
+	beep_time_left -= delta
+	if beep_time_left <= 0.0:
+		set_process(false)
+		explosion()

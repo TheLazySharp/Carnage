@@ -23,6 +23,10 @@ var tire_marks : Array[TireMarks] = []
 var mark_base_tint : Color = Color.WHITE  # emitter tint from the inspector, dimmed for the auto slide
 var mark_base_lifetime : float = 4.0      # emitter lifetime from the inspector, used by the auto slide
 
+@export_group("Drift damping")
+## Forward speed lost while drifting WITHOUT steering (share per second)
+@export var straight_drift_damping : float = 0.6
+
 @export_group("Drift release")
 ## Lateral grip right after releasing a drift (0.11 = previous behaviour). Lower = the car keeps sliding
 @export var release_grip : float = 0.11
@@ -79,7 +83,6 @@ var skid_smoke_active : bool = false
 @export var charge_tier_time : float = 0.9   # seconds of drifting per tier
 var charge_colors : Array[Color] = []
 @export var enable_charge_boost : bool = true
-@export var boost_per_tier : float = 70.0            # velocity kick per tier on release (currently unused)
 @export var boost_max_speed_per_tier : float = 0.1   # +10% temporary max speed per tier
 @export var boost_torque : float = 2.0               # temporary acceleration multiplier on release
 @export var boost_duration : float = 0.6
@@ -117,12 +120,7 @@ var exit_time_left : float = 0.0  # > 0 right after a drift release
 var was_recovering : bool = false
 
 var current_grip : float = 0.0
-var drift_grip : float = 0.0
-var normal_grip : float = 0.0
-var max_drift_damping : float = 0.0
-var min_drift_speed : float = 0.0
-var snap_grip : float = 0.0
-var snap_speed : float = 0.0
+
 
 # ---------------- SKID ----------------
 var rear_left : Marker2D
@@ -169,13 +167,7 @@ func init_drift(car_node : CharacterBody2D, data : CarData, p_rear_left : Marker
 	rear_left = p_rear_left
 	rear_right = p_rear_right
 	charge_colors = data.charge_colors
-	drift_grip = player.drift_grip
-	normal_grip = player.normal_grip
-	max_drift_damping = player.max_drift_damping
-	min_drift_speed = player.min_drift_speed
-	snap_grip = player.snap_grip
-	snap_speed = player.snap_speed
-	current_grip = normal_grip
+	current_grip = player.normal_grip
 
 	# Tire marks: the emitters live under the rear wheel markers, their marks under SkidMarks
 	tire_marks.clear()
@@ -218,28 +210,23 @@ func update_drift(delta : float, input_drifting : bool, p_forward_velocity : Vec
 		var steer_ok : bool
 		if sliding:
 			speed_ok = p_velocity.length() >= player.unscaled_speed() * slide_speed_ratio * 0.9
-			steer_ok = abs(steer) >= slide_steer_threshold - 0.15
+			steer_ok = absf(steer) >= slide_steer_threshold - 0.15
 		else:
 			speed_ok = p_velocity.length() >= player.unscaled_speed() * slide_speed_ratio
-			steer_ok = abs(steer) >= slide_steer_threshold
+			steer_ok = absf(steer) >= slide_steer_threshold
 		sliding = speed_ok and steer_ok
 	else:
 		sliding = false
 
 	# ------------------- SLIDE & DAMPING (drift and auto-slide, slide at reduced strength)
-	if (drifting or sliding) and forward_velocity.length() > min_drift_speed:
-		if p_velocity.length() > 10:
-			var slip_angle : float = clamp(abs(p_velocity.angle_to(p_forward)) / (PI / 2), 0.0, 1.0)
-			var damping : float
-			var forward_damp : float = 1.0
-			if abs(steer) > 0.05:
-				damping = lerp(0.0, max_drift_damping, slip_angle)
-			else:
-				forward_damp = 0.99
-				damping = 0.0
-			if sliding:
-				damping *= slide_damping_mult
-			forward_velocity *= (1.0 - damping * delta) * forward_damp
+	if (drifting or sliding) and forward_velocity.length() > player.min_drift_speed and p_velocity.length() > 10.0:
+		var damping : float = straight_drift_damping
+		if absf(steer) > 0.05:
+			var slip_angle : float = clampf(absf(p_velocity.angle_to(p_forward)) / (PI * 0.5), 0.0, 1.0)
+			damping = player.max_drift_damping * slip_angle
+		if sliding:
+			damping *= slide_damping_mult
+		forward_velocity *= 1.0 - damping * delta
 
 	# Drift exit window: the grip comes back at its own speed, normal driving keeps grip_recovery_speed
 	if was_drifting and !drifting:
@@ -251,35 +238,35 @@ func update_drift(delta : float, input_drifting : bool, p_forward_velocity : Vec
 
 	# ----------------- GRIP -----------------
 	if drifting:
-		current_grip = drift_grip
+		current_grip = player.drift_grip
 	elif sliding:
-		current_grip = lerp(current_grip, slide_grip, slide_grip_lerp * delta)
+		current_grip = lerpf(current_grip, slide_grip, slide_grip_lerp * delta)
 	elif was_drifting:
 		# Drift just released: the grip restarts from release_grip, the car keeps sliding a little
 		current_grip = release_grip
 	elif exit_time_left > 0.0:
-		current_grip = lerp(current_grip, normal_grip, exit_recovery_speed * delta)
+		current_grip = lerpf(current_grip, player.normal_grip, exit_recovery_speed * delta)
 	else:
-		current_grip = lerp(current_grip, normal_grip, grip_recovery_speed * delta)
-	
+		current_grip = lerpf(current_grip, player.normal_grip, grip_recovery_speed * delta)
+
 	lateral_velocity = lateral_velocity.lerp(Vector2.ZERO, current_grip)
-	
-		# ----------------- SLIP INTENSITY (skid width, smoke) -----------------
+
+	# ----------------- SLIP INTENSITY (skid width, smoke) -----------------
 	var target_slip : float = 0.0
 	if p_velocity.length_squared() > 100.0:
 		target_slip = clampf(absf(p_velocity.angle_to(p_forward)) / deg_to_rad(slip_reference_deg), 0.0, 1.0)
 	elif drifting:
 		target_slip = 1.0  # spinning almost in place: full slip
 	slip_ratio = lerpf(slip_ratio, target_slip, minf(slip_smoothing * delta, 1.0))
-	
-	
+
 	# ----------------- SKIDS -----------------
 	# Drift released: the mini-turbo fires now, even if the skid goes on while the tires grip again
 	if was_drifting and !drifting:
 		apply_charge_boost()
 	# Tires fighting for grip after a drift: skids, smoke and squeal go on until the grip is back
+	var recovery_end_grip : float = player.normal_grip * recovery_end_ratio
 	recovering = !drifting and !sliding and skidding_last_frame and !skid_is_slide \
-			and current_grip < normal_grip * recovery_end_ratio \
+			and current_grip < recovery_end_grip \
 			and lateral_velocity.length() > recovery_min_lateral_speed
 	var skidding : bool = drifting or sliding or recovering
 
@@ -291,11 +278,10 @@ func update_drift(delta : float, input_drifting : bool, p_forward_velocity : Vec
 		start_skid(sliding)
 	elif skidding:
 		update_light_trails()
-		
 
 	# The squeal fades out as the grip comes back
 	if recovering:
-		var recovery_left : float = 1.0 - current_grip / (normal_grip * recovery_end_ratio)
+		var recovery_left : float = 1.0 - current_grip / recovery_end_grip
 		_set_drift_sound(drift_sound_volume * maxf(recovery_left, 0.05), sent_drift_pitch)
 	elif drifting:
 		# Sharper and louder as the car gets sideways
@@ -327,22 +313,18 @@ func update_drift(delta : float, input_drifting : bool, p_forward_velocity : Vec
 			rumble_slip = clampf(absf(p_velocity.angle_to(p_forward)) / (PI * 0.5), 0.0, 1.0)
 		Haptics.set_continuous(rumble_slip * drift_rumble_weak, rumble_slip * rumble_slip * drift_rumble_strong)
 	elif recovering:
-		var recovery_left : float = exit_time_left / exit_recovery_duration
-		Haptics.set_continuous(recovery_left * drift_rumble_weak, 0.0)
+		var rumble_left : float = exit_time_left / exit_recovery_duration
+		Haptics.set_continuous(rumble_left * drift_rumble_weak, 0.0)
 	elif was_drifting or was_recovering:
 		Haptics.set_continuous(0.0, 0.0)
 		Haptics.pulse(0.0, grip_catch_rumble, 0.1)
 	was_recovering = recovering
 
 	was_drifting = drifting
-	
 	skidding_last_frame = skidding
-	player.drifting = drifting
 
 	if drifting and spikes_drop_timer.is_stopped():
 		spikes_drop_timer.start()
-		
-	
 	if !drifting:
 		spikes_drop_timer.stop()
 
@@ -456,8 +438,9 @@ func apply_charge_boost() -> void:
 		# Refresh instead of stacking if two drifts are released within boost_duration
 		player.max_speed.remove_modifiers_from("drift_charge_boost")
 		player.acceleration.remove_modifiers_from("drift_charge_accel_boost")
-		var boost_mod : Modifier = Modifier.new(1.0 + boost_max_speed_per_tier * charge_tier, Modifier.Type.PERCENT_MULT, "drift_charge_boost", boost_duration)
-		var torque_mod : Modifier = Modifier.new(boost_torque, Modifier.Type.PERCENT_MULT, "drift_charge_accel_boost", boost_duration)
+		# PERCENT_MULT applies (1 + value): pass the bonus, not the factor
+		var boost_mod : Modifier = Modifier.new(boost_max_speed_per_tier * charge_tier, Modifier.Type.PERCENT_MULT, "drift_charge_boost", boost_duration)
+		var torque_mod : Modifier = Modifier.new(boost_torque - 1.0, Modifier.Type.PERCENT_MULT, "drift_charge_accel_boost", boost_duration)
 		player.max_speed.add_temp_modifier(boost_mod)
 		player.acceleration.add_temp_modifier(torque_mod)
 

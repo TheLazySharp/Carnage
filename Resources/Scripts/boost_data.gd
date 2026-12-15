@@ -137,12 +137,9 @@ func get_stat_string(stat : Target_Stats) -> String:
 		Target_Stats.ACCELERATION: return "Acceleration"
 		Target_Stats.MAX_SPEED: return "Max Speed"
 		Target_Stats.MAX_LIFE: return "Max Life"
-		Target_Stats.MAX_FUEL: return "Max Fuel"
-		Target_Stats.MAX_NITRO: return "Max Nitro"
 		Target_Stats.CAR_DMG: return "Car Damages"
 		Target_Stats.DASH_DMG_BONUS: return "Dash Damages"
 		Target_Stats.DASH_DURATION: return "Dash Duration"
-		Target_Stats.NITRO_UP: return "Nitro gain"
 		Target_Stats.COLLECT_RADIUS: return "Collect Radius"
 		Target_Stats.DRIFT_TURN_BONUS: return "Drift Turn"
 		Target_Stats.WEAPON_DMG: return "Weapon Damages"
@@ -171,14 +168,11 @@ func get_car_stat(target_stat : Target_Stats, car : CarData) -> Statistic:
 		Target_Stats.ACCELERATION: return car.acceleration
 		Target_Stats.MAX_SPEED: return car.max_speed
 		Target_Stats.MAX_LIFE: return car.max_life
-		Target_Stats.MAX_FUEL: return car.max_fuel
 		Target_Stats.COLLECT_RADIUS: return car.collect_radius
 		Target_Stats.DASH_DMG_BONUS: return car.dash_dmg_bonus
 		Target_Stats.DASH_DURATION: return car.dash_duration
-		Target_Stats.NITRO_UP: return car.nitro_up
 		Target_Stats.DRIFT_TURN_BONUS: return car.drift_turn_bonus
 		Target_Stats.CAR_DMG: return car.dmg
-		Target_Stats.MAX_NITRO: return car.max_nitro
 		Target_Stats.COMBO_STEP: return car.combo_step
 		Target_Stats.DRIFT_CHARGE_SPEED: return car.drift_charge_speed
 		Target_Stats.DRIFT_HIT_POWER: return car.drift_hit_power

@@ -1,13 +1,9 @@
 [gd_scene format=3 uid="uid://bepq3whxkt0bw"]
 
 [ext_resource type="Script" uid="uid://dcm6t5t437et1" path="res://Scripts/SCENES/score_screen.gd" id="1_23r8h"]
-[ext_resource type="AudioStream" uid="uid://c7gy36h1hdi1p" path="res://Assets/Audio/SFX/Impact/bullet_impact.mp3" id="2_1rf3y"]
 [ext_resource type="FontFile" uid="uid://bqk71gepgfgby" path="res://Fonts/Race Sport.ttf" id="2_vl61d"]
-[ext_resource type="AudioStream" uid="uid://dwrv0yy7gj1p0" path="res://Assets/Audio/SFX/Impact/sword_impact.mp3" id="3_0rwg5"]
 [ext_resource type="Script" uid="uid://dsywnht7uy5au" path="res://Scripts/FONTS/GUI_title.gd" id="3_6fehf"]
-[ext_resource type="AudioStream" uid="uid://dcs41hr6yu2n" path="res://Assets/Audio/SFX/Coins/Cash_register.mp3" id="4_0rwg5"]
 [ext_resource type="Script" uid="uid://b8qqt5xnga56x" path="res://Scripts/FONTS/GUI_menu.gd" id="4_2v65v"]
-[ext_resource type="AudioStream" uid="uid://8g53lm18egk6" path="res://Assets/Audio/SFX/Weapons/GrenadeExplosion.mp3" id="4_7n2vd"]
 [ext_resource type="FontFile" uid="uid://clqmp3rgaclrm" path="res://Fonts/Oxanium-Bold.ttf" id="7_1rf3y"]
 [ext_resource type="Texture2D" uid="uid://pi1q3pv4wn13" path="res://Assets/Items/speedometer.png" id="7_2v65v"]
 [ext_resource type="Script" uid="uid://dictxjasb63jo" path="res://Scripts/FONTS/GUI_text_24.gd" id="8_0rwg5"]
@@ -24,10 +20,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_23r8h")
-quantity_sfx = ExtResource("2_1rf3y")
-score_sfx = ExtResource("3_0rwg5")
-total_sfx = ExtResource("4_7n2vd")
-dollar_sfx = ExtResource("4_0rwg5")
 step_delay = 0.5
 needle_fill_speed = 0.8
 dollars_row = NodePath("Stats/EndGameStats/Dollars")

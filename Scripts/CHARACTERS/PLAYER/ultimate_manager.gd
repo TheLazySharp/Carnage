@@ -14,7 +14,7 @@ var charge: float = 0.0  # 0..1, ready at 1
 var combo_multiplier: float = 1.0
 var game_paused: bool = false
 @export var ult_ready_animation: StringName = &"ult_rdy"  # loops while the gauge is full
-@export var ult_ready_event_path: String = ""               # FMOD event started when the gauge gets full, stopped otherwise (empty = no sound)
+@export var ult_ready_event_path: String = "event:/SX/Plr/Weapons/sx_uni_plr_ultimate_ready"
 
 const FMOD_STOP_ALLOW_FADEOUT: int = 0  # FMOD_STUDIO_STOP_ALLOWFADEOUT: lets the event play its fade-out
 var ult_ready_event: FmodEvent = null

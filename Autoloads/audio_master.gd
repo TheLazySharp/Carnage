@@ -11,7 +11,7 @@ const UI_FOCUS_EVENT : String = "event:/SX/Ui/Menu/sx_menu_ui_mouseover"
 const FOCUS_AFTER_CLICK_MUTE_MS : int = 150  # focus grabbed by a menu right after a click stays silent
 
 const UI_BACK_EVENT : String = "event:/SX/Ui/Menu/sx_menu_ui_back"
-const UI_TAB_EVENT : String = "event:/SX/Ui/Menu/sx_menu_ui_click"
+const UI_TAB_EVENT : String = "event:/SX/Plr/sx_uni_plr_maneuver_loadout_management_click"
 
 const UI_BUY_EVENT : String = "event:/SX/Ui/In-game/sx_uni_ui_buying_action_click"
 const UI_CANNOT_BUY_EVENT : String = "event:/SX/Ui/In-game/sx_uni_ui_not_enough_gas_click"

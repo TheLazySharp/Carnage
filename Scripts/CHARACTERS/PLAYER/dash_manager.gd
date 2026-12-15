@@ -11,23 +11,17 @@ signal dash_ended
 
 const DASH_BUFFER_TIME : float = 0.15
 const ANTICIPATION_TIME : float = 0.09      # seconds real time before propulsion
-const HITSTOP_SCALE : float = 0.08
 const HITSTOP_DURATION : float = 0.08       # seconds real time (ignore time_scale)
-const DASH_FRICTION : float = 10.0
 
 # ---------------- SUSTAINED BOOST (NFSU2 style) ----------------
 const NITRO_TICK_TIME : float = 0.3        # seconds between two nitro units
-const NITRO_TICK_COST : int = 10             # nitro units burnt per tick
 const BLOOD_TICK_COST : int = 8            # nitro units burnt per tick
 const BLOOD_COST_THRESHOLD : int = 10            # nitro units burnt per tick
-const MIN_NITRO_TO_START : int = 10         # nitro needed to ignite. Set to max_nitro for a "full gauge only" rule
 const MIN_BOOST_TIME : float = 0.12         # floor duration so a tap still feels good
 const DASH_ACTION : StringName = &"dash"
 
 const MOD_DMG : String = "dmg_dash_bonus"
 const MOD_SPEED : String = "max_speed_dash_modifier"
-const MOD_TORQUE : String = "torque_dash_modifier"
-
 const MOD_CHARGE_SPEED : String = "drift_charge_boost"
 const MOD_CHARGE_TORQUE : String = "drift_charge_accel_boost"
 
@@ -42,12 +36,10 @@ var dash_timer : float = 0.0                # fixed duration path only
 var boost_time : float = 0.0                # elapsed boost time, drives MIN_BOOST_TIME
 var nitro_timer : float = 0.0
 var buffer_timer : float = 0.0
-var original_friction : float = 0.0
 
 @export_group("Dash tuning")
 @export var dash_kick_ratio : float = 0.35   # instant kick as a ratio of max speed (was 1.0)
 @export var dash_speed_mult : float = 0.5   # max speed cap during dash (was 1.25)
-@export var dash_torque_mult : float = 0.3   # acceleration mult during dash (was 1.6)
 @export var boost_accel : float = 650.0      # continuous forward push while held (was 900.0)
 
 
@@ -74,7 +66,12 @@ func try_timed_dash() -> void:
 
 
 func dash_available() -> bool:
-	return !is_dashing and !is_preparing and player.current_life > BLOOD_COST_THRESHOLD  # not enough survivor blood: no dash
+	if is_dashing or is_preparing:
+		return false
+	# No driver in the map test scenes: free dash
+	if player == null:
+		return true
+	return player.current_life > BLOOD_COST_THRESHOLD  # not enough survivor blood: no dash
 
 
 
@@ -115,7 +112,7 @@ func execute_dash(p_sustained : bool) -> void:
 	# A dash replaces any active mini-turbo: the two boosts never stack
 	car_res.max_speed.remove_modifiers_from(MOD_CHARGE_SPEED)
 	car_res.acceleration.remove_modifiers_from(MOD_CHARGE_TORQUE)
-	
+
 	buffer_timer = 0.0
 
 	if enable_anticipation:
@@ -140,13 +137,10 @@ func execute_dash(p_sustained : bool) -> void:
 
 	car_res.dmg.add_modifier(Modifier.new(car_res.dash_dmg_bonus.get_value(), Modifier.Type.PERCENT_MULT, MOD_DMG))
 	car_res.max_speed.add_modifier(Modifier.new(dash_speed_mult, Modifier.Type.PERCENT_MULT, MOD_SPEED))
-	car_res.acceleration.add_modifier(Modifier.new(dash_torque_mult, Modifier.Type.PERCENT_MULT, MOD_TORQUE))
 
 	# Softer kick: a fraction of max speed instead of a full max-speed teleport
 	car.velocity += Vector2.RIGHT.rotated(car.rotation) * car_res.unscaled_speed() * dash_kick_ratio
 
-	original_friction = car.friction
-	car.friction = DASH_FRICTION
 	dash_timer = car_res.dash_duration.get_value()
 	is_dashing = true
 
@@ -161,15 +155,16 @@ func end_dash() -> void:
 
 	car_res.dmg.remove_modifiers_from(MOD_DMG)
 	car_res.max_speed.remove_modifiers_from(MOD_SPEED)
-	car_res.acceleration.remove_modifiers_from(MOD_TORQUE)
 
-	car.friction = original_friction
 	dash_ended.emit()
 
 
 ## One tick of survivor blood, taken only if he keeps at least 1 after it.
 ## False = not enough: nothing taken, the caller stops (or never starts) the dash
 func consume_survivor_blood() -> bool:
+	# No driver in the map test scenes: free dash
+	if player == null:
+		return true
 	if player.current_life <= BLOOD_TICK_COST:
 		return false
 	SignalManager.emit_signal("survivor_blood_consummed", BLOOD_TICK_COST)

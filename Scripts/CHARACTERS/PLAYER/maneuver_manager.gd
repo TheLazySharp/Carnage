@@ -17,7 +17,6 @@ const MANEUVER_NAMES: PackedStringArray = [
 @export var rear_right: Marker2D
 
 @export_group("Inputs")
-@export var drift_action: StringName = &"drift"
 @export var throttle_action: StringName = &"accelerate"
 @export var brake_action: StringName = &"brake"
 @export var horn_action: StringName = &"horn"
