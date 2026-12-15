@@ -30,6 +30,7 @@
 		</relationship>
 		<relationship name="groupTracks">
 			<destination>{ea302c83-784c-42a6-8025-57c2e87551e8}</destination>
+			<destination>{cb084db4-412f-4074-ad07-8c21eaf258de}</destination>
 		</relationship>
 		<relationship name="timeline">
 			<destination>{3e3f99d0-187c-44f0-82da-aeeb857aae67}</destination>
@@ -69,9 +70,18 @@
 			<destination>{5ada70b8-5c91-4e4b-8d91-fcfad199c552}</destination>
 		</relationship>
 	</object>
+	<object class="GroupTrack" id="{cb084db4-412f-4074-ad07-8c21eaf258de}">
+		<relationship name="modules">
+			<destination>{6b51601e-b629-45f4-b890-fb7354207833}</destination>
+		</relationship>
+		<relationship name="mixerGroup">
+			<destination>{82c090cf-7588-4321-ba5a-474d266c0c1c}</destination>
+		</relationship>
+	</object>
 	<object class="Timeline" id="{3e3f99d0-187c-44f0-82da-aeeb857aae67}">
 		<relationship name="modules">
 			<destination>{12aede3e-ad72-400a-a1c5-40099d47d497}</destination>
+			<destination>{6b51601e-b629-45f4-b890-fb7354207833}</destination>
 		</relationship>
 		<relationship name="markers">
 			<destination>{a76b36d8-3cc5-4964-94bc-f2134d446c35}</destination>
@@ -107,7 +117,7 @@
 	</object>
 	<object class="EventMixerGroup" id="{5ada70b8-5c91-4e4b-8d91-fcfad199c552}">
 		<property name="volume">
-			<value>-18</value>
+			<value>-26</value>
 		</property>
 		<property name="name">
 			<value>Audio 1</value>
@@ -117,6 +127,37 @@
 		</relationship>
 		<relationship name="panner">
 			<destination>{1a968714-b168-45cb-adbc-0620b9f0dd5a}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{3d7921fd-feb9-47d7-91cb-bc2521011fa1}</destination>
+		</relationship>
+	</object>
+	<object class="SingleSound" id="{6b51601e-b629-45f4-b890-fb7354207833}">
+		<property name="isAsync">
+			<value>true</value>
+		</property>
+		<property name="length">
+			<value>16.643020833333335</value>
+		</property>
+		<property name="looping">
+			<value>true</value>
+		</property>
+		<relationship name="audioFile">
+			<destination>{e8797f82-5e50-4429-b29f-609297b3f2ce}</destination>
+		</relationship>
+	</object>
+	<object class="EventMixerGroup" id="{82c090cf-7588-4321-ba5a-474d266c0c1c}">
+		<property name="volume">
+			<value>-17</value>
+		</property>
+		<property name="name">
+			<value>Audio 2</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{00f40385-9d17-405e-beac-174c389001da}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{cb7e420d-d58f-4f46-af06-1f2c1100e3f0}</destination>
 		</relationship>
 		<relationship name="output">
 			<destination>{3d7921fd-feb9-47d7-91cb-bc2521011fa1}</destination>
@@ -164,9 +205,16 @@
 	<object class="MixerBusEffectChain" id="{2c4dc385-2229-42da-a607-c886eaf3416b}">
 		<relationship name="effects">
 			<destination>{7062d4cd-8c56-4616-a1b3-37eb385ef4db}</destination>
+			<destination>{c325fd70-cd21-4f3e-a2d6-9051c9b9d719}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{1a968714-b168-45cb-adbc-0620b9f0dd5a}" />
+	<object class="MixerBusEffectChain" id="{00f40385-9d17-405e-beac-174c389001da}">
+		<relationship name="effects">
+			<destination>{b0983cdb-d3e9-4748-b11b-83c36e6f3649}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{cb7e420d-d58f-4f46-af06-1f2c1100e3f0}" />
 	<object class="MixerBusFader" id="{64f3f544-eea7-4643-8b3a-8234432ff6c4}" />
 	<object class="MultibandEqEffect" id="{ab0397ea-652b-4f1c-9070-253ffbadba3c}">
 		<property name="filterTypeA">
@@ -202,6 +250,15 @@
 		</relationship>
 	</object>
 	<object class="MixerBusFader" id="{7062d4cd-8c56-4616-a1b3-37eb385ef4db}" />
+	<object class="MultibandEqEffect" id="{c325fd70-cd21-4f3e-a2d6-9051c9b9d719}">
+		<property name="frequencyA">
+			<value>255.746063</value>
+		</property>
+		<property name="qualityA">
+			<value>8.95977211</value>
+		</property>
+	</object>
+	<object class="MixerBusFader" id="{b0983cdb-d3e9-4748-b11b-83c36e6f3649}" />
 	<object class="RandomizerModulator" id="{1f763134-fc39-4a08-acce-c9ec3a4c4ce5}">
 		<property name="nameOfPropertyBeingModulated">
 			<value>frequencyB</value>

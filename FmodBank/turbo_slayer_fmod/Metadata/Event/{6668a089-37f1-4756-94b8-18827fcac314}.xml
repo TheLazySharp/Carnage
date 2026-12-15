@@ -141,7 +141,7 @@
 			<value>startOffset</value>
 		</property>
 		<property name="amount">
-			<value>21</value>
+			<value>1.5</value>
 		</property>
 	</object>
 	<object class="MixerBusEffectChain" id="{125c007d-fb83-4ba6-81f1-f1373e119c37}">

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{ed18d764-ccbf-4ac7-90d2-b78b1e0b52ef}">
+		<property name="name">
+			<value>car_type</value>
+		</property>
+		<relationship name="folder">
+			<destination>{72a6a52d-2874-40e4-b238-7bba0dafd5d3}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{82d5dcbc-ecb0-43ff-81f0-64be8d5b8ca4}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{82d5dcbc-ecb0-43ff-81f0-64be8d5b8ca4}">
+		<property name="maximum">
+			<value>3</value>
+		</property>
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>
