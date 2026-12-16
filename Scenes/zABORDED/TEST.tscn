@@ -182,6 +182,7 @@
 [ext_resource type="Texture2D" uid="uid://ct7nbddk1bwct" path="res://Assets/Léonce/VFX/poison_vial.png" id="149_5du53"]
 [ext_resource type="Script" uid="uid://cgtx0miqnk4mx" path="res://Scenes/zABORDED/damage_number_spawner.gd" id="174_sj0kx"]
 [ext_resource type="Texture2D" uid="uid://f5ktrcq3qu2c" path="res://Assets/Léonce/VFX/freeze_shatter_particles.png" id="182_f8r0f"]
+[ext_resource type="Texture2D" uid="uid://ba4strl4u5hil" path="res://Assets/Léonce/VFX/freeze_explosion.png" id="182_ijoew"]
 [ext_resource type="Texture2D" uid="uid://d02snbx2o0rdo" path="res://Assets/Léonce/Pickups/healthpack.png" id="182_qutac"]
 [ext_resource type="Texture2D" uid="uid://defse7ie32o1v" path="res://Assets/Léonce/VFX/freeze_crystals_under.png" id="183_ijoew"]
 [ext_resource type="Texture2D" uid="uid://buhi8jwr0oafm" path="res://Assets/Léonce/Pickups/healthpack_shadow.png" id="183_kdh3o"]
@@ -5504,6 +5505,119 @@ turbulence_noise_scale = 3.19
 offsets = PackedFloat32Array(0.1919192, 0.6666667)
 colors = PackedColorArray(0.9, 0.615, 0, 1, 1, 1, 1, 0)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6osbq"]
+atlas = ExtResource("182_ijoew")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o44es"]
+atlas = ExtResource("182_ijoew")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_037e3"]
+atlas = ExtResource("182_ijoew")
+region = Rect2(192, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p4hkn"]
+atlas = ExtResource("182_ijoew")
+region = Rect2(288, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6ctvm"]
+atlas = ExtResource("182_ijoew")
+region = Rect2(384, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rj4p6"]
+atlas = ExtResource("182_ijoew")
+region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ugyns"]
+atlas = ExtResource("182_ijoew")
+region = Rect2(576, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbp2m"]
+atlas = ExtResource("182_ijoew")
+region = Rect2(672, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ys7a8"]
+atlas = ExtResource("182_ijoew")
+region = Rect2(768, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ftem8"]
+atlas = ExtResource("182_ijoew")
+region = Rect2(864, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ssbs"]
+atlas = ExtResource("182_ijoew")
+region = Rect2(960, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qo741"]
+atlas = ExtResource("182_ijoew")
+region = Rect2(1056, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7opuw"]
+atlas = ExtResource("182_ijoew")
+region = Rect2(1152, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ph81u"]
+atlas = ExtResource("182_ijoew")
+region = Rect2(1248, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8c3e"]
+atlas = ExtResource("182_ijoew")
+region = Rect2(1344, 0, 96, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_881lp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6osbq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o44es")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_037e3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p4hkn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6ctvm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rj4p6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ugyns")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbp2m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ys7a8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ftem8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ssbs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qo741")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7opuw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ph81u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8c3e")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 55.0
+}]
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_881lp"]
 particles_animation = true
 particles_anim_h_frames = 10
@@ -8745,7 +8859,7 @@ wear_lines = Array[ExtResource("74_5dgyk")]([SubResource("Resource_v1ttx")])
 stamp_color = Color(0.11995789, 0.12939501, 0.11681192, 0.654902)
 detail_color = Color(0.038397167, 0.038397167, 0.03839716, 1)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D2" unique_id=719153823]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D2" unique_id=1411036052]
 modulate = Color(0.21960784, 0.21960784, 0.21960784, 0.61960787)
 
 [node name="RoadBrushPath2D" type="Path2D" parent="Land_layers/Roads" unique_id=1520984235]
@@ -8778,10 +8892,10 @@ modulate = Color(0.10013283, 0.111220814, 0.100132935, 0.654902)
 [node name="DetailLayer" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=859240602]
 modulate = Color(0.654902, 0.654902, 0.654902, 0.039215688)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=780812360]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=1517464293]
 modulate = Color(0.1882353, 0.1882353, 0.1882353, 0.12941177)
 
-[node name="WearLine_1" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=1075203143]
+[node name="WearLine_1" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D" unique_id=1932257340]
 modulate = Color(0.05490196, 0.05490196, 0.05490196, 0.20392157)
 
 [node name="RoadBrushPath2D3" parent="Land_layers/Roads" unique_id=1071800667 instance=ExtResource("83_3js2r")]
@@ -8798,7 +8912,7 @@ wear_lines = Array[ExtResource("74_5dgyk")]([SubResource("Resource_v1ttx")])
 stamp_color = Color(0.11995789, 0.12939501, 0.11681192, 0.654902)
 detail_color = Color(0.038397167, 0.038397167, 0.03839716, 1)
 
-[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D3" unique_id=1859501508]
+[node name="WearLine_0" type="Node2D" parent="Land_layers/Roads/RoadBrushPath2D3" unique_id=1845646152]
 modulate = Color(0.21960784, 0.21960784, 0.21960784, 0.61960787)
 
 [node name="Player" type="Node2D" parent="." unique_id=1892447495]
@@ -9447,6 +9561,18 @@ hframes = 13
 vframes = 3
 frame = 13
 
+[node name="Freeze Explosion" type="AnimatedSprite2D" parent="FreezePOC" unique_id=1291677652]
+position = Vector2(-4, 1)
+sprite_frames = SubResource("SpriteFrames_881lp")
+frame_progress = 0.28505912
+
+[node name="Sprite2D" type="Sprite2D" parent="FreezePOC" unique_id=1243499444]
+self_modulate = Color(0.6117647, 0.9019608, 0.92941177, 1)
+z_index = 5
+position = Vector2(-6, -3)
+texture = ExtResource("185_io244")
+hframes = 3
+
 [node name="ShatterParticles" type="GPUParticles2D" parent="FreezePOC" unique_id=684759321]
 material = SubResource("CanvasItemMaterial_881lp")
 position = Vector2(-5, 0)
@@ -9489,13 +9615,6 @@ color = Color(0.6117647, 0.9019608, 0.92941177, 1)
 color_ramp = SubResource("Gradient_rrb4x")
 anim_speed_min = 1.0
 anim_speed_max = 1.0
-
-[node name="Sprite2D" type="Sprite2D" parent="FreezePOC/Crystals" unique_id=1243499444]
-self_modulate = Color(0.6117647, 0.9019608, 0.92941177, 1)
-z_index = 5
-position = Vector2(7, -2)
-texture = ExtResource("185_io244")
-hframes = 3
 
 [node name="Sprite2D2" type="Sprite2D" parent="FreezePOC/Crystals" unique_id=115191767]
 self_modulate = Color(0.6117647, 0.9019608, 0.92941177, 1)
