@@ -263,3 +263,6 @@ CREW_FULL_CHOOSE;The car is full: who stays on the road? Be carefull, this survi
 LOADOUT_TAB_CREW;Crew;Équipage
 CREW_DRIVER;Driver;Conducteur
 SURVIVOR_AGE;%d years old;%d ans
+NEXT_LEVEL;Level %d;Niveau %d
+CHOOSE_SURVIVOR;Who will you save?;Qui vas-tu sauver ?
+START_RAID;START;START

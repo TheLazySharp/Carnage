@@ -38,7 +38,7 @@ var scenes_uid: Dictionary[SCENES,String] = {
 	SCENES.COMMANDS : "uid://dayxnnf2ndx5c",
 	SCENES.MISSIONS : "uid://dc6hb14w0yref",
 	SCENES.SURVIVORS : "uid://cui5s6rmjs40o",
-	SCENES.ROADMAP : "uid://dsn18jy5k2in8",
+	SCENES.ROADMAP : "uid://d0w4qldkupg8t",
 	SCENES.SHOP : "uid://cvogwsu4e47t0",
 	SCENES.HOME : "uid://cvkxdbb1u1tw0",
 	SCENES.CAR_LEVELUP : "uid://cum1kdgu8a1di",

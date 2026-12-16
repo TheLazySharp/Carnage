@@ -22,7 +22,7 @@ var raid_music_events : PackedStringArray = PackedStringArray([
 	"event:/MX/mx_city",
 	"event:/MX/mx_desert",
 ])
-const RAID_MUSIC_VOLUME : float = 0.4         # linear, temporary mix until the settings menu (VCA) exists
+const RAID_MUSIC_VOLUME : float = 1         # linear, temporary mix until the settings menu (VCA) exists
 const RAID_MUSIC_PAUSE_RATIO : float = 0.35   # share of RAID_MUSIC_VOLUME kept while the game is paused
 const FMOD_STOP_IMMEDIATE : int = 1           # FMOD_STUDIO_STOP_IMMEDIATE
 
@@ -51,6 +51,7 @@ var last_focused_control : Control = null
 # Event descriptions resolved once, then played without any string lookup
 var ui_event_descriptions : Dictionary[String, FmodEventDescription] = {}
 var last_play_ms_by_event : Dictionary[FmodEventDescription, int] = {}  # rate limit shared by every emitter
+var listener_node : Node2D = null  # the car while a raid runs: unpositioned one-shots play at its position
 var fmod_muted : bool = false  # debug toggle (F7)
 var engine_db : int
 
@@ -254,11 +255,19 @@ func _on_game_paused_music(game_on_pause : bool) -> void:
 func get_event_description(event_path : String) -> FmodEventDescription:
 	return _get_ui_event_description(event_path)
 
-## Null-safe one-shot: a wrong or missing path stays silent instead of crashing
+## Null-safe one-shot. During a raid it plays on the listener (the car): spatialized events stay at full volume
 func play_event(description : FmodEventDescription) -> void:
 	if description == null:
 		return
-	FmodServer.play_one_shot_using_event_description(description)
+	if is_instance_valid(listener_node):
+		FmodServer.play_one_shot_using_event_description_attached(description, listener_node)
+	else:
+		FmodServer.play_one_shot_using_event_description(description)
+
+
+## The car registers itself while it exists: one-shots follow it
+func register_listener(node : Node2D) -> void:
+	listener_node = node
 
 
 ## One-shot shared by many emitters (enemies...): at most one play every min_interval_ms for this event
@@ -270,7 +279,7 @@ func play_event_rate_limited(description : FmodEventDescription, min_interval_ms
 	if now_ms - last_ms < min_interval_ms:
 		return
 	last_play_ms_by_event[description] = now_ms
-	FmodServer.play_one_shot_using_event_description(description)
+	play_event(description)
 
 ## Debug builds only: F7 mutes / unmutes every FMOD sound (Godot's own mute button does not reach FMOD)
 func _input(event : InputEvent) -> void:

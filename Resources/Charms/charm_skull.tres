@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CharmData" format=3 uid="uid://0d6g8w4alby3"]
 
 [ext_resource type="Script" uid="uid://l0s5qkoqkx6p" path="res://Scripts/CHARMS/charm_skull.gd" id="1_tmpcu"]
-[ext_resource type="Texture2D" uid="uid://cg1uypgrykxxb" path="res://Assets/placeholders/Icons/Skillicon1_19.png" id="2_tmpcu"]
+[ext_resource type="Texture2D" uid="uid://bo0ijclpnphjb" path="res://Assets/Léonce/HUD/Charms/skull.png" id="2_tmpcu"]
 [ext_resource type="Script" uid="uid://glp77jy3lf6n" path="res://Resources/Scripts/charm_data.gd" id="3_xu0lw"]
 
 [resource]

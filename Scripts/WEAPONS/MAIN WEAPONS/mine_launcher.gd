@@ -29,6 +29,7 @@ var shot_event_description: FmodEventDescription = null  # cached once: no path 
 var combo_multiplier : float = 1.0
 var pending_multipliers : PackedFloat32Array = PackedFloat32Array()  # one entry per mine still to throw: its damage multiplier
 var drop_timer : float = 0.0
+var active_mines : Array[Node2D] = []  # mines thrown by this launcher still on the ground, oldest first
 @onready var explosives : Node = $"/root/World/Explosives"
 
 func _ready() -> void:
@@ -128,7 +129,23 @@ func _throw_next_mine() -> void:
 	explosives.add_child(landmine)
 	landmine.global_position = start
 	landmine.throw_to(target, throw_duration, throw_scale_peak)
+	_register_mine(landmine)
 	_play_drop_sound()
+	
+	## Mines on the ground capped by the launcher max_projectile: past it, the oldest mine blows up by itself (0 = no limit)
+func _register_mine(landmine : Node2D) -> void:
+	# Mines already blown up (enemy, chain) leave the list
+	for i : int in range(active_mines.size() - 1, -1, -1):
+		var mine : Node2D = active_mines[i]
+		if !is_instance_valid(mine) or mine.is_queued_for_deletion():
+			active_mines.remove_at(i)
+	active_mines.append(landmine)
+	var max_on_ground : int = launcher_data.max_projectile
+	if max_on_ground <= 0:
+		return
+	while active_mines.size() > max_on_ground:
+		var oldest : Node2D = active_mines.pop_front()
+		oldest.explosion()
 	
 ## FMOD one-shot from the cached description, attached to the weapon (follows the car)
 func _play_drop_sound() -> void:

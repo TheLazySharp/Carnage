@@ -31,8 +31,8 @@ var rotten_blood : Color = Color(0.263, 0.0, 0.016)
 var background_color : Color = Color("080503")
 
 var FONTS : Dictionary = {
-	types.TITLE:[VGA_NEW_TEXT,72,dark_yellow],
-	types.TITLE_LOW:[VGA_NEW_TEXT,64,dark_yellow],
+	types.TITLE:[VGA_NEW_TEXT,64,dark_yellow],
+	types.TITLE_LOW:[VGA_NEW_TEXT,56,dark_yellow],
 	
 	types.TIMER:[CARNAGE,16,Color.WHITE],
 	types.READY:[CARNAGE,32,Color.WHITE],

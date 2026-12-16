@@ -561,9 +561,6 @@ frame_progress = 0.8817457
 [node name="GhostTimer" type="Timer" parent="." unique_id=1431349754]
 wait_time = 0.15
 
-[node name="AudioListener2D" type="AudioListener2D" parent="." unique_id=707894945]
-current = true
-
 [node name="Beacon" type="Node2D" parent="." unique_id=1728405434]
 script = ExtResource("21_3arfo")
 
@@ -761,6 +758,9 @@ texture = SubResource("GradientTexture2D_lruus")
 position = Vector2(8.513855, 52.496094)
 scale = Vector2(0.1, 0.1)
 texture = SubResource("GradientTexture2D_x1ujy")
+
+[node name="AudioListener2D" type="FmodListener2D" parent="CarSprite" unique_id=1334989084]
+rotation = -1.5707964
 
 [node name="SpriteFX" type="Node2D" parent="." unique_id=124961842]
 script = ExtResource("29_5bcg3")

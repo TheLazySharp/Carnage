@@ -1,21 +1,21 @@
 extends Control
 class_name SurvivorResume
 
-@onready var icon: TextureRect = $SurvivorBio/Portrait/Icon
-@onready var survivor_name: Label = $SurvivorName
-@onready var pnj_age: Label = $SurvivorBio/PNJAge
-@onready var pnj_job_name: Label = $SurvivorBio/PNJJobName
-@onready var pnj_job_descr: Label = $SurvivorBio/PNJJobDescr
-@onready var pnj_bio: Label = $SurvivorBio/PNJBio
-@onready var weapon_icon: TextureRect = $Weapon/ColorRect/WeaponIcon
-@onready var weapon_descr: Label = $Weapon/WeaponDescr
-@onready var pnj_weapon: Label = $Weapon/PNJWeapon
+@export var survivor_icon: TextureRect
+@export var survivor_name: Label
+@export var pnj_age: Label
+@export var pnj_job_name: Label
+@export var pnj_job_descr: Label
+@export var pnj_bio: Label
+@export var weapon_icon: TextureRect
+@export var weapon_descr: Label
+@export var weapon_name: Label
 
 var hidden_by_player : bool = false
 
 
 func refresh(survivor : SurvivorData) -> void : 
-	icon.texture = survivor.icon
+	survivor_icon.texture = survivor.icon
 	survivor_name.text = survivor.name
 	pnj_age.text = str(survivor.age) + " years old"
 	pnj_job_name.text = tr(survivor.job_ressource.name)
@@ -23,7 +23,7 @@ func refresh(survivor : SurvivorData) -> void :
 	pnj_bio.text = survivor.bio
 	weapon_icon.texture = survivor.weapon.weapon_icon
 	weapon_descr.text = survivor.weapon.description
-	pnj_weapon.text = survivor.weapon.weapon_name
+	weapon_name.text = survivor.weapon.weapon_name
 
 
 func display(survivor : SurvivorData) -> void:

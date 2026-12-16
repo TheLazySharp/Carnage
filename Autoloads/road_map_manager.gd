@@ -47,6 +47,15 @@ signal new_step_reached(new_step : int)
 var map_data : Array[Array] #Grid is an array of steps which are array of districts
 var selected_districts : Array[DistrictsData]
 
+
+# ---- LINEAR RUN (demo): a plain sequence of levels, the branching map is not used ----
+## Survivors shown before a rescue level
+const SURVIVOR_OFFER_SIZE : int = 2
+var levels_before_biome : int = 0  # levels of the biomes already completed in this run
+var survivor_offer : Array[SurvivorData] = []
+var survivor_offer_level : DistrictsData = null  # level the current offer was drawn for
+
+
 func _ready() -> void:
 	SignalManager.next_day.connect(_on_next_day)
 
@@ -474,15 +483,83 @@ func _get_rarest_survivor(occurrences : Dictionary[SurvivorData, int]) -> Surviv
 	return rarest
 	
 	
+### New biome, same run: only the map state goes
+#func reset_map() -> void:
+	#steps_reached = 0
+	#map_data.clear()
+	#current_map_data.clear()
+	#last_district = null
+	#selected_districts.clear()
+#
+#
+#func unload()-> void : 
+	#reset_map()
+	#run_started = false
+
+## Next level to play. The biome's sequence is built the first time it is needed
+func get_next_level() -> DistrictsData:
+	if map_data.is_empty():
+		generate_levels()
+	var row : int = 0 if last_district == null else last_district.row + 1
+	return map_data[mini(row, steps - 1)][0] as DistrictsData
+
+
+## One district per step. Level numbers run across biomes: a rescue on every even level,
+## the last level of the biome is always the final
+func generate_levels() -> void:
+	steps = BiomesManager.current_data.roadmap_steps
+	steps_reached = 0
+	map_data = []
+	for row : int in steps:
+		var level : DistrictsData = DistrictsData.new()
+		level.row = row
+		var number : int = get_level_number(level)
+		if row == steps - 1:
+			level.type = DistrictsData.types.FINAL
+		elif number == 1:
+			level.type = starting_district_type
+		elif number % 2 == 0:
+			level.type = DistrictsData.types.SURVIVOR
+		else:
+			level.type = DistrictsData.types.ARENA
+		map_data.append([level])
+	current_map_data = map_data
+
+
+## Level number in the whole run, starting at 1
+func get_level_number(level : DistrictsData) -> int:
+	return levels_before_biome + level.row + 1
+
+
+## Survivors to choose from before a rescue. Drawn once per level: going back to the shop does not reroll
+func get_survivor_offer(level : DistrictsData) -> Array[SurvivorData]:
+	if survivor_offer_level == level:
+		return survivor_offer
+	survivor_offer_level = level
+	survivor_offer = []
+	var candidates : Array[SurvivorData] = SurvivorsManager.run_pool.duplicate()
+	candidates.shuffle()
+	for survivor : SurvivorData in candidates:
+		if survivor_offer.size() >= SURVIVOR_OFFER_SIZE:
+			break
+		if !SurvivorsManager.on_board_survivors.has(survivor):
+			survivor_offer.append(survivor)
+	return survivor_offer
+
+
 ## New biome, same run: only the map state goes
 func reset_map() -> void:
+	levels_before_biome += map_data.size()
 	steps_reached = 0
 	map_data.clear()
 	current_map_data.clear()
 	last_district = null
 	selected_districts.clear()
+	survivor_offer = []
+	survivor_offer_level = null
 
 
-func unload()-> void : 
+func unload() -> void:
 	reset_map()
+	levels_before_biome = 0
 	run_started = false

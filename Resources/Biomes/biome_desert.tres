@@ -14,5 +14,6 @@ district_weights = Dictionary[int, int]({
 1: 3,
 3: 2
 })
+roadmap_steps = 5
 spawn_table = ExtResource("3_4orej")
 metadata/_custom_type_script = "uid://cj3cg0ubikwxl"

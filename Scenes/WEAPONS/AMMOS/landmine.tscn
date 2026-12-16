@@ -34,6 +34,7 @@ radius = 40.0
 radius = 17.0
 
 [node name="LandMine" type="Node2D" unique_id=218716534 groups=["explosives", "weapons"]]
+z_index = -1
 script = ExtResource("1_72jnx")
 mine_data = ExtResource("2_42osq")
 explosion_scene = ExtResource("3_2l1bg")

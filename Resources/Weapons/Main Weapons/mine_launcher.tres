@@ -3,14 +3,9 @@
 [ext_resource type="Script" uid="uid://b4w306m6nlsvc" path="res://Resources/Scripts/weapon_data.gd" id="1_nf6y3"]
 [ext_resource type="Resource" uid="uid://cve8xcjafip0" path="res://Resources/Weapons/Ammos/landmine.tres" id="2_8dhid"]
 [ext_resource type="Texture2D" uid="uid://csk14bcqmvv0w" path="res://Assets/Léonce/HUD/Weapons/landmine.png" id="3_l460y"]
-[ext_resource type="AudioStream" uid="uid://c1eaahubfa6id" path="res://Assets/Audio/SFX/Weapons/launcher.mp3" id="5_bsrqv"]
 
 [sub_resource type="Resource" id="Resource_l460y"]
 metadata/__load_path__ = "res://Scenes/WEAPONS/landmine.tscn"
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_uifdf"]
-streams_count = 1
-stream_0/stream = ExtResource("5_bsrqv")
 
 [resource]
 script = ExtResource("1_nf6y3")
@@ -24,15 +19,15 @@ tar_up_stat = 6
 weapon_scene_uid = "uid://c8ohbftuu83c8"
 weapon_ammo_scene = SubResource("Resource_l460y")
 weapon_ammo_res = ExtResource("2_8dhid")
-weapon_sfx = SubResource("AudioStreamRandomizer_uifdf")
 base_dmg = 0
 base_radius = 0
 base_speed_rotation = 0
 base_cool_down = 5.0
 base_nb_ammo = 0
-max_projectile = 6
+max_projectile = 12
 assigned_maneuvers = Array[int]([0, 1, 2, 4, 5, 6, 7])
 salvo_base_stat = 9
+drift_level_bonus = 0.0
 combo_projectile_share = 0.4
 combo_damage_share = 0.2
 dmg_on_resources = 0

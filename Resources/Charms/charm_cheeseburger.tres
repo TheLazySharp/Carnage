@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CharmData" format=3 uid="uid://carxlirtqqcaq"]
 
 [ext_resource type="Script" uid="uid://uco716m52e4k" path="res://Scripts/CHARMS/charm_cheeseburger.gd" id="1_o8tpq"]
-[ext_resource type="Texture2D" uid="uid://ufu4whlqve64" path="res://Assets/placeholders/Icons/Skillicon1_11.png" id="2_o8tpq"]
+[ext_resource type="Texture2D" uid="uid://bn1ycy3x1vd" path="res://Assets/Léonce/HUD/Charms/burger.png" id="2_o8tpq"]
 [ext_resource type="Script" uid="uid://glp77jy3lf6n" path="res://Resources/Scripts/charm_data.gd" id="3_la6r7"]
 
 [resource]

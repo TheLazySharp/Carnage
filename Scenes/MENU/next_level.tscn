@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://d0w4qldkupg8t"]
+
+[ext_resource type="Script" uid="uid://du6v3y21tlja" path="res://Scripts/SCENES/next_level.gd" id="1_m4tpi"]
+[ext_resource type="Script" uid="uid://dsywnht7uy5au" path="res://Scripts/FONTS/GUI_title.gd" id="2_3w2hu"]
+[ext_resource type="FontFile" uid="uid://bdu4c4fpbnfq1" path="res://Fonts/VGA New_TEXT.ttf" id="2_rgjkt"]
+[ext_resource type="Script" uid="uid://clxmad88m82fv" path="res://Scripts/FONTS/GUI_title_low.gd" id="3_hi12x"]
+[ext_resource type="PackedScene" uid="uid://dmdrlave0p5qf" path="res://Scenes/MENU/survivor_resume.tscn" id="4_rgjkt"]
+[ext_resource type="Script" uid="uid://b8qqt5xnga56x" path="res://Scripts/FONTS/GUI_menu.gd" id="6_4vkkh"]
+[ext_resource type="PackedScene" uid="uid://bunq80hdti7b0" path="res://Scenes/UI/loadout_panel.tscn" id="7_4vkkh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h6vaq"]
+
+[node name="NextLevel" type="Control" unique_id=176090744 node_paths=PackedStringArray("level_label", "choice_title", "start_button", "loadout_panel", "survivor_panels", "choice_buttons")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m4tpi")
+level_label = NodePath("Background/LevelLabel")
+choice_title = NodePath("Background/ChoiceLabel")
+start_button = NodePath("OK")
+loadout_panel = NodePath("LoadoutPanel")
+survivor_panels = [NodePath("SurvivorResume1"), NodePath("SurvivorResume2")]
+choice_buttons = [NodePath("SurvivorResume1/ChooseButton1"), NodePath("SurvivorResume2/ChooseButton2")]
+
+[node name="Background" type="ColorRect" parent="." unique_id=1238400055]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.021434637, 0.021434635, 0.021434633, 1)
+
+[node name="LevelLabel" type="Label" parent="Background" unique_id=711969148]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 66.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_rgjkt")
+theme_override_font_sizes/font_size = 64
+text = "NEXT_LEVEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("2_3w2hu")
+
+[node name="ChoiceLabel" type="Label" parent="Background" unique_id=1490380099]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -316.0
+offset_bottom = -248.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_rgjkt")
+theme_override_font_sizes/font_size = 56
+text = "CHOOSE_SURVIVOR"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("3_hi12x")
+
+[node name="SurvivorResume1" parent="." unique_id=928422093 instance=ExtResource("4_rgjkt")]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_right = 0.0
+offset_left = 0.0
+offset_top = -650.0
+offset_right = 460.0
+offset_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 0
+
+[node name="ChooseButton1" type="Button" parent="SurvivorResume1" unique_id=1051073551]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="SurvivorResume2" parent="." unique_id=1867987486 instance=ExtResource("4_rgjkt")]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+offset_left = -460.0
+offset_top = -650.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="ChooseButton2" type="Button" parent="SurvivorResume2" unique_id=1438998414]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -5.0
+offset_right = -4.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+
+[node name="OK" type="Button" parent="." unique_id=24889759]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -161.5
+offset_top = -64.0
+offset_right = 161.5
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_colors/font_pressed_color = Color(0.6862745, 0.06666667, 0.43529412, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_rgjkt")
+theme_override_font_sizes/font_size = 48
+theme_override_styles/focus = SubResource("StyleBoxEmpty_h6vaq")
+text = "START_RAID"
+flat = true
+icon_alignment = 1
+script = ExtResource("6_4vkkh")
+
+[node name="LoadoutPanel" parent="." unique_id=250150395 instance=ExtResource("7_4vkkh")]
+visible = false
+layout_mode = 1

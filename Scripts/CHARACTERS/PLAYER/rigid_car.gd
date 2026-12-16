@@ -33,6 +33,9 @@ const DEATH_EVENT : String = "event:/SX/Plr/Car/sx_uni_plr_car_explosion"
 const DRIFT_HIT_EVENT : String = "event:/SX/Npc/Zombie/sx_uni_npc_zombie_punch_in_the_air"
 const CAR_HIT_EVENT : String = "event:/SX/Plr/Car/sx_uni_plr_car_hit"
 const AIR_THROW_EVENT : String = "event:/SX/Npc/Zombie/sx_uni_npc_zombie_throw_in_the_air"
+const INVINCIBLE_EVENT : String = "event:/SX/Plr/Car/sx_uni_plr_car_invincible"  # loop while invincible
+const FMOD_STOP_ALLOW_FADEOUT : int = 0  # FMOD_STUDIO_STOP_ALLOWFADEOUT
+const FMOD_STOP_IMMEDIATE : int = 1      # FMOD_STUDIO_STOP_IMMEDIATE
 const DRIFT_HIT_SFX_MIN_INTERVAL : float = 0.08  # several enemies in one swipe: one sound, not a buzz
 const DAMAGE_SFX_MIN_INTERVAL : float = 0.1      # stuck in a horde: a rhythm, not a buzz
 
@@ -42,6 +45,8 @@ var death_sound : FmodEventDescription = null
 var drift_hit_sound : FmodEventDescription = null
 var car_hit_sound : FmodEventDescription = null
 var air_throw_sound : FmodEventDescription = null
+var invincible_loop : FmodEvent = null
+var invincible_loop_playing : bool = false
 var last_damage_sfx_time : float = -1000.0
 var last_drift_hit_sfx_time : float = -1000.0
 var last_car_hit_sfx_time : float = -1000.0
@@ -174,6 +179,7 @@ func _ready() -> void:
 
 	# AUDIO
 	_resolve_sounds()
+	AudioMaster.register_listener(self)  # the FMOD listener is on the car: one-shots play here
 
 	# VFX
 	car_sprite.texture = player.car_sprite
@@ -433,6 +439,7 @@ func on_death() -> void:
 	bloody_engine.set_process(false)
 	car_sprite.modulate = Color.WHITE
 	stop_invincibility_vfx()
+	_play_invincible_loop(false)
 	car_sprite.hide()
 	drift_manager.force_stop_skid()
 	collision_shape.set_deferred("disabled", true)
@@ -587,6 +594,8 @@ func _play_air_throw_sfx() -> void:
 # ---------------- GAME STATE ----------------
 func _on_game_paused(game_on_pause : bool) -> void:
 	game_paused = game_on_pause
+	if invincible_loop != null:
+		invincible_loop.set_paused(game_on_pause)
 
 
 func _on_start_engine_finished() -> void:
@@ -625,6 +634,10 @@ func _resolve_sounds() -> void:
 	drift_hit_sound = AudioMaster.get_event_description(DRIFT_HIT_EVENT)
 	car_hit_sound = AudioMaster.get_event_description(CAR_HIT_EVENT)
 	air_throw_sound = AudioMaster.get_event_description(AIR_THROW_EVENT)
+	# One persistent loop instance, started and stopped with the invincibility
+	var invincible_description : FmodEventDescription = AudioMaster.get_event_description(INVINCIBLE_EVENT)
+	if invincible_description != null:
+		invincible_loop = FmodServer.create_event_instance_from_description(invincible_description)
 
 
 func play_drivin_smokes() -> void:
@@ -638,12 +651,12 @@ func get_drift_factor() -> float:
 	return drift_manager.get_drift_factor()
 
 
-# ---------------- INVINCIBILITY ----------------
 func _on_invincible(player_invincible : bool) -> void:
 	if player_invincible:
 		start_invincibility_vfx()
 	else:
 		stop_invincibility_vfx()
+	_play_invincible_loop(player_invincible)
 
 
 func start_invincibility_vfx() -> void:
@@ -658,6 +671,7 @@ func start_invincibility_vfx() -> void:
 		mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		glow_sprite.material = mat
 		glow_sprite.z_index = car_sprite.z_index - 1
+		glow_sprite.scale = Vector2.ONE * 1.15  # a bit bigger than the car: the edges show, the glow blooms from them
 		car_sprite.add_child(glow_sprite)
 
 	if invincibility_tween:
@@ -666,7 +680,6 @@ func start_invincibility_vfx() -> void:
 	invincibility_tween.tween_property(glow_sprite, "modulate", Color(3.0, 2.5, 0.0, 1.0), 0.18).set_trans(Tween.TRANS_SINE)
 	invincibility_tween.tween_property(glow_sprite, "modulate", Color(0.0, 0.0, 0.0, 0.0), 0.18).set_trans(Tween.TRANS_SINE)
 
-
 func stop_invincibility_vfx() -> void:
 	if invincibility_tween:
 		invincibility_tween.kill()
@@ -674,6 +687,27 @@ func stop_invincibility_vfx() -> void:
 	if glow_sprite:
 		glow_sprite.queue_free()
 		glow_sprite = null
+
+
+
+## Invincibility loop: starts once, ends with the FMOD fade out
+func _play_invincible_loop(on : bool) -> void:
+	if invincible_loop == null or on == invincible_loop_playing:
+		return
+	invincible_loop_playing = on
+	if on:
+		invincible_loop.start()
+	else:
+		invincible_loop.stop(FMOD_STOP_ALLOW_FADEOUT)
+
+
+## Leaving World (extraction, death, menu): the loop never outlives the raid
+func _exit_tree() -> void:
+	if invincible_loop == null:
+		return
+	invincible_loop.stop(FMOD_STOP_IMMEDIATE)
+	invincible_loop.release()
+	invincible_loop = null
 
 
 func _on_second_life_triggered() -> void:

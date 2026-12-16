@@ -7,7 +7,7 @@
 [ext_resource type="Script" uid="uid://b8qqt5xnga56x" path="res://Scripts/FONTS/GUI_menu.gd" id="5_bfh2l"]
 [ext_resource type="Texture2D" uid="uid://byycfsj2fwupg" path="res://Assets/PNJs/marina.png" id="6_cqpr7"]
 [ext_resource type="Script" uid="uid://cxu6fbqwcqd56" path="res://Scripts/FONTS/GUI_text_24_Y.gd" id="8_phlgf"]
-[ext_resource type="Texture2D" uid="uid://bx0g56iujhr01" path="res://Assets/weapons/revolver.png" id="9_8qo72"]
+[ext_resource type="Texture2D" uid="uid://hqk8s4nhxr0u" path="res://Assets/Léonce/HUD/Weapons/minigun.png" id="8_qgacp"]
 [ext_resource type="Script" uid="uid://dwvwv8qr7tqn6" path="res://Scripts/FONTS/GUI_text_title_low.gd" id="10_ku0yk"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qhjli"]
@@ -313,7 +313,7 @@ grow_vertical = 2
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 0
-texture = ExtResource("9_8qo72")
+texture = ExtResource("8_qgacp")
 stretch_mode = 5
 
 [node name="ColorRect" type="ColorRect" parent="PanelContainer/TabContainer/Crew/SurvivorBio/Weapon/WeaponIcon" unique_id=632749505]
@@ -324,6 +324,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(1, 1, 1, 0)
 
 [node name="Weapon" type="Label" parent="PanelContainer/TabContainer/Crew/SurvivorBio/Weapon" unique_id=2051775591]
 layout_mode = 2

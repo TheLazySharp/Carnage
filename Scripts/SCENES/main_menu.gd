@@ -79,4 +79,4 @@ func _on_sandbox_pressed() -> void:
 
 
 func _on_tutorial_pressed() -> void:
-	TutorialManager.launch(load("res://Resources/Cars/skyline.tres") as CarData)
+	TutorialManager.launch(load("res://Resources/Cars/skyll.tres") as CarData)

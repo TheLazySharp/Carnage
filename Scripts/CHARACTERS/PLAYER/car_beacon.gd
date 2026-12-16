@@ -3,10 +3,9 @@ extends Node2D
 @onready var car: CharacterBody2D = $".."
 @onready var car_neons : CarNeons = get_tree().get_first_node_in_group(&"car_neons") as CarNeons
 const BEACON_EVENT : String = "event:/SX/Plr/Weapons/sx_uni_plr_beacon_bips"
-const BEACON_DISTANCE_PARAMETER : String = "beacon_bips_distance"  # 0 = far (max_sound_distance and beyond), 100 = on the target
-@export var max_sound_distance : float = 2000.0  # px: from this distance on, the parameter stays at 0
+const BEACON_DISTANCE_PARAMETER : String = "beacon_bips_distance"  # 0 = on the target, 100 = far (max_sound_distance and beyond)
+@export var max_sound_distance : float = 2000.0  # px: from this distance on, the parameter stays at 100
 var beacon_description : FmodEventDescription = null
-var beacon_parameters : Dictionary[String, float] = {}  # reused for every bip: no allocation per bip
 @onready var beep_timer: Timer = $BeepTimer
 @onready var survivors_spawner: Node2D
 
@@ -114,10 +113,14 @@ func _on_mission_completed() -> void:
 
 
 
-## One bip, its sound set by the distance: 0 = far (max_sound_distance and beyond), 100 = on the target
+## One bip from the target: spatialized by the sound designer, the listener on the car gives its direction.
+## Its sound is set by the distance: 0 = on the target, 100 = far (max_sound_distance and beyond).
 func _play_bip() -> void:
 	if beacon_description == null:
 		return
-	var closeness : float = clampf(get_distance_from_beacon() / max_sound_distance, 0.0, 1.0)  # TEMP test: inverted
-	beacon_parameters[BEACON_DISTANCE_PARAMETER] = closeness * 100.0
-	FmodServer.play_one_shot_using_event_description_with_params(beacon_description, beacon_parameters)
+	var distance_ratio : float = clampf(get_distance_from_beacon() / max_sound_distance, 0.0, 1.0)
+	var bip : FmodEvent = FmodServer.create_event_instance_from_description(beacon_description)
+	bip.set_2d_attributes(Transform2D(0.0, beacon_pos))
+	bip.set_parameter_by_name(BEACON_DISTANCE_PARAMETER, distance_ratio * 100.0)
+	bip.start()
+	bip.release()  # FMOD destroys it when the bip is over
