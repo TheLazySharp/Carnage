@@ -41,7 +41,8 @@ enum DEATH_TYPES {
 	SPLAT,
 	BURN,
 	POISON,
-	SHOCK
+	SHOCK,
+	FREEZE
 }
 
 var death_state_names: PackedStringArray = build_death_state_names() # index = Death_Types
@@ -65,7 +66,7 @@ const STATUS_COLORS : Dictionary[Status, Color] = {
 	Status.BURN: Color(1.0, 0.55, 0.3),
 	Status.POISON: Color(0.55, 1.0, 0.4),
 	Status.SHOCK: Color(1.0, 1.0, 0.45),
-	Status.FREEZE: Color(0.55, 0.8, 1.0),
+	Status.FREEZE: Color.WHITE
 }
 
 

@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://cp88cbjiuo0d3" path="res://Scripts/ITEMS/charm_blood.gd" id="1_0ie8k"]
 [ext_resource type="FontFile" uid="uid://ka3caedu5yxc" path="res://Fonts/ARCADEPI.TTF" id="2_5yy0c"]
 [ext_resource type="Script" uid="uid://dl8tp3idajii5" path="res://Scripts/FONTS/GUI_button.gd" id="3_6lcmo"]
-[ext_resource type="Texture2D" uid="uid://dmrml5clvddsu" path="res://Assets/LuckyCharms/magic_tree_gre.png" id="4_wy2tt"]
 [ext_resource type="Script" uid="uid://d01u5x887iipv" path="res://Scripts/FONTS/GUI_text_16.gd" id="5_5yy0c"]
+[ext_resource type="Texture2D" uid="uid://bo0ijclpnphjb" path="res://Assets/Léonce/HUD/Charms/skull.png" id="6_0ie8k"]
 [ext_resource type="Script" uid="uid://dimcwppccsqal" path="res://Scripts/FONTS/GUI_sold_out.gd" id="6_0u07d"]
 [ext_resource type="FontFile" uid="uid://clqmp3rgaclrm" path="res://Fonts/Oxanium-Bold.ttf" id="6_5yy0c"]
 [ext_resource type="Script" uid="uid://q1x6o5hrm08l" path="res://Scripts/UI/strike_price.gd" id="8_muj55"]
@@ -137,7 +137,7 @@ offset_right = 20.0
 offset_bottom = 21.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("4_wy2tt")
+texture = ExtResource("6_0ie8k")
 expand_mode = 2
 
 [node name="SoldOut" type="ColorRect" parent="Confirm/MarginContainer" unique_id=1664175286]

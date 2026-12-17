@@ -11,6 +11,8 @@ class_name EnemyData
 ## One EnemySpriteState per state atlas (state_name, spritesheet, frame_count, fps, loop).
 @export var sprite_states : Array[EnemySpriteState] = []
 @export var scale_mod : Vector2 = Vector2.ONE
+## Size of the frost sprites on this enemy (FREEZE status)
+@export var frost_scale : float = 1.0
 @export var sprite_angle_offset : float = 0.0 #if sprite do not face right
 @export var max_rendered_instances : int = 1000
 @export var max_corpses : int = 500

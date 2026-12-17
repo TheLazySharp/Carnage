@@ -468,7 +468,6 @@ autostart = true
 
 [node name="ItemSpawner" parent="Spawners" unique_id=951681507 instance=ExtResource("35_ptf30")]
 z_index = 10
-is_active = false
 
 [editable path="Spawners/ColossArrival"]
 [editable path="Spawners/SpawnerAuto"]

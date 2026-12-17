@@ -135,6 +135,7 @@ var status_time_left : float = 0.0
 var status_tick_left : float = 0.0
 var status_power : float = 0.0
 var status_speed_mod : Modifier = null  # SHOCK slow / FREEZE stop, removed when the status ends
+var frost_seed : int = -1  # set by FrostRenderer: -1 = not displayed, otherwise picks the frost variant
 
 #SFX FMOD
 const WALL_SPLAT_EVENT : String = "event:/SX/Npc/Zombie/sx_uni_npc_zombie_explosion"
@@ -454,6 +455,10 @@ func on_death(death_direction: Vector2 = Vector2.ZERO, death_force: float = 0.0,
 		return
 	is_dead = true
 	drift_projectile = false
+	# Frozen when dying: dedicated ice death, whatever the damage type (only if this enemy type has it)
+	if status == EnemyManager.Status.FREEZE and mm_pool != null \
+			and mm_pool.has_state(EnemyManager.get_death_state_name(EnemyManager.DEATH_TYPES.FREEZE)):
+		death_type = EnemyManager.DEATH_TYPES.FREEZE
 	# Poisoned when dying: leaves a poison puddle on the ground (to come)
 	if status == EnemyManager.Status.POISON:
 		SignalManager.poisoned_enemy_died.emit(global_position)
@@ -709,7 +714,7 @@ func burst_drift_projectile(cause : BurstCause = BurstCause.OUT_OF_STEAM) -> voi
 		victims.append(victim)
 		var push: Vector2 = victim.global_position - global_position
 		victim.get_damages(roundi(drift_hit_dmg.get_value() * drift_hit_power), push, JUICE.drift_hit_burst_knockback, EnemyManager.DEATH_TYPES.KNOCKED)
-		if freeze_time > 0.0:
+		if freeze_time > 0.0 and victim.current_life > 0:
 			victim.apply_status(EnemyManager.Status.FREEZE, freeze_time, 1.0)
 	# Dart charm: the burst hit other enemies
 	if !victims.is_empty():
@@ -752,6 +757,8 @@ func apply_status(new_status : EnemyManager.Status, duration : float, power : fl
 	elif status == EnemyManager.Status.FREEZE:
 		status_speed_mod = Modifier.new(-1.0, Modifier.Type.PERCENT_MULT, "status freeze")
 		is_frozen = true
+		if renderer != null and renderer.frost_renderer != null:
+			renderer.frost_renderer.add_enemy(self)
 	if status_speed_mod != null:
 		speed.add_modifier(status_speed_mod)
 	set_enemy_color(EnemyManager.STATUS_COLORS[status])

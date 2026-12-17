@@ -23,8 +23,12 @@
 [ext_resource type="Shader" uid="uid://bnhputjhskyuh" path="res://Shaders/outliner.gdshader" id="21_3smgn"]
 [ext_resource type="Shader" uid="uid://bb440f6jgtoel" path="res://Shaders/mass_holes.gdshader" id="22_vrsns"]
 [ext_resource type="Script" uid="uid://ceutdw8f20q6j" path="res://Scripts/ENEMIES/enemies_MMR.gd" id="23_p4ios"]
+[ext_resource type="Script" uid="uid://blf6am27mw8ef" path="res://Scripts/ENEMIES/frost_renderer.gd" id="24_ibt6b"]
 [ext_resource type="PackedScene" uid="uid://bx50mtpiyyt2j" path="res://Scenes/CHARACTERS/player.tscn" id="24_xo07a"]
 [ext_resource type="Script" uid="uid://drt4cerri52hh" path="res://Scripts/VFX/camera_2d.gd" id="25_3ptoy"]
+[ext_resource type="Texture2D" uid="uid://defse7ie32o1v" path="res://Assets/Léonce/VFX/freeze_crystals_under.png" id="25_07qvx"]
+[ext_resource type="Texture2D" uid="uid://dysbn0k5y4tta" path="res://Assets/Léonce/VFX/freeze_break_particles.png" id="25_nycyy"]
+[ext_resource type="Texture2D" uid="uid://b0gmule1lrcud" path="res://Assets/Léonce/VFX/freeze_crystals_over.png" id="26_07qvx"]
 [ext_resource type="Script" uid="uid://b53gepxrtesmg" path="res://Scripts/VFX/damage_label_pool.gd" id="26_hmdni"]
 [ext_resource type="FontFile" uid="uid://b72h57su1vu4y" path="res://Assets/Léonce/HUD/Fonts/VGA New.ttf" id="27_0mfom"]
 [ext_resource type="Script" uid="uid://cwjmyhyvmlkqc" path="res://Scripts/VFX/blood_impact_pool.gd" id="28_tk0nn"]
@@ -162,6 +166,16 @@ animations = [{
 "name": &"moving",
 "speed": 10.0
 }]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_07qvx"]
+particles_animation = true
+particles_anim_h_frames = 4
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Gradient" id="Gradient_55cdx"]
+offsets = PackedFloat32Array(0.6184211, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="Gradient" id="Gradient_a7cj8"]
 offsets = PackedFloat32Array(0.1919192, 0.6666667)
@@ -444,10 +458,65 @@ hole_max_size = 16
 
 [node name="Display" type="Sprite2D" parent="HordeOutline" unique_id=1868983832]
 
-[node name="EnemiesMMR2D" type="Node2D" parent="." unique_id=1063083092 node_paths=PackedStringArray("horde_outline")]
+[node name="EnemiesMMR2D" type="Node2D" parent="." unique_id=1063083092 node_paths=PackedStringArray("horde_outline", "frost_renderer")]
 z_index = 10
 script = ExtResource("23_p4ios")
 horde_outline = NodePath("../HordeOutline")
+frost_renderer = NodePath("../FrostRenderer")
+
+[node name="FrostRenderer" type="Node2D" parent="." unique_id=180306434]
+z_index = 10
+script = ExtResource("24_ibt6b")
+
+[node name="Under" type="Node2D" parent="FrostRenderer" unique_id=647364989]
+modulate = Color(0.6117647, 0.9019608, 0.92941177, 1)
+
+[node name="Sprite" type="Sprite2D" parent="FrostRenderer/Under" unique_id=59476188]
+texture = ExtResource("25_07qvx")
+hframes = 10
+
+[node name="Over" type="Node2D" parent="FrostRenderer" unique_id=1785882852]
+modulate = Color(0.6117647, 0.9019608, 0.92941177, 1)
+
+[node name="Sprite2D2" type="Sprite2D" parent="FrostRenderer/Over" unique_id=458912635]
+position = Vector2(-3, 4)
+texture = ExtResource("26_07qvx")
+hframes = 3
+frame = 1
+
+[node name="Sprite2D3" type="Sprite2D" parent="FrostRenderer/Over" unique_id=1000818643]
+position = Vector2(-10, 4)
+texture = ExtResource("26_07qvx")
+hframes = 3
+frame = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="FrostRenderer/Over" unique_id=629810396]
+position = Vector2(-6, -3)
+texture = ExtResource("26_07qvx")
+hframes = 3
+
+[node name="Crystals" type="CPUParticles2D" parent="FrostRenderer" unique_id=1033267391]
+z_index = 8
+material = SubResource("CanvasItemMaterial_07qvx")
+position = Vector2(2, 1)
+emitting = false
+amount = 4
+texture = ExtResource("25_nycyy")
+lifetime = 0.25
+emission_shape = 1
+emission_sphere_radius = 13.0
+direction = Vector2(-1, 0)
+spread = 20.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 30.0
+linear_accel_max = 100.0
+damping_min = 40.0
+damping_max = 70.0
+color = Color(0.6117647, 0.9019608, 0.92941177, 1)
+color_ramp = SubResource("Gradient_55cdx")
+anim_speed_min = 1.0
+anim_speed_max = 1.0
 
 [node name="Car" parent="." unique_id=2034565894 instance=ExtResource("24_xo07a")]
 z_index = 11
@@ -553,6 +622,6 @@ position = Vector2(18, 2141)
 
 [node name="ItemSpawner" parent="Spawners" unique_id=951681507 instance=ExtResource("37_ewkn0")]
 z_index = 10
-spawn_rate = 10.0
+spawn_rate = 2.0
 
 [editable path="Spawners/ColossArrival"]

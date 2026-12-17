@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CharmData" format=3 uid="uid://dkm27p4j8u1jj"]
 
 [ext_resource type="Script" uid="uid://b57le65cjsvq3" path="res://Scripts/CHARMS/charm_hawaiian.gd" id="1_hc0g3"]
-[ext_resource type="Texture2D" uid="uid://d1x5gdjmg7yaj" path="res://Assets/placeholders/Icons/Skillicon1_40.png" id="2_k2ko1"]
+[ext_resource type="Texture2D" uid="uid://bdbcaem0o2umb" path="res://Assets/Léonce/HUD/Charms/hula_girl.png" id="2_k2ko1"]
 [ext_resource type="Script" uid="uid://glp77jy3lf6n" path="res://Resources/Scripts/charm_data.gd" id="3_4n25c"]
 
 [resource]

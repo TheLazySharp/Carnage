@@ -4,6 +4,9 @@ extends Node2D
 @onready var car: Node2D = get_node_or_null("/root/World/Car")
 ## Horde mass post-process. Null = enemies are always rendered individually.
 @export var horde_outline: HordeOutline = null
+## FREEZE status visuals. Null = no frost drawn.
+@export var frost_renderer: FrostRenderer = null
+
 var pools: Dictionary = {} #key = EnemyData, Value = EnemyTypePool
 var corpse_pools: Dictionary = {} #key = EnemyData, Value = CorpsePool
 var sprite_sheet_shader: Shader = null
@@ -55,6 +58,10 @@ func _process(delta: float) -> void:
 
 		for pool: EnemyTypePool in pools.values():
 			pool.update_instances(step, active_outline)
+
+		# After the pools: the frost uses the positions and rotations drawn in this step
+		if frost_renderer != null:
+			frost_renderer.update_frost()
 
 	for corpse_pool: CorpsePool in corpse_pools.values():
 		corpse_pool.flush()
