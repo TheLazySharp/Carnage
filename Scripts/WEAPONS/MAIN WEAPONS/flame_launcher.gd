@@ -39,9 +39,6 @@ func _ready() -> void:
 	if loop_description != null:
 		flame_loop = FmodServer.create_event_instance_from_description(loop_description)
 		
-	for parameter : FmodParameterDescription in loop_description.get_parameters():  # TEMP check
-		print("flame loop parameter: ", parameter.get_name(), " | min ", parameter.get_minimum(), " | max ", parameter.get_maximum(), " | global ", parameter.is_global())  # TEMP check
-		
 	set_process(false)  # only counts down while the flames burn
 
 
@@ -96,6 +93,7 @@ func _start_burn_sound() -> void:
 	if burn_time_left <= 0.0:
 		# Back to the loop part first: start() also restarts an end still playing
 		flame_loop.set_parameter_by_name(LOOP_PARAMETER, 0.0)
+		flame_loop.set_2d_attributes(Transform2D(0.0, global_position))  # on the car, where the flames are
 		flame_loop.start()
 		set_process(true)
 	burn_time_left = maxf(burn_time_left, burn_duration)
@@ -105,6 +103,7 @@ func _process(delta : float) -> void:
 	if game_paused:
 		return
 	burn_time_left -= delta
+	flame_loop.set_2d_attributes(Transform2D(0.0, global_position))  # follows the car while burning
 	# Last flame out, or weapon removed from the loadout: FMOD plays the end of the loop
 	if burn_time_left <= 0.0 or !flamer_data.weapon_is_active:
 		burn_time_left = 0.0

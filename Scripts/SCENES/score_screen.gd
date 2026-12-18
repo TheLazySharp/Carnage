@@ -6,8 +6,9 @@ extends Control
 enum Phase { LINES, TOTAL, DOLLARS, NEEDLE, DONE }
 
 @export_group("SFX (FMOD)")
-@export var line_event_path : String = "event:/In-game/sx_uni_ui_scoring_line"
-@export var total_event_path : String = "event:/In-game/sx_uni_ui_scoring_total"
+@export var line_event_path : String = "event:/SX/Int/Items/sx_uni_int_item_4_pick_up"
+@export var line_quantity_event_path : String = "event:/SX/Int/Items/sx_uni_int_item_5_pick_up"
+@export var total_event_path : String = "event:/SX/Npc/Zombie/sx_uni_npc_zombie_punch_in_the_air"
 @export var blood_event_path : String = "event:/In-game/sx_uni_ui_scoring_blood"
 @export var xp_event_path : String = "event:/In-game/sx_uni_ui_scoring_xp"
 ## Pitch parameters to come from the sound designer (empty = played without parameter). Value sent = progress 0..1
@@ -51,6 +52,7 @@ var needle_ratio : float = 0.0
 var consumed_xp : float = 0.0                    # XP of the segments already swept
 
 var line_sound : FmodEventDescription = null
+var line_quantity_sound : FmodEventDescription = null
 var total_sound : FmodEventDescription = null
 var blood_sound : FmodEventDescription = null
 var xp_sound : FmodEventDescription = null
@@ -69,6 +71,8 @@ func _ready() -> void:
 	stat_template.hide()
 	ok_button.disabled = true
 	line_sound = AudioMaster.get_event_description(line_event_path)
+	if !line_quantity_event_path.is_empty():
+		line_quantity_sound = AudioMaster.get_event_description(line_quantity_event_path)
 	total_sound = AudioMaster.get_event_description(total_event_path)
 	blood_sound = AudioMaster.get_event_description(blood_event_path)
 	xp_sound = AudioMaster.get_event_description(xp_event_path)
@@ -146,7 +150,7 @@ func _process_lines() -> void:
 	var line : Dictionary = score["lines"][line_index]
 	if line_step == 0:
 		_label(row, "Quantity").text = str(line["count"])
-		_start_step(null)  # the line sound plays once, with its score
+		_start_step(line_quantity_sound)  # silent step while the placeholder path is empty
 		line_step = 1
 	else:
 		_label(row, "Score").text = str(line["subtotal"])
@@ -177,6 +181,7 @@ func _show_total() -> void:
 	_label(total_row, "Quantity").text = str(score["subtotal"])
 	_label(total_row, "Points").text = String.num(multiplier, 2)
 	_label(total_row, "Score").text = str(score["total"])
+	print("total sound | found: ", total_sound != null, " | 3D: ", total_sound.is_3d() if total_sound != null else false, " | length ms: ", total_sound.get_length() if total_sound != null else -1)  # TEMP debug
 	_start_step(total_sound)
 
 

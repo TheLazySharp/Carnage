@@ -30,6 +30,15 @@ var blood_tank_q : int = 0
 var combo_multiplier : float = 1.0
 var can_die : bool = true
 
+
+@export var blood_magnet_event_path : String = "event:/SX/Plr/Weapons/sx_uni_plr_blood_magnet"
+@export var blood_magnet_min_interval_ms : int = 120  # one-shot version only: a rhythm, not a buzz
+const FMOD_STOP_ALLOW_FADEOUT : int = 0  # FMOD_STUDIO_STOP_ALLOWFADEOUT
+const FMOD_STOP_IMMEDIATE : int = 1      # FMOD_STUDIO_STOP_IMMEDIATE
+var blood_magnet_sound : FmodEventDescription = null
+var blood_magnet_loop : FmodEvent = null  # loop version only
+var blood_magnet_playing : bool = false
+
 func _ready() -> void:
 	if GameMaster.is_debug():
 		set_process(false)
@@ -53,6 +62,11 @@ func _ready() -> void:
 	vaccum_particles = vaccum_particles_scene.instantiate()
 	add_child(vaccum_particles)
 	vaccum_particles.emitting = false
+
+	# Blood magnet sound: a loop follows the absorption, a one-shot plays on each harvest
+	blood_magnet_sound = AudioMaster.get_event_description(blood_magnet_event_path)
+	if blood_magnet_sound != null and !blood_magnet_sound.is_one_shot():
+		blood_magnet_loop = FmodServer.create_event_instance_from_description(blood_magnet_sound)
 
 
 func init_bloody_engine(p_car_res : CarData, p_sprite : Sprite2D, _dash_manager : DashManager) -> void :
@@ -79,6 +93,7 @@ func init_survivor(survivor : SurvivorData) -> void :
 	
 func _process(delta: float) -> void:
 	var absorbing : bool = (not game_paused) and (Time.get_ticks_msec() / 1000.0 < absorb_until)
+	_update_blood_magnet_loop(absorbing)
 
 	if vaccum_particles != null:
 		vaccum_particles.emitting = absorbing
@@ -117,6 +132,9 @@ func bloody_vaccum() -> void :
 	if neons_activated:
 		emit_signal("blood_absorbed")
 	absorb_until = Time.get_ticks_msec() / 1000.0 + absorb_window
+	# One-shot version: one sound per harvest, rate limited (the loop version follows absorb_until in _process)
+	if blood_magnet_loop == null:
+		AudioMaster.play_event_rate_limited(blood_magnet_sound, blood_magnet_min_interval_ms)
 
 
 func update_blood_tint(absorbing : bool, delta : float) -> void:
@@ -226,3 +244,27 @@ func _update_skull_floor() -> void:
 	
 func _on_skull_charm_triggered(skull_triggered : bool) -> void : 
 	charm_skull_floor_reached = skull_triggered
+
+
+
+## Loop version: plays while the car absorbs, follows the car, fades out when the absorption stops (pause included)
+func _update_blood_magnet_loop(absorbing : bool) -> void:
+	if blood_magnet_loop == null:
+		return
+	if absorbing != blood_magnet_playing:
+		blood_magnet_playing = absorbing
+		if absorbing:
+			blood_magnet_loop.start()
+		else:
+			blood_magnet_loop.stop(FMOD_STOP_ALLOW_FADEOUT)
+	if blood_magnet_playing:
+		blood_magnet_loop.set_2d_attributes(Transform2D(0.0, car.global_position))
+
+
+## Leaving World (extraction, death, menu): the loop never outlives the raid
+func _exit_tree() -> void:
+	if blood_magnet_loop == null:
+		return
+	blood_magnet_loop.stop(FMOD_STOP_IMMEDIATE)
+	blood_magnet_loop.release()
+	blood_magnet_loop = null

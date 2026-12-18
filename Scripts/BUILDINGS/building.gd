@@ -17,6 +17,7 @@ var margin : float
 @onready var building_area: Area2D = $BuildingArea
 @onready var unlock_bar: ProgressBar = $UnlockBar
 @onready var spawn_center: Marker2D = $SpawnCenter
+@onready var label: Label = $RoofsProps/Label
 
 var game_paused : bool = false
 
@@ -58,6 +59,7 @@ func draw_circle_around_footprint() -> void:
 
 func clear_circle()-> void: 
 	line.clear_points()
+	label.hide()
 
 
 func _on_building_area_body_entered(body: Node2D) -> void:

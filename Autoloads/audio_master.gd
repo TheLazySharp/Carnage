@@ -13,8 +13,8 @@ const FOCUS_AFTER_CLICK_MUTE_MS : int = 150  # focus grabbed by a menu right aft
 const UI_BACK_EVENT : String = "event:/SX/Ui/Menu/sx_menu_ui_back"
 const UI_TAB_EVENT : String = "event:/SX/Plr/sx_uni_plr_maneuver_loadout_management_click"
 
-const UI_BUY_EVENT : String = "event:/SX/Ui/In-game/sx_uni_ui_buying_action_click"
-const UI_CANNOT_BUY_EVENT : String = "event:/SX/Ui/In-game/sx_uni_ui_not_enough_gas_click"
+const UI_BUY_EVENT : String = "event:/In-game/sx_uni_ui_buying_action_click"
+const UI_CANNOT_BUY_EVENT : String = "event:/In-game/sx_uni_ui_not_enough_gas_click"
 
 # ---- RAID MUSIC ----
 # One track drawn at random per raid (paths copied from the Fmod Explorer)
@@ -255,14 +255,19 @@ func _on_game_paused_music(game_on_pause : bool) -> void:
 func get_event_description(event_path : String) -> FmodEventDescription:
 	return _get_ui_event_description(event_path)
 
-## Null-safe one-shot. During a raid it plays on the listener (the car): spatialized events stay at full volume
+## Null-safe one-shot, always played where the ears are: spatialized events stay at full volume.
+## During a raid: attached to the car. Elsewhere (menus, score screen): at the last listener position,
+## because the FMOD listener stays where the car was when it was freed
 func play_event(description : FmodEventDescription) -> void:
 	if description == null:
 		return
 	if is_instance_valid(listener_node):
 		FmodServer.play_one_shot_using_event_description_attached(description, listener_node)
-	else:
-		FmodServer.play_one_shot_using_event_description(description)
+		return
+	var sound : FmodEvent = FmodServer.create_event_instance_from_description(description)
+	sound.set_2d_attributes(FmodServer.get_listener_transform2d(0))
+	sound.start()
+	sound.release()  # FMOD destroys it when the sound has finished
 
 
 ## The car registers itself while it exists: one-shots follow it

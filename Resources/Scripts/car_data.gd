@@ -12,7 +12,7 @@ class_name CarData
 @export var maneuvers_per_weapon : int = 2
 ## Car ultimate, triggered by closing a loop (scene with a trigger(polygon, damage_multiplier) method)
 @export var ultimate_scene : PackedScene
-
+@export_placeholder("event:/SX/Plr/Car/...") var ultimate_event_path : String = ""  # FMOD loop of this car's ultimate (ultimate_attack: 0 = loop, 1 = fade out)
 ## Base time (seconds) to recharge the ultimate at combo x1
 @export var base_ultimate_recharge_time : float = 20.0
 

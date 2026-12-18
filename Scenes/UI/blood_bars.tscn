@@ -8,8 +8,8 @@
 [ext_resource type="Texture2D" uid="uid://c6o0n7wk76k2g" path="res://Assets/Léonce/HUD/lifebar_conduit.png" id="6_f1qid"]
 [ext_resource type="Script" uid="uid://cjxfpofcqwoy2" path="res://Scripts/FONTS/GUI_text_18.gd" id="6_pm7qr"]
 [ext_resource type="Texture2D" uid="uid://levims00s7nc" path="res://Assets/Léonce/HUD/lifebar_secondary.png" id="7_1pshc"]
-[ext_resource type="Texture2D" uid="uid://hnexr8g6micy" path="res://Assets/Items/Drops/Dollars/blood.png" id="7_hnv81"]
 [ext_resource type="FontFile" uid="uid://bkw0lisalcs5o" path="res://Assets/Léonce/HUD/Fonts/GravityBold8.ttf" id="8_x4p7s"]
+[ext_resource type="Texture2D" uid="uid://b772h6tct8ynk" path="res://Assets/Léonce/HUD/blood_droplet.png" id="9_it7eq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gc67n"]
 atlas = ExtResource("4_bkdxu")
@@ -228,21 +228,21 @@ vertical_alignment = 1
 [node name="BloodTank" type="HBoxContainer" parent="." unique_id=1686244625]
 offset_left = 34.0
 offset_top = 87.0
-offset_right = 305.0
-offset_bottom = 128.0
+offset_right = 248.0
+offset_bottom = 127.0
 theme_override_constants/separation = 0
 
 [node name="BloodDrop" type="TextureRect" parent="BloodTank" unique_id=1743159460]
 custom_minimum_size = Vector2(40, 30)
 layout_mode = 2
-texture = ExtResource("7_hnv81")
+texture = ExtResource("9_it7eq")
 stretch_mode = 3
 
 [node name="BloodQ" type="Label" parent="BloodTank" unique_id=1995126827]
 custom_minimum_size = Vector2(120, 40)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("8_x4p7s")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 18
 text = "10000000000"
-vertical_alignment = 2
+vertical_alignment = 1
 script = ExtResource("6_pm7qr")

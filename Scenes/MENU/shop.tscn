@@ -6,8 +6,8 @@
 [ext_resource type="Script" uid="uid://dsywnht7uy5au" path="res://Scripts/FONTS/GUI_title.gd" id="2_rrthm"]
 [ext_resource type="PackedScene" uid="uid://5c0n7kjkoxkx" path="res://Scenes/ITEMS/charm_blood.tscn" id="3_77p00"]
 [ext_resource type="FontFile" uid="uid://clqmp3rgaclrm" path="res://Fonts/Oxanium-Bold.ttf" id="5_3vlox"]
-[ext_resource type="Texture2D" uid="uid://hnexr8g6micy" path="res://Assets/Items/Drops/Dollars/blood.png" id="6_3vlox"]
 [ext_resource type="FontFile" uid="uid://bqk71gepgfgby" path="res://Fonts/Race Sport.ttf" id="7_3ek1y"]
+[ext_resource type="Texture2D" uid="uid://b772h6tct8ynk" path="res://Assets/Léonce/HUD/blood_droplet.png" id="7_ag5wl"]
 [ext_resource type="Script" uid="uid://cjses3u4dag08" path="res://Scripts/UI/garage_repair_button.gd" id="7_cv1fx"]
 [ext_resource type="Texture2D" uid="uid://doylken6y8od2" path="res://Assets/Characters/Cars/skyline.png" id="8_ag5wl"]
 [ext_resource type="Script" uid="uid://b8qqt5xnga56x" path="res://Scripts/FONTS/GUI_menu.gd" id="8_g63ow"]
@@ -183,7 +183,7 @@ offset_top = -25.0
 offset_bottom = 25.0
 grow_horizontal = 0
 grow_vertical = 2
-texture = ExtResource("6_3vlox")
+texture = ExtResource("7_ag5wl")
 stretch_mode = 3
 
 [node name="RepairButton" type="Button" parent="Buttons" unique_id=1567011133]
@@ -254,7 +254,7 @@ offset_top = -25.0
 offset_bottom = 25.0
 grow_horizontal = 0
 grow_vertical = 2
-texture = ExtResource("6_3vlox")
+texture = ExtResource("7_ag5wl")
 stretch_mode = 3
 
 [node name="Title" type="Label" parent="." unique_id=93887270]

@@ -913,14 +913,14 @@ grow_vertical = 2
 
 [node name="ComboList" type="VBoxContainer" parent="Combos" unique_id=889170344 node_paths=PackedStringArray("entry_labels", "hud")]
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = 245.0
-offset_top = 14.0
-offset_right = 557.5
-offset_bottom = 145.0
-grow_horizontal = 2
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -408.5
+offset_top = 15.0
+offset_right = -96.0
+offset_bottom = 146.0
+grow_horizontal = 0
 theme_override_constants/separation = 8
 script = ExtResource("4_7w0t5")
 entry_labels = [NodePath("Label"), NodePath("Label2"), NodePath("Label3"), NodePath("Label4"), NodePath("Label5")]

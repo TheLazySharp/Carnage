@@ -10,7 +10,7 @@ const MIN_STEPS : int = 6
 const GRID_WIDTH : int = 5
 const PATHS : int = 4
 
-var starting_district_type : DistrictsData.types = DistrictsData.types.SURVIVOR
+var starting_district_type : DistrictsData.types = DistrictsData.types.ARENA
 
 const SHOP_MIN_ROW : int = 3
 

@@ -20,6 +20,7 @@ enum ConduitFlow { PASS_THROUGH, PING_PONG }  # flow through the conduit (direct
 @export var conduit_cycle_times: PackedFloat32Array = PackedFloat32Array([0.6, 0.75, 0.5])     # one fill + one empty, per conduit (seconds)
 @export var conduit_phase_offsets: PackedFloat32Array = PackedFloat32Array([0.0, 0.35, 0.7])   # start shift per conduit (share of its period)
 @export var conduit_reversed: Array[bool] = [false, true, false]                               # PING_PONG: fills from the other end
+@onready var blood_tank: HBoxContainer = $BloodTank
 
 var player : SurvivorData
 var car : CarData
@@ -37,6 +38,7 @@ func _ready() -> void:
 	SignalManager.game_is_over.connect(_on_game_over)
 	SignalManager.loading_screen_closed.connect(_on_loading_ended)
 	SignalManager.sandbox_mode.connect(_on_sandbox_mode)
+	SignalManager.shop_entered.connect(_on_shop_entered)
 	# Conduits are driven as a 0..1 ratio; their scene fill mode is the forward direction
 	var conduit_count: int = conduits.size()
 	conduit_active.resize(conduit_count)
@@ -192,6 +194,11 @@ func _on_loading_ended() -> void :
 		show()
 	if car != null:
 		_update_conduits(clampf(car.current_life / car.max_life.get_value(), 0.0, 1.0))
+	blood_tank.hide()
+
+
+func _on_shop_entered() -> void : 
+	blood_tank.show()
 
 func _conduit_cycle(conduit_index: int) -> float:
 	var cycle_time: float = conduit_cycle_times[conduit_index] if conduit_index < conduit_cycle_times.size() else 0.6

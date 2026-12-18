@@ -64,7 +64,6 @@ var popup_time_left : float = 0.0
 
 func _ready() -> void:
 	player = SurvivorsManager.on_board_survivors[0]
-
 	SignalManager.update_fortune.connect(_on_item_baught)
 	SignalManager.charm_stored.connect(_on_charm_stored)
 	if inventory_popup != null:

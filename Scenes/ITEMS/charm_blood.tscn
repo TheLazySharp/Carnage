@@ -7,8 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://bo0ijclpnphjb" path="res://Assets/Léonce/HUD/Charms/skull.png" id="6_0ie8k"]
 [ext_resource type="Script" uid="uid://dimcwppccsqal" path="res://Scripts/FONTS/GUI_sold_out.gd" id="6_0u07d"]
 [ext_resource type="FontFile" uid="uid://clqmp3rgaclrm" path="res://Fonts/Oxanium-Bold.ttf" id="6_5yy0c"]
+[ext_resource type="Texture2D" uid="uid://b772h6tct8ynk" path="res://Assets/Léonce/HUD/blood_droplet.png" id="8_0ie8k"]
 [ext_resource type="Script" uid="uid://q1x6o5hrm08l" path="res://Scripts/UI/strike_price.gd" id="8_muj55"]
-[ext_resource type="Texture2D" uid="uid://hnexr8g6micy" path="res://Assets/Items/Drops/Dollars/blood.png" id="9_0ie8k"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hs08e"]
 bg_color = Color(1, 1, 1, 1)
@@ -32,9 +32,6 @@ expand_margin_left = 8.0
 expand_margin_top = 8.0
 expand_margin_right = 8.0
 expand_margin_bottom = 8.0
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0ie8k"]
-load_path = "res://.godot/imported/blood.png-6621a23d0f2de24dd7362ccd6ab76849.ctex"
 
 [node name="Charm" type="Control" unique_id=188465822]
 custom_minimum_size = Vector2(170, 190)
@@ -235,7 +232,7 @@ layout_mode = 2
 [node name="BloodIcon" type="TextureRect" parent="Price/PriceTags/Price" unique_id=93938517]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
-texture = SubResource("CompressedTexture2D_0ie8k")
+texture = ExtResource("8_0ie8k")
 expand_mode = 1
 stretch_mode = 5
 
@@ -266,7 +263,7 @@ layout_mode = 2
 [node name="BloodIcon" type="TextureRect" parent="Price/PriceTags/Discount" unique_id=154135515]
 custom_minimum_size = Vector2(20, 20)
 layout_mode = 2
-texture = ExtResource("9_0ie8k")
+texture = ExtResource("8_0ie8k")
 expand_mode = 1
 stretch_mode = 5
 

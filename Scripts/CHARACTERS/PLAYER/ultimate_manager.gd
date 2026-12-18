@@ -15,6 +15,9 @@ var combo_multiplier: float = 1.0
 var game_paused: bool = false
 @export var ult_ready_animation: StringName = &"ult_rdy"  # loops while the gauge is full
 @export var ult_ready_event_path: String = "event:/SX/Plr/Weapons/sx_uni_plr_ultimate_ready"
+const ULTIMATE_ATTACK_PARAMETER: String = "ultimate_attack"  # 0 = the loop starts, 1 = fade out
+const FMOD_STOP_IMMEDIATE: int = 1  # FMOD_STUDIO_STOP_IMMEDIATE
+var ultimate_attack_event: FmodEvent = null  # created on the first ultimate: the car data is not ready in _ready
 
 const FMOD_STOP_ALLOW_FADEOUT: int = 0  # FMOD_STUDIO_STOP_ALLOWFADEOUT: lets the event play its fade-out
 var ult_ready_event: FmodEvent = null
@@ -65,6 +68,7 @@ func _on_maneuver_performed(maneuver_type: ManeuverManager.Type, _intensity: flo
 	# The loop polygon is in world space: the ultimate sits at the world origin
 	ultimate.global_position = Vector2.ZERO
 	ultimate.trigger(maneuver_manager.loop_polygon, 1.0 + (combo_multiplier - 1.0) * combo_damage_share)
+	_start_ultimate_sound(ultimate)
 	charge = 0.0
 	_update_gauge()
 	SignalManager.screen_shake_requested.emit(10.0, 0.5)
@@ -76,6 +80,8 @@ func _on_combo_changed(multiplier: float, _combo_count: int) -> void:
 
 func _on_game_paused(game_on_pause: bool) -> void:
 	game_paused = game_on_pause
+	if ultimate_attack_event != null:
+		ultimate_attack_event.set_paused(game_on_pause)
 
 
 func _update_gauge() -> void:
@@ -110,3 +116,38 @@ func _exit_tree() -> void:
 		ult_ready_event.stop(FMOD_STOP_ALLOW_FADEOUT)
 		ult_ready_event.release()
 		ult_ready_event = null
+
+
+
+## Ultimate loop of this car: starts with the attack, from the center of the loop drawn on the ground.
+## Fades out (parameter 1) when the ultimate node leaves the tree
+func _start_ultimate_sound(ultimate: Node2D) -> void:
+	if ultimate_attack_event == null:
+		var event_path: String = car.player.ultimate_event_path
+		if event_path.is_empty():
+			return
+		var description: FmodEventDescription = AudioMaster.get_event_description(event_path)
+		if description == null:
+			return
+		ultimate_attack_event = FmodServer.create_event_instance_from_description(description)
+	ultimate_attack_event.set_2d_attributes(Transform2D(0.0, _get_loop_center()))
+	ultimate_attack_event.set_parameter_by_name(ULTIMATE_ATTACK_PARAMETER, 0.0)
+	ultimate_attack_event.start()
+	get_tree().create_timer(1.0).timeout.connect(func() -> void: print("ultimate state after 1 s: ", ultimate_attack_event.get_playback_state() if ultimate_attack_event != null else -1, " | volume: ", ultimate_attack_event.get_volume() if ultimate_attack_event != null else -1.0))  # TEMP debug
+	ultimate.tree_exiting.connect(_on_ultimate_finished)
+
+
+func _on_ultimate_finished() -> void:
+	if ultimate_attack_event != null:
+		ultimate_attack_event.set_parameter_by_name(ULTIMATE_ATTACK_PARAMETER, 1.0)
+
+
+## Average of the loop points: where the ultimate acts
+func _get_loop_center() -> Vector2:
+	var polygon: PackedVector2Array = maneuver_manager.loop_polygon
+	if polygon.is_empty():
+		return car.global_position
+	var center: Vector2 = Vector2.ZERO
+	for point: Vector2 in polygon:
+		center += point
+	return center / polygon.size()

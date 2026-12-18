@@ -10,6 +10,7 @@ car_name = "Skyll"
 seats = 4
 base_maneuvers = Array[int]([0, 7, 1, 4])
 ultimate_scene = ExtResource("4_sljk2")
+ultimate_event_path = "event:/SX/Plr/Car/sx_uni_plr_ultimate_attack_car_01"
 base_combo_window = 8.0
 base_combo_step = 0.15
 base_acceleration = 200

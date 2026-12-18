@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://doylken6y8od2" path="res://Assets/Characters/Cars/skyline.png" id="26_nbmfc"]
 [ext_resource type="Script" uid="uid://brywaa2bd6uys" path="res://Scripts/CHARACTERS/PLAYER/maneuver_manager.gd" id="27_sifl5"]
 [ext_resource type="PackedScene" uid="uid://b87ivxjudrx3x" path="res://Scenes/WEAPONS/spikes.tscn" id="28_1mhlb"]
+[ext_resource type="Script" uid="uid://cdrme5urcj0aq" path="res://Scenes/CHARACTERS/fmod_listener.gd" id="28_2lx7x"]
 [ext_resource type="Script" uid="uid://dmijtv1xxo7h" path="res://Scripts/CHARACTERS/PLAYER/ultimate_manager.gd" id="29_1ihg5"]
 [ext_resource type="Script" uid="uid://u50nem48pd8" path="res://Scripts/CHARACTERS/PLAYER/sprite_fx_manager.gd" id="29_5bcg3"]
 [ext_resource type="Shader" uid="uid://d3cku4r77mwvd" path="res://Shaders/neon_underglow.gdshader" id="30_i8f1n"]
@@ -761,6 +762,7 @@ texture = SubResource("GradientTexture2D_x1ujy")
 
 [node name="AudioListener2D" type="FmodListener2D" parent="CarSprite" unique_id=1334989084]
 rotation = -1.5707964
+script = ExtResource("28_2lx7x")
 
 [node name="SpriteFX" type="Node2D" parent="." unique_id=124961842]
 script = ExtResource("29_5bcg3")

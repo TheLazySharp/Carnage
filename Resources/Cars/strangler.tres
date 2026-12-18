@@ -2,12 +2,15 @@
 
 [ext_resource type="Texture2D" uid="uid://fr3j5cif6sa0" path="res://Assets/Characters/Cars/wrangler.png" id="1_pekgh"]
 [ext_resource type="Script" uid="uid://cgs6g466ko5c0" path="res://Resources/Scripts/car_data.gd" id="2_taww4"]
+[ext_resource type="PackedScene" uid="uid://qhx1lqc41ly0" path="res://Scenes/WEAPONS/Ultimates/flame_torrent.tscn" id="3_pekgh"]
 
 [resource]
 script = ExtResource("2_taww4")
 car_name = "Strangler"
 seats = 6
 base_maneuvers = Array[int]([0, 1, 4, 7])
+ultimate_scene = ExtResource("3_pekgh")
+ultimate_event_path = "event:/SX/Plr/Car/sx_uni_plr_ultimate_attack_car_02"
 base_combo_window = 8.0
 base_combo_step = 0.15
 base_acceleration = 140
