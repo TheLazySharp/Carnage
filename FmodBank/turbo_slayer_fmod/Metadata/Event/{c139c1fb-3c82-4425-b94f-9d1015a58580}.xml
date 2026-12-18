@@ -103,7 +103,7 @@
 			<destination>{34d1e28d-c3a8-493e-b8b4-b66b29ba2d81}</destination>
 		</relationship>
 		<relationship name="audioFile">
-			<destination>{ea3fddfe-23ba-48ba-9d8f-c19506bb811d}</destination>
+			<destination>{9fe47277-9788-49c6-81b1-53acd20560a1}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{8614f119-8b2a-4569-adb2-b45a2421f89c}">

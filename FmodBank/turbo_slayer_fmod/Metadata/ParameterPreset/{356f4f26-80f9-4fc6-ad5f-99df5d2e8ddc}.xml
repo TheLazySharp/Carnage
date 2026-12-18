@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{356f4f26-80f9-4fc6-ad5f-99df5d2e8ddc}">
+		<property name="name">
+			<value>ultimate_attack</value>
+		</property>
+		<relationship name="folder">
+			<destination>{72a6a52d-2874-40e4-b238-7bba0dafd5d3}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{e5de3acf-d0e9-4a7b-a199-2fe7327656f0}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{e5de3acf-d0e9-4a7b-a199-2fe7327656f0}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

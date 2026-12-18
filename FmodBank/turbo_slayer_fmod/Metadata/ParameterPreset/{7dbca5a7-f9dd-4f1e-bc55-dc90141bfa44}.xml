@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{7dbca5a7-f9dd-4f1e-bc55-dc90141bfa44}">
+		<property name="name">
+			<value>invincible</value>
+		</property>
+		<relationship name="folder">
+			<destination>{72a6a52d-2874-40e4-b238-7bba0dafd5d3}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{c5d9ce86-be51-4cad-9abe-ae3b2bf6f059}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{c5d9ce86-be51-4cad-9abe-ae3b2bf6f059}">
+		<property name="initialValue">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

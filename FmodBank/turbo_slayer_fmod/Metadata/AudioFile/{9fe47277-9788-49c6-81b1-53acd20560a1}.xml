@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
-	<object class="AudioFile" id="{d13479fc-01b6-4ccd-bed1-1ee0ec973d64}">
+	<object class="AudioFile" id="{9fe47277-9788-49c6-81b1-53acd20560a1}">
 		<property name="assetPath">
-			<value>sx/sx_uni_ui_scoring_blood_01.wav</value>
+			<value>sx/sx_uni_ui_scoring_xp.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>48</value>
@@ -11,7 +11,7 @@
 			<value>2</value>
 		</property>
 		<property name="length">
-			<value>0.5201041666666667</value>
+			<value>2.0803958333333332</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{0d701801-4c48-4b6b-9f49-8aaddc86404a}</destination>

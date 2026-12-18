@@ -53,7 +53,7 @@
 			<destination>{130541c4-a4ef-40c2-b0f5-b7abd6fa7f41}</destination>
 		</relationship>
 		<relationship name="output">
-			<destination>{036321dc-c940-4263-a413-764409ed67c7}</destination>
+			<destination>{f351b086-2fb6-4096-bc99-b383e1f6c20c}</destination>
 		</relationship>
 	</object>
 	<object class="EventAutomatableProperties" id="{809426a9-6993-4dcd-a637-d8218aa13886}" />
@@ -97,7 +97,7 @@
 			<destination>{a6d47ae2-ac96-45ec-9e20-ad2698aa29f9}</destination>
 		</relationship>
 		<relationship name="audioFile">
-			<destination>{802d8cd5-ac80-46ea-a45e-61b11b591fea}</destination>
+			<destination>{e22e3056-ea74-4a77-8756-2e31c6b0f28b}</destination>
 		</relationship>
 	</object>
 	<object class="EventMixerGroup" id="{78653018-dd08-4cef-b8d2-aa0c9b4be4c4}">

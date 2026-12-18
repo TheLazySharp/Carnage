@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{80a660b4-b39b-4b8e-9abf-33a8c4e97b67}">
 		<property name="assetPath">
-			<value>sx_uni_plr_ultimate_ready_01.wav</value>
+			<value>sx/sx_uni_plr_ultimate_ready_01.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>48</value>

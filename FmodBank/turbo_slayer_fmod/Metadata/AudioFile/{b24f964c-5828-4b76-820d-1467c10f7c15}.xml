@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
-	<object class="AudioFile" id="{a843b0e1-475f-4b1d-8595-35ee8c4e4dd4}">
+	<object class="AudioFile" id="{b24f964c-5828-4b76-820d-1467c10f7c15}">
 		<property name="assetPath">
-			<value>sx/sx_uni_ui_scoring_total_01.wav</value>
+			<value>sx/sx_uni_plr_car_invincible_stop_01.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>48</value>
@@ -11,7 +11,7 @@
 			<value>2</value>
 		</property>
 		<property name="length">
-			<value>1.0402083333333334</value>
+			<value>2.0803958333333332</value>
 		</property>
 		<relationship name="masterAssetFolder">
 			<destination>{0d701801-4c48-4b6b-9f49-8aaddc86404a}</destination>

@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{e8797f82-5e50-4429-b29f-609297b3f2ce}">
 		<property name="assetPath">
-			<value>sx_uni_plr_car_invincible_02.wav</value>
+			<value>sx/sx_uni_plr_car_invincible_02.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>48</value>

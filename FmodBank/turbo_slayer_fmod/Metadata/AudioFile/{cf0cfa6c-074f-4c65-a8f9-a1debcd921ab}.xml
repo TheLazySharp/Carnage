@@ -2,7 +2,7 @@
 <objects serializationModel="Studio.02.03.00">
 	<object class="AudioFile" id="{cf0cfa6c-074f-4c65-a8f9-a1debcd921ab}">
 		<property name="assetPath">
-			<value>sx_uni_plr_nitro_boost_speed_01.wav</value>
+			<value>sx/sx_uni_plr_nitro_boost_speed_01.wav</value>
 		</property>
 		<property name="frequencyInKHz">
 			<value>48</value>
