@@ -157,6 +157,9 @@
 		</relationship>
 	</object>
 	<object class="SingleSound" id="{41873188-3e7a-4298-9d04-55688ac578ff}">
+		<property name="isAsync">
+			<value>true</value>
+		</property>
 		<property name="start">
 			<value>23.643020833333335</value>
 		</property>
@@ -251,10 +254,10 @@
 	</object>
 	<object class="TransitionRegion" id="{931f83c9-44a0-4d1d-82b8-dc7060b9bea7}">
 		<property name="position">
-			<value>7</value>
+			<value>5</value>
 		</property>
 		<property name="length">
-			<value>16.643020833333335</value>
+			<value>18.643020833333328</value>
 		</property>
 		<relationship name="timeline">
 			<destination>{3026b916-bd5c-4165-bf86-a34c1b10600e}</destination>
@@ -299,7 +302,7 @@
 	</object>
 	<object class="TransitionMarker" id="{c0bd765b-c6d4-46f5-9793-24e4661d0889}">
 		<property name="position">
-			<value>26.526583333333335</value>
+			<value>24.400000000000002</value>
 		</property>
 		<relationship name="timeline">
 			<destination>{3026b916-bd5c-4165-bf86-a34c1b10600e}</destination>
@@ -316,7 +319,7 @@
 			<value>23.643020833333335</value>
 		</property>
 		<property name="length">
-			<value>2.8835625</value>
+			<value>0.75697916666666742</value>
 		</property>
 		<relationship name="timeline">
 			<destination>{3026b916-bd5c-4165-bf86-a34c1b10600e}</destination>

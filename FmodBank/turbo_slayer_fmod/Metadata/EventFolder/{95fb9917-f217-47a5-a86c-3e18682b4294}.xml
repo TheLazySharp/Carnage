@@ -8,7 +8,7 @@
 			<value>In-game</value>
 		</property>
 		<relationship name="folder">
-			<destination>{b6ae6b58-f238-48fb-946e-839cd6bb0dee}</destination>
+			<destination>{fd9647d6-1102-4ba0-9f17-7880ce56c261}</destination>
 		</relationship>
 	</object>
 </objects>
