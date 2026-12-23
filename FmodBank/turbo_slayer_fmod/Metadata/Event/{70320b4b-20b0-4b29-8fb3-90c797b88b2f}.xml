@@ -531,7 +531,6 @@
 	<object class="MixerBusEffectChain" id="{df573e85-ab26-424a-9a81-6bab39746865}">
 		<relationship name="effects">
 			<destination>{c934f619-e6c9-4a91-a454-3845e73e9be9}</destination>
-			<destination>{79ea6c24-ddb5-43c4-8a66-a9000ccb416c}</destination>
 		</relationship>
 	</object>
 	<object class="MixerBusPanner" id="{0fe5c477-ff70-41d3-8054-70a64cc91272}" />
@@ -678,11 +677,6 @@
 	</object>
 	<object class="MixerBusPanner" id="{5de0beac-aa28-421a-bdf9-8b5d5e774d44}" />
 	<object class="MixerBusFader" id="{c934f619-e6c9-4a91-a454-3845e73e9be9}" />
-	<object class="PluginEffect" id="{79ea6c24-ddb5-43c4-8a66-a9000ccb416c}">
-		<relationship name="plugin">
-			<destination>{bc4b7e32-fcdf-4df0-b7dd-e8365f40488c}</destination>
-		</relationship>
-	</object>
 	<object class="AutomationPoint" id="{4ac3e18b-5db2-4513-9ec7-ae5e7c32e8d0}">
 		<property name="position">
 			<value>1.2113339773312726</value>
@@ -842,17 +836,6 @@
 	<object class="MixerBusFader" id="{2547bce0-29d2-4cba-affd-2e86e4249323}" />
 	<object class="MixerBusFader" id="{2f8a358a-8a01-4011-b717-7e89ebfb6a81}" />
 	<object class="MixerBusFader" id="{429b6b63-74f5-4e7a-9f4e-364a2f7e7ede}" />
-	<object class="Plugin" id="{bc4b7e32-fcdf-4df0-b7dd-e8365f40488c}">
-		<property name="identifier">
-			<value>DaviSantos DvnBitCrusher</value>
-		</property>
-		<relationship name="pluginParameters">
-			<destination>{d02d1cc1-e340-4371-99ed-1702221fdeec}</destination>
-			<destination>{b468bfa4-3ca2-4fb0-9559-c45da490ef7b}</destination>
-			<destination>{f3c9c1d9-4337-4555-90ad-d10de50106ea}</destination>
-			<destination>{07c75285-48bc-478b-9593-1f94f45c595f}</destination>
-		</relationship>
-	</object>
 	<object class="AutomationPoint" id="{93d7a6cb-e514-4073-b5fc-c61d61337237}">
 		<property name="position">
 			<value>0.0021961932650073207</value>
@@ -931,50 +914,6 @@
 		</property>
 		<property name="value">
 			<value>-80</value>
-		</property>
-	</object>
-	<object class="FloatPluginParameter" id="{d02d1cc1-e340-4371-99ed-1702221fdeec}">
-		<property name="name">
-			<value>Sample Rate</value>
-		</property>
-		<property name="value">
-			<value>10500</value>
-		</property>
-		<property name="curve">
-			<value>{(0.000000,200.000000)(11.000000,44100.000000)}</value>
-		</property>
-	</object>
-	<object class="FloatPluginParameter" id="{b468bfa4-3ca2-4fb0-9559-c45da490ef7b}">
-		<property name="name">
-			<value>Dry/Wet</value>
-		</property>
-		<property name="value">
-			<value>1</value>
-		</property>
-		<property name="curve">
-			<value>{(0.000000,0.000000)(11.000000,1.000000)}</value>
-		</property>
-	</object>
-	<object class="FloatPluginParameter" id="{f3c9c1d9-4337-4555-90ad-d10de50106ea}">
-		<property name="name">
-			<value>Bit Depth</value>
-		</property>
-		<property name="value">
-			<value>16</value>
-		</property>
-		<property name="curve">
-			<value>{(0.000000,1.000000)(11.000000,16.000000)}</value>
-		</property>
-	</object>
-	<object class="FloatPluginParameter" id="{07c75285-48bc-478b-9593-1f94f45c595f}">
-		<property name="name">
-			<value>Gain</value>
-		</property>
-		<property name="value">
-			<value>0</value>
-		</property>
-		<property name="curve">
-			<value>{(0.000000,-80.000000)(2.000000,-50.000000)(4.000000,-30.000000)(7.000000,-10.000000)(11.000000,10.000000)}</value>
 		</property>
 	</object>
 </objects>
