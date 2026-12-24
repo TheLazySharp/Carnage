@@ -689,10 +689,12 @@ func stop_invincibility_vfx() -> void:
 		glow_sprite = null
 
 
-
-## Invincibility loop: starts once, ends with the FMOD fade out
+## Invincibility loop: starts once, ends with the FMOD fade out.
+## Never before the raid starts: the charm timers also run during the loadings (autoload)
 func _play_invincible_loop(on : bool) -> void:
 	if invincible_loop == null or on == invincible_loop_playing:
+		return
+	if on and !can_drive:
 		return
 	invincible_loop_playing = on
 	if on:

@@ -76,7 +76,7 @@ theme_override_constants/margin_bottom = 4
 [node name="Card" type="ColorRect" parent="Confirm/MarginContainer" unique_id=1070041603]
 clip_contents = true
 layout_mode = 2
-color = Color(0.42961916, 7.70092e-07, 3.6098064e-07, 1)
+color = Color(0.89411765, 0.9529412, 0, 1)
 
 [node name="PanelColor" type="ColorRect" parent="Confirm/MarginContainer/Card" unique_id=601843425]
 layout_mode = 1

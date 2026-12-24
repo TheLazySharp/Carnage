@@ -13,4 +13,5 @@ job_ressource = ExtResource("2_7ybo1")
 bio = "Dominic owns a small shop in town"
 icon = ExtResource("1_70obx")
 weapon = ExtResource("4_4ubfx")
+rescue_voice_event = "event:/SX/Npc/Survivors/sx_uni_npc_survivor_encountered_dominique"
 metadata/_custom_type_script = "uid://bpgisub1g6477"

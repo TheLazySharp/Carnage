@@ -13,4 +13,5 @@ job_ressource = ExtResource("2_14tdx")
 bio = "Javier spent his days repairing vehicles. One day, he saw unknown models coming from a remote MINE. Some were designed for an ISOLATED SITE far from civilization. Their technology surpassed anything he knew. Now he salvages parts to survive. He is certain everything started there."
 icon = ExtResource("1_blqnp")
 weapon = ExtResource("4_odd7a")
+rescue_voice_event = "event:/SX/Npc/Survivors/sx_uni_npc_survivor_encountered_javier"
 metadata/_custom_type_script = "uid://bpgisub1g6477"

@@ -13,4 +13,5 @@ job_ressource = ExtResource("2_281a8")
 bio = "Clem is a doctor"
 icon = ExtResource("1_281a8")
 weapon = ExtResource("4_g6sci")
+rescue_voice_event = "event:/SX/Npc/Survivors/sx_uni_npc_survivor_encountered_clem"
 metadata/_custom_type_script = "uid://bpgisub1g6477"

@@ -13,4 +13,5 @@ job_ressource = ExtResource("2_glpfs")
 bio = "Franck is a well known economic professor"
 icon = ExtResource("1_pfebr")
 weapon = ExtResource("4_h3pkp")
+rescue_voice_event = "event:/SX/Npc/Survivors/sx_uni_npc_survivor_encountered_franck"
 metadata/_custom_type_script = "uid://bpgisub1g6477"

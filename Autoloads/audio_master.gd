@@ -21,6 +21,8 @@ const UI_CANNOT_BUY_EVENT : String = "event:/In-game/sx_uni_ui_not_enough_gas_cl
 var raid_music_events : PackedStringArray = PackedStringArray([
 	"event:/MX/mx_city",
 	"event:/MX/mx_desert",
+	"event:/MX/mx_countryside",
+	"event:/MX/mx_seaside",
 ])
 const RAID_MUSIC_VOLUME : float = 1         # linear, temporary mix until the settings menu (VCA) exists
 const RAID_MUSIC_PAUSE_RATIO : float = 0.35   # share of RAID_MUSIC_VOLUME kept while the game is paused

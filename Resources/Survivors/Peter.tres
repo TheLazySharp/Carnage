@@ -13,4 +13,5 @@ job_ressource = ExtResource("2_ptjl7")
 bio = "Peter is a world class driver"
 icon = ExtResource("1_8f8kp")
 weapon = ExtResource("4_kwps7")
+rescue_voice_event = "event:/SX/Npc/Survivors/sx_uni_npc_survivor_encountered_peter"
 metadata/_custom_type_script = "uid://bpgisub1g6477"
