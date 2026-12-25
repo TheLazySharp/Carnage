@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <objects serializationModel="Studio.02.03.00">
-	<object class="AudioFile" id="{4047a832-2b6f-4221-a3bf-4d2f02007142}">
+	<object class="AudioFile" id="{5975c4b5-b712-4dcd-ba62-99f6f895f7a2}">
 		<property name="assetPath">
-			<value>mx/Music_Desert_3.wav</value>
+			<value>mx/mx_desert_loop_01.wav</value>
 		</property>
 		<property name="isStreaming">
 			<value>true</value>
